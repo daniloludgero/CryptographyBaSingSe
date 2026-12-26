@@ -1,5 +1,5 @@
-// Paridade bit a bit do motor JavaScript contra o Python (e o núcleo C) da RSD-S v5.2.
-// Dados: site/dados/paridade.json (gerado por site/ferramentas/gerar_dados.py) e testes/vetores_v52.json.
+// Paridade bit a bit do motor JavaScript contra o Python (e o núcleo C) da RSD-S v5.3.
+// Dados: site/dados/paridade.json (gerado por site/ferramentas/gerar_dados.py) e testes/vetores_v53.json.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import * as E from '../src/js/engine/rsd.js';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const D = JSON.parse(readFileSync(join(aqui, '../dados/paridade.json'), 'utf8'));
-const KAT = JSON.parse(readFileSync(join(aqui, '../dados/vetores_v52.json'), 'utf8'));
+const KAT = JSON.parse(readFileSync(join(aqui, '../dados/vetores_v53.json'), 'utf8'));
 const h2s = (h) => hex(E.serialize(Uint16Array.from(h.match(/.{4}/g).map((q) => parseInt(q, 16)))));
 
 test('PAR-05 SHA-256 contra hashlib', () => {
@@ -43,7 +43,7 @@ test('PAR-04 MDS: 1.024 entradas idênticas, nenhuma nula', () => {
   assert.equal(E.MDS.filter((v) => v === 0).length, 0);
 });
 
-test('PAR-01 vetores congelados da v5.2 (pré-SHA, 32 B e 64 B)', () => {
+test('PAR-01 vetores congelados da v5.3 (pré-SHA, 32 B e 64 B)', () => {
   assert.ok(KAT.vectors.length >= 6);
   for (const v of KAT.vectors) {
     const x = BigInt(v.x), y = BigInt(v.y), s = fromHex(v.s_hex), n = BigInt(v.n_sess), r = v.rounds;
@@ -98,7 +98,7 @@ test('PAR-08 injeção de falha em A: status e saída zerada iguais ao Python', 
   }
   assert.ok(detectadas > 20 && limpas > 5, `${detectadas}/${limpas}`);
 });
-test('PAR-08 toda falha em A, em qualquer rodada 1..8, é detectada (v5.2)', () => {
+test('PAR-08 toda falha em A, em qualquer rodada 1..8, é detectada (Anti-DFA)', () => {
   const sch = E.schedule(new Uint8Array(32).fill(0x55), 4242n, 8);
   const ent = E.fragment(0x123456789abcdef0123456789abcdef0n, 0xfedcba9876543210fedcba9876543210n);
   for (let r = 1; r <= 8; r++) for (const w of [0, 15, 16, 31]) {
@@ -183,11 +183,24 @@ test('RT-F1-01: nenhuma das 16 primeiras palavras de rk[r] é cópia literal de 
     assert.ok(iguais <= 1, `rodada ${r}: ${iguais} palavras iguais`);
   }
 });
-test('RT-F1-03: a soma XOR de cada linha da MDS é a mesma nas 32 linhas', () => {
+test('RT-F1-03 corrigido: as 32 linhas da MDS têm somas XOR distintas', () => {
   const somas = new Set();
   for (let i = 0; i < 32; i++) { let s = 0; for (let j = 0; j < 32; j++) s ^= E.MDS[i * 32 + j]; somas.add(s); }
-  assert.equal(somas.size, 1);
-  assert.equal([...somas][0], 0x1731);
+  assert.equal(somas.size, 32);
+  assert.ok(!somas.has(0));
+  // (1, ..., 1) deixou de ser autovetor: M * (1, ..., 1) tem coordenadas distintas.
+  const uns = new Uint16Array(32).fill(1);
+  const img = new Set();
+  for (let i = 0; i < 32; i++) { let s = 0; for (let j = 0; j < 32; j++) s ^= E.gfMul(E.MDS[i * 32 + j], uns[j]); img.add(s); }
+  assert.equal(img.size, 32);
+});
+test('RT-F1-03 corrigido: o deslocamento da subchave causado pela constante deixa de ser uniforme', () => {
+  // M·(rc, ..., rc) tem na linha i o valor rc * (soma da linha i); com somas distintas, os 32 valores diferem.
+  for (const rc of [1, 0x1234, 0xffff]) {
+    const desloc = new Set();
+    for (let i = 0; i < 32; i++) { let q = 0; for (let j = 0; j < 32; j++) q ^= E.MDS[i * 32 + j]; desloc.add(E.gfMul(rc, q)); }
+    assert.equal(desloc.size, 32, `rc ${rc}: deslocamento uniforme`);
+  }
 });
 test('RT-F1-02: o bit mais alto das palavras 15 e 31 nunca acende na entrada válida', () => {
   let r = 12345n;

@@ -4,6 +4,13 @@
 **Status: protótipo de pesquisa que passa em testes estatísticos básicos.
 NÃO auditado, NÃO revisado por pares, NÃO recomendado para uso em produção.**
 
+> **Leitura crítica (revisão de 2026-12-26).** Ressalvas que o texto abaixo não faz:
+> - a v0 não tem código no repositório, e os números dela não podem ser reproduzidos;
+> - **v1, v2 e v3 cobrem só 128 bits** de cada entrada de 256 bits (8 fatias de 16 bits por entrada; `implementacao/rsd_s_v1_original.py:51-53`). As medições de avalanche dessas versões são de uma função truncada, e a v4 é a primeira a cobrir os 512 bits;
+> - "ausência de linearidade básica" foi checada com **um único par** `f(x1) ⊕ f(x2) ≠ f(x1 ⊕ x2)`; isso não mede linearidade;
+> - a contagem de 23 393 valores únicos da S-box da v1 não foi reproduzida (com parâmetros de teste dá 23 318; os parâmetros originais não estão documentados).
+> As afirmações centrais da v4 foram reconferidas e se mantêm: MDS com número de ramificação 33, polinômio `0x1100B` primitivo, S-box com DDT máximo 4 e |W| máximo 512, cotas wide-trail 66/99/132, avalanche pré-SHA perto de 50 %.
+
 ---
 
 ## 1. Linha do tempo do projeto

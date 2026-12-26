@@ -3,70 +3,70 @@
  "scope": "proxy emp\u00edrico, N\u00c3O \u00e9 prova QROM",
  "bench": {
   "RSD-S v5.1 (8R + SHA-256)": {
-   "us_per_call_py_loop": 31.26
+   "us_per_call_py_loop": 32.74
   },
   "RSD-S v5.1 core cru (8R, sem SHA)": {
-   "us_per_call_py_loop": 30.58
+   "us_per_call_py_loop": 32.06
   },
   "CONTROLE RSD-S 1R cru": {
-   "us_per_call_py_loop": 17.48
+   "us_per_call_py_loop": 12.7
   },
   "CONTROLE RSD-S 2R cru": {
-   "us_per_call_py_loop": 19.07
+   "us_per_call_py_loop": 15.16
   },
   "HMAC-SHA256": {
-   "us_per_call_py_loop": 2.06
+   "us_per_call_py_loop": 1.26
   },
   "HMAC-SHA3-256": {
-   "us_per_call_py_loop": 3.35
+   "us_per_call_py_loop": 2.3
   },
   "BLAKE2b (keyed)": {
-   "us_per_call_py_loop": 1.05
+   "us_per_call_py_loop": 0.67
   },
   "SHAKE256(k||m)": {
-   "us_per_call_py_loop": 1.15
+   "us_per_call_py_loop": 0.76
   },
   "SHA3-256(k||m)": {
-   "us_per_call_py_loop": 1.11
+   "us_per_call_py_loop": 0.76
   },
   "CONTROLE linear GF(2)": {
-   "us_per_call_py_loop": 3.33
+   "us_per_call_py_loop": 2.03
   }
  },
  "avalanche": {
   "RSD-S v5.1 core cru (8R, sem SHA)": {
-   "mean_flip_fraction": 0.49947,
-   "std": 0.02246
+   "mean_flip_fraction": 0.49978,
+   "std": 0.02179
   },
   "CONTROLE RSD-S 1R cru": {
-   "mean_flip_fraction": 0.49932,
-   "std": 0.02488
+   "mean_flip_fraction": 0.4997,
+   "std": 0.02233
   },
   "CONTROLE RSD-S 2R cru": {
-   "mean_flip_fraction": 0.49783,
-   "std": 0.02238
+   "mean_flip_fraction": 0.49958,
+   "std": 0.02214
   },
   "HMAC-SHA256": {
-   "mean_flip_fraction": 0.49932,
-   "std": 0.031
+   "mean_flip_fraction": 0.50065,
+   "std": 0.03107
   }
  },
  "uniformity": {
   "RSD-S v5.1 core cru (8R, sem SHA)": {
-   "chi2": 221.45,
-   "p_value": 0.9366
+   "chi2": 215.97,
+   "p_value": 0.9637
   },
   "RSD-S v5.1 (8R + SHA-256)": {
-   "chi2": 262.91,
-   "p_value": 0.3533
+   "chi2": 269.59,
+   "p_value": 0.2534
   },
   "CONTROLE RSD-S 1R cru": {
    "chi2": 0.0,
    "p_value": 1.0
   },
   "HMAC-SHA256": {
-   "chi2": 239.94,
-   "p_value": 0.7424
+   "chi2": 218.22,
+   "p_value": 0.954
   },
   "CONTROLE linear GF(2)": {
    "chi2": 0.0,
@@ -76,145 +76,146 @@
  "tables": {
   "n=10": {
    "RO_ensemble_mean": {
-    "collisions_N_minus_image": 375.025,
-    "preimage_multiplicity": 2.125,
-    "simon_max_xor_period_matches": 7.85
+    "collisions_N_minus_image": 377.05,
+    "preimage_multiplicity": 2.275,
+    "simon_max_xor_period_matches": 8.1
    },
    "RO_ensemble_std": {
-    "collisions_N_minus_image": 9.838405905900126,
-    "preimage_multiplicity": 1.136515141416488,
-    "simon_max_xor_period_matches": 1.051250781274529
+    "collisions_N_minus_image": 8.252272414312104,
+    "preimage_multiplicity": 1.085746818484091,
+    "simon_max_xor_period_matches": 0.9001424388718767
    },
    "primitives": {
     "RSD-S v5.1 (8R + SHA-256)": {
      "mean": {
-      "collisions_N_minus_image": 376.25,
-      "preimage_multiplicity": 1.5,
-      "simon_max_xor_period_matches": 8.25
+      "collisions_N_minus_image": 377.75,
+      "preimage_multiplicity": 2.375,
+      "simon_max_xor_period_matches": 7.75
      },
      "z": {
-      "collisions_N_minus_image": 0.35,
-      "preimage_multiplicity": -1.56,
-      "simon_max_xor_period_matches": 1.08
+      "collisions_N_minus_image": 0.24,
+      "preimage_multiplicity": 0.26,
+      "simon_max_xor_period_matches": -1.1
      },
      "flagged": []
     },
     "RSD-S v5.1 core cru (8R, sem SHA)": {
      "mean": {
-      "collisions_N_minus_image": 376.625,
-      "preimage_multiplicity": 1.75,
+      "collisions_N_minus_image": 380.5,
+      "preimage_multiplicity": 1.5,
       "simon_max_xor_period_matches": 7.75
      },
      "z": {
-      "collisions_N_minus_image": 0.46,
-      "preimage_multiplicity": -0.93,
-      "simon_max_xor_period_matches": -0.27
+      "collisions_N_minus_image": 1.18,
+      "preimage_multiplicity": -2.02,
+      "simon_max_xor_period_matches": -1.1
      },
      "flagged": []
     },
     "CONTROLE RSD-S 1R cru": {
      "mean": {
-      "collisions_N_minus_image": 378.375,
-      "preimage_multiplicity": 2.25,
-      "simon_max_xor_period_matches": 8.5
+      "collisions_N_minus_image": 378.5,
+      "preimage_multiplicity": 1.375,
+      "simon_max_xor_period_matches": 7.75
      },
      "z": {
-      "collisions_N_minus_image": 0.96,
-      "preimage_multiplicity": 0.31,
-      "simon_max_xor_period_matches": 1.75
+      "collisions_N_minus_image": 0.5,
+      "preimage_multiplicity": -2.34,
+      "simon_max_xor_period_matches": -1.1
      },
      "flagged": []
     },
     "CONTROLE RSD-S 2R cru": {
      "mean": {
-      "collisions_N_minus_image": 377.5,
-      "preimage_multiplicity": 1.75,
-      "simon_max_xor_period_matches": 7.75
+      "collisions_N_minus_image": 376.0,
+      "preimage_multiplicity": 1.875,
+      "simon_max_xor_period_matches": 8.25
      },
      "z": {
-      "collisions_N_minus_image": 0.71,
-      "preimage_multiplicity": -0.93,
-      "simon_max_xor_period_matches": -0.27
+      "collisions_N_minus_image": -0.36,
+      "preimage_multiplicity": -1.04,
+      "simon_max_xor_period_matches": 0.47
      },
      "flagged": []
     },
     "HMAC-SHA256": {
      "mean": {
-      "collisions_N_minus_image": 374.25,
-      "preimage_multiplicity": 2.125,
-      "simon_max_xor_period_matches": 8.75
+      "collisions_N_minus_image": 377.5,
+      "preimage_multiplicity": 1.75,
+      "simon_max_xor_period_matches": 8.0
      },
      "z": {
-      "collisions_N_minus_image": -0.22,
-      "preimage_multiplicity": 0.0,
-      "simon_max_xor_period_matches": 2.42
+      "collisions_N_minus_image": 0.15,
+      "preimage_multiplicity": -1.37,
+      "simon_max_xor_period_matches": -0.31
      },
      "flagged": []
     },
     "HMAC-SHA3-256": {
      "mean": {
-      "collisions_N_minus_image": 378.625,
-      "preimage_multiplicity": 1.5,
-      "simon_max_xor_period_matches": 8.25
+      "collisions_N_minus_image": 375.25,
+      "preimage_multiplicity": 2.375,
+      "simon_max_xor_period_matches": 7.75
      },
      "z": {
-      "collisions_N_minus_image": 1.03,
-      "preimage_multiplicity": -1.56,
-      "simon_max_xor_period_matches": 1.08
+      "collisions_N_minus_image": -0.62,
+      "preimage_multiplicity": 0.26,
+      "simon_max_xor_period_matches": -1.1
      },
      "flagged": []
     },
     "BLAKE2b (keyed)": {
      "mean": {
-      "collisions_N_minus_image": 380.125,
-      "preimage_multiplicity": 1.625,
+      "collisions_N_minus_image": 378.5,
+      "preimage_multiplicity": 2.125,
       "simon_max_xor_period_matches": 7.75
      },
      "z": {
-      "collisions_N_minus_image": 1.47,
-      "preimage_multiplicity": -1.24,
-      "simon_max_xor_period_matches": -0.27
+      "collisions_N_minus_image": 0.5,
+      "preimage_multiplicity": -0.39,
+      "simon_max_xor_period_matches": -1.1
      },
      "flagged": []
     },
     "SHAKE256(k||m)": {
      "mean": {
-      "collisions_N_minus_image": 379.75,
-      "preimage_multiplicity": 2.0,
+      "collisions_N_minus_image": 375.125,
+      "preimage_multiplicity": 1.875,
       "simon_max_xor_period_matches": 8.5
      },
      "z": {
-      "collisions_N_minus_image": 1.36,
-      "preimage_multiplicity": -0.31,
-      "simon_max_xor_period_matches": 1.75
+      "collisions_N_minus_image": -0.66,
+      "preimage_multiplicity": -1.04,
+      "simon_max_xor_period_matches": 1.26
      },
      "flagged": []
     },
     "SHA3-256(k||m)": {
      "mean": {
-      "collisions_N_minus_image": 374.25,
-      "preimage_multiplicity": 2.125,
+      "collisions_N_minus_image": 377.5,
+      "preimage_multiplicity": 1.5,
       "simon_max_xor_period_matches": 8.0
      },
      "z": {
-      "collisions_N_minus_image": -0.22,
-      "preimage_multiplicity": 0.0,
-      "simon_max_xor_period_matches": 0.4
+      "collisions_N_minus_image": 0.15,
+      "preimage_multiplicity": -2.02,
+      "simon_max_xor_period_matches": -0.31
      },
      "flagged": []
     },
     "CONTROLE linear GF(2)": {
      "mean": {
-      "collisions_N_minus_image": 384.0,
-      "preimage_multiplicity": 1.75,
-      "simon_max_xor_period_matches": 768.0
+      "collisions_N_minus_image": 320.0,
+      "preimage_multiplicity": 1.625,
+      "simon_max_xor_period_matches": 640.0
      },
      "z": {
-      "collisions_N_minus_image": 2.58,
-      "preimage_multiplicity": -0.93,
-      "simon_max_xor_period_matches": 2045.21
+      "collisions_N_minus_image": -19.55,
+      "preimage_multiplicity": -1.69,
+      "simon_max_xor_period_matches": 1985.56
      },
      "flagged": [
+      "collisions_N_minus_image",
       "simon_max_xor_period_matches"
      ]
     }
@@ -222,52 +223,52 @@
   },
   "n=12": {
    "RO_ensemble_mean": {
-    "collisions_N_minus_image": 1501.5,
-    "preimage_multiplicity": 2.15,
-    "simon_max_xor_period_matches": 9.4
+    "collisions_N_minus_image": 1505.175,
+    "preimage_multiplicity": 1.75,
+    "simon_max_xor_period_matches": 9.3
    },
    "RO_ensemble_std": {
-    "collisions_N_minus_image": 19.239382686403548,
-    "preimage_multiplicity": 1.1446643220869164,
-    "simon_max_xor_period_matches": 1.2969391975161657
+    "collisions_N_minus_image": 16.742219777465486,
+    "preimage_multiplicity": 0.7424837043892184,
+    "simon_max_xor_period_matches": 1.3243285671799137
    },
    "primitives": {
     "RSD-S v5.1 (8R + SHA-256)": {
      "mean": {
-      "collisions_N_minus_image": 1516.0,
-      "preimage_multiplicity": 2.125,
-      "simon_max_xor_period_matches": 9.25
+      "collisions_N_minus_image": 1514.875,
+      "preimage_multiplicity": 1.875,
+      "simon_max_xor_period_matches": 9.75
      },
      "z": {
-      "collisions_N_minus_image": 2.13,
-      "preimage_multiplicity": -0.06,
-      "simon_max_xor_period_matches": -0.33
+      "collisions_N_minus_image": 1.64,
+      "preimage_multiplicity": 0.48,
+      "simon_max_xor_period_matches": 0.96
      },
      "flagged": []
     },
     "RSD-S v5.1 core cru (8R, sem SHA)": {
      "mean": {
-      "collisions_N_minus_image": 1510.5,
-      "preimage_multiplicity": 2.0,
-      "simon_max_xor_period_matches": 9.5
+      "collisions_N_minus_image": 1496.375,
+      "preimage_multiplicity": 1.75,
+      "simon_max_xor_period_matches": 9.75
      },
      "z": {
-      "collisions_N_minus_image": 1.32,
-      "preimage_multiplicity": -0.37,
-      "simon_max_xor_period_matches": 0.22
+      "collisions_N_minus_image": -1.49,
+      "preimage_multiplicity": 0.0,
+      "simon_max_xor_period_matches": 0.96
      },
      "flagged": []
     },
     "CONTROLE RSD-S 1R cru": {
      "mean": {
-      "collisions_N_minus_image": 1458.0,
-      "preimage_multiplicity": 1.5,
-      "simon_max_xor_period_matches": 9.0
+      "collisions_N_minus_image": 1459.25,
+      "preimage_multiplicity": 1.625,
+      "simon_max_xor_period_matches": 8.5
      },
      "z": {
-      "collisions_N_minus_image": -6.4,
-      "preimage_multiplicity": -1.61,
-      "simon_max_xor_period_matches": -0.87
+      "collisions_N_minus_image": -7.76,
+      "preimage_multiplicity": -0.48,
+      "simon_max_xor_period_matches": -1.71
      },
      "flagged": [
       "collisions_N_minus_image"
@@ -275,92 +276,92 @@
     },
     "CONTROLE RSD-S 2R cru": {
      "mean": {
-      "collisions_N_minus_image": 1508.5,
-      "preimage_multiplicity": 2.0,
+      "collisions_N_minus_image": 1501.125,
+      "preimage_multiplicity": 2.25,
       "simon_max_xor_period_matches": 9.5
      },
      "z": {
-      "collisions_N_minus_image": 1.03,
-      "preimage_multiplicity": -0.37,
-      "simon_max_xor_period_matches": 0.22
+      "collisions_N_minus_image": -0.68,
+      "preimage_multiplicity": 1.9,
+      "simon_max_xor_period_matches": 0.43
      },
      "flagged": []
     },
     "HMAC-SHA256": {
      "mean": {
-      "collisions_N_minus_image": 1502.75,
-      "preimage_multiplicity": 1.875,
-      "simon_max_xor_period_matches": 8.75
+      "collisions_N_minus_image": 1491.75,
+      "preimage_multiplicity": 2.375,
+      "simon_max_xor_period_matches": 9.25
      },
      "z": {
-      "collisions_N_minus_image": 0.18,
-      "preimage_multiplicity": -0.68,
-      "simon_max_xor_period_matches": -1.42
+      "collisions_N_minus_image": -2.27,
+      "preimage_multiplicity": 2.38,
+      "simon_max_xor_period_matches": -0.11
      },
      "flagged": []
     },
     "HMAC-SHA3-256": {
      "mean": {
-      "collisions_N_minus_image": 1520.75,
+      "collisions_N_minus_image": 1511.25,
       "preimage_multiplicity": 2.125,
-      "simon_max_xor_period_matches": 9.25
+      "simon_max_xor_period_matches": 9.0
      },
      "z": {
-      "collisions_N_minus_image": 2.83,
-      "preimage_multiplicity": -0.06,
-      "simon_max_xor_period_matches": -0.33
+      "collisions_N_minus_image": 1.03,
+      "preimage_multiplicity": 1.43,
+      "simon_max_xor_period_matches": -0.64
      },
      "flagged": []
     },
     "BLAKE2b (keyed)": {
      "mean": {
-      "collisions_N_minus_image": 1497.125,
-      "preimage_multiplicity": 1.5,
+      "collisions_N_minus_image": 1510.0,
+      "preimage_multiplicity": 1.875,
       "simon_max_xor_period_matches": 9.5
      },
      "z": {
-      "collisions_N_minus_image": -0.64,
-      "preimage_multiplicity": -1.61,
-      "simon_max_xor_period_matches": 0.22
+      "collisions_N_minus_image": 0.82,
+      "preimage_multiplicity": 0.48,
+      "simon_max_xor_period_matches": 0.43
      },
      "flagged": []
     },
     "SHAKE256(k||m)": {
      "mean": {
-      "collisions_N_minus_image": 1514.0,
-      "preimage_multiplicity": 2.125,
-      "simon_max_xor_period_matches": 9.5
+      "collisions_N_minus_image": 1511.125,
+      "preimage_multiplicity": 1.875,
+      "simon_max_xor_period_matches": 9.25
      },
      "z": {
-      "collisions_N_minus_image": 1.84,
-      "preimage_multiplicity": -0.06,
-      "simon_max_xor_period_matches": 0.22
+      "collisions_N_minus_image": 1.01,
+      "preimage_multiplicity": 0.48,
+      "simon_max_xor_period_matches": -0.11
      },
      "flagged": []
     },
     "SHA3-256(k||m)": {
      "mean": {
-      "collisions_N_minus_image": 1493.125,
-      "preimage_multiplicity": 1.75,
-      "simon_max_xor_period_matches": 9.75
+      "collisions_N_minus_image": 1515.5,
+      "preimage_multiplicity": 2.125,
+      "simon_max_xor_period_matches": 8.5
      },
      "z": {
-      "collisions_N_minus_image": -1.23,
-      "preimage_multiplicity": -0.99,
-      "simon_max_xor_period_matches": 0.76
+      "collisions_N_minus_image": 1.74,
+      "preimage_multiplicity": 1.43,
+      "simon_max_xor_period_matches": -1.71
      },
      "flagged": []
     },
     "CONTROLE linear GF(2)": {
      "mean": {
-      "collisions_N_minus_image": 1792.0,
-      "preimage_multiplicity": 2.25,
-      "simon_max_xor_period_matches": 3072.0
+      "collisions_N_minus_image": 1024.0,
+      "preimage_multiplicity": 1.5,
+      "simon_max_xor_period_matches": 2048.0
      },
      "z": {
-      "collisions_N_minus_image": 42.71,
-      "preimage_multiplicity": 0.25,
-      "simon_max_xor_period_matches": 6679.06
+      "collisions_N_minus_image": -81.29,
+      "preimage_multiplicity": -0.95,
+      "simon_max_xor_period_matches": 4354.14
      },
      "flagged": [
       "collisions_N_minus_image",
@@ -371,44 +372,44 @@
   },
   "n=14": {
    "RO_ensemble_mean": {
-    "collisions_N_minus_image": 6040.6,
-    "preimage_multiplicity": 2.375
+    "collisions_N_minus_image": 6035.175,
+    "preimage_multiplicity": 1.7
    },
    "RO_ensemble_std": {
-    "collisions_N_minus_image": 41.06392764758671,
-    "preimage_multiplicity": 1.314368328348919
+    "collisions_N_minus_image": 39.284555260959245,
+    "preimage_multiplicity": 0.8828857114536088
    },
    "primitives": {
     "RSD-S v5.1 (8R + SHA-256)": {
      "mean": {
-      "collisions_N_minus_image": 6021.25,
-      "preimage_multiplicity": 2.0
+      "collisions_N_minus_image": 6029.875,
+      "preimage_multiplicity": 2.5
      },
      "z": {
-      "collisions_N_minus_image": -1.33,
-      "preimage_multiplicity": -0.81
+      "collisions_N_minus_image": -0.38,
+      "preimage_multiplicity": 2.56
      },
      "flagged": []
     },
     "RSD-S v5.1 core cru (8R, sem SHA)": {
      "mean": {
-      "collisions_N_minus_image": 6037.75,
-      "preimage_multiplicity": 1.875
+      "collisions_N_minus_image": 6055.5,
+      "preimage_multiplicity": 2.125
      },
      "z": {
-      "collisions_N_minus_image": -0.2,
-      "preimage_multiplicity": -1.08
+      "collisions_N_minus_image": 1.46,
+      "preimage_multiplicity": 1.36
      },
      "flagged": []
     },
     "CONTROLE RSD-S 1R cru": {
      "mean": {
-      "collisions_N_minus_image": 5185.375,
-      "preimage_multiplicity": 2.0
+      "collisions_N_minus_image": 5189.25,
+      "preimage_multiplicity": 1.75
      },
      "z": {
-      "collisions_N_minus_image": -58.91,
-      "preimage_multiplicity": -0.81
+      "collisions_N_minus_image": -60.91,
+      "preimage_multiplicity": 0.16
      },
      "flagged": [
       "collisions_N_minus_image"
@@ -416,78 +417,78 @@
     },
     "CONTROLE RSD-S 2R cru": {
      "mean": {
-      "collisions_N_minus_image": 6032.25,
+      "collisions_N_minus_image": 6027.125,
       "preimage_multiplicity": 1.875
      },
      "z": {
       "collisions_N_minus_image": -0.58,
-      "preimage_multiplicity": -1.08
+      "preimage_multiplicity": 0.56
      },
      "flagged": []
     },
     "HMAC-SHA256": {
      "mean": {
-      "collisions_N_minus_image": 6006.375,
-      "preimage_multiplicity": 2.125
+      "collisions_N_minus_image": 5991.875,
+      "preimage_multiplicity": 2.75
      },
      "z": {
-      "collisions_N_minus_image": -2.36,
-      "preimage_multiplicity": -0.54
+      "collisions_N_minus_image": -3.12,
+      "preimage_multiplicity": 3.36
      },
      "flagged": []
     },
     "HMAC-SHA3-256": {
      "mean": {
-      "collisions_N_minus_image": 6022.25,
-      "preimage_multiplicity": 1.5
+      "collisions_N_minus_image": 6046.5,
+      "preimage_multiplicity": 2.125
      },
      "z": {
-      "collisions_N_minus_image": -1.26,
-      "preimage_multiplicity": -1.88
+      "collisions_N_minus_image": 0.82,
+      "preimage_multiplicity": 1.36
      },
      "flagged": []
     },
     "BLAKE2b (keyed)": {
      "mean": {
-      "collisions_N_minus_image": 6038.125,
-      "preimage_multiplicity": 2.375
+      "collisions_N_minus_image": 6026.375,
+      "preimage_multiplicity": 2.125
      },
      "z": {
-      "collisions_N_minus_image": -0.17,
-      "preimage_multiplicity": 0.0
+      "collisions_N_minus_image": -0.63,
+      "preimage_multiplicity": 1.36
      },
      "flagged": []
     },
     "SHAKE256(k||m)": {
      "mean": {
-      "collisions_N_minus_image": 6017.5,
+      "collisions_N_minus_image": 6025.375,
       "preimage_multiplicity": 2.0
      },
      "z": {
-      "collisions_N_minus_image": -1.59,
-      "preimage_multiplicity": -0.81
+      "collisions_N_minus_image": -0.71,
+      "preimage_multiplicity": 0.96
      },
      "flagged": []
     },
     "SHA3-256(k||m)": {
      "mean": {
-      "collisions_N_minus_image": 6046.625,
-      "preimage_multiplicity": 1.375
+      "collisions_N_minus_image": 6006.875,
+      "preimage_multiplicity": 2.375
      },
      "z": {
-      "collisions_N_minus_image": 0.41,
-      "preimage_multiplicity": -2.15
+      "collisions_N_minus_image": -2.04,
+      "preimage_multiplicity": 2.16
      },
      "flagged": []
     },
     "CONTROLE linear GF(2)": {
      "mean": {
-      "collisions_N_minus_image": 5120.0,
-      "preimage_multiplicity": 1.625
+      "collisions_N_minus_image": 7168.0,
+      "preimage_multiplicity": 2.25
      },
      "z": {
-      "collisions_N_minus_image": -63.41,
-      "preimage_multiplicity": -1.61
+      "collisions_N_minus_image": 81.56,
+      "preimage_multiplicity": 1.76
      },
      "flagged": [
       "collisions_N_minus_image"
@@ -499,25 +500,25 @@
  "grover": {
   "RSD-S v5.1 (8R + SHA-256)": [
    {
+    "M": 4,
+    "k_opt": 25,
+    "k_theory": 25,
+    "p_max": 0.9994612447444075,
+    "max_dev_vs_theory": 7.771561172376096e-16
+   },
+   {
+    "M": 2,
+    "k_opt": 35,
+    "k_theory": 35,
+    "p_max": 0.9999968477766198,
+    "max_dev_vs_theory": 5.995204332975845e-15
+   },
+   {
     "M": 1,
     "k_opt": 50,
     "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.992806499463768e-15
-   },
-   {
-    "M": 2,
-    "k_opt": 35,
-    "k_theory": 35,
-    "p_max": 0.9999968477766196,
-    "max_dev_vs_theory": 6.328271240363392e-15
-   },
-   {
-    "M": 2,
-    "k_opt": 35,
-    "k_theory": 35,
-    "p_max": 0.9999968477766201,
-    "max_dev_vs_theory": 5.440092820663267e-15
+    "p_max": 0.9999453461091224,
+    "max_dev_vs_theory": 8.215650382226158e-15
    }
   ],
   "RSD-S v5.1 core cru (8R, sem SHA)": [
@@ -529,96 +530,27 @@
     "max_dev_vs_theory": 8.992806499463768e-15
    },
    {
-    "M": 3,
-    "k_opt": 29,
-    "k_theory": 29,
-    "p_max": 0.9993172223082903,
-    "max_dev_vs_theory": 1.5543122344752192e-15
-   },
-   {
-    "M": 2,
-    "k_opt": 35,
-    "k_theory": 35,
-    "p_max": 0.9999968477766201,
-    "max_dev_vs_theory": 5.440092820663267e-15
-   }
-  ],
-  "CONTROLE RSD-S 1R cru": [
-   {
     "M": 1,
     "k_opt": 50,
     "k_theory": 50,
     "p_max": 0.9999453461091229,
     "max_dev_vs_theory": 8.992806499463768e-15
-   },
-   {
-    "M": 1,
-    "k_opt": 50,
-    "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.881784197001252e-15
    },
    {
     "M": 2,
     "k_opt": 35,
     "k_theory": 35,
     "p_max": 0.9999968477766198,
-    "max_dev_vs_theory": 6.5503158452884236e-15
+    "max_dev_vs_theory": 5.995204332975845e-15
    }
   ],
-  "CONTROLE RSD-S 2R cru": [
-   {
-    "M": 1,
-    "k_opt": 50,
-    "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.992806499463768e-15
-   },
+  "CONTROLE RSD-S 1R cru": [
    {
     "M": 3,
     "k_opt": 29,
     "k_theory": 29,
-    "p_max": 0.9993172223082916,
-    "max_dev_vs_theory": 7.771561172376096e-16
-   },
-   {
-    "M": 1,
-    "k_opt": 50,
-    "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.992806499463768e-15
-   }
-  ],
-  "HMAC-SHA256": [
-   {
-    "M": 3,
-    "k_opt": 29,
-    "k_theory": 29,
-    "p_max": 0.9993172223082883,
-    "max_dev_vs_theory": 4.218847493575595e-15
-   },
-   {
-    "M": 1,
-    "k_opt": 50,
-    "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.992806499463768e-15
-   },
-   {
-    "M": 3,
-    "k_opt": 29,
-    "k_theory": 29,
-    "p_max": 0.9993172223082903,
-    "max_dev_vs_theory": 1.5543122344752192e-15
-   }
-  ],
-  "HMAC-SHA3-256": [
-   {
-    "M": 1,
-    "k_opt": 50,
-    "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.881784197001252e-15
+    "p_max": 0.9993172223082891,
+    "max_dev_vs_theory": 2.9976021664879227e-15
    },
    {
     "M": 2,
@@ -632,17 +564,56 @@
     "k_opt": 35,
     "k_theory": 35,
     "p_max": 0.9999968477766198,
-    "max_dev_vs_theory": 6.5503158452884236e-15
+    "max_dev_vs_theory": 5.995204332975845e-15
    }
   ],
-  "BLAKE2b (keyed)": [
+  "CONTROLE RSD-S 2R cru": [
+   {
+    "M": 3,
+    "k_opt": 29,
+    "k_theory": 29,
+    "p_max": 0.9993172223082903,
+    "max_dev_vs_theory": 1.5543122344752192e-15
+   },
+   {
+    "M": 1,
+    "k_opt": 50,
+    "k_theory": 50,
+    "p_max": 0.9999453461091229,
+    "max_dev_vs_theory": 8.881784197001252e-15
+   },
    {
     "M": 1,
     "k_opt": 50,
     "k_theory": 50,
     "p_max": 0.9999453461091229,
     "max_dev_vs_theory": 8.992806499463768e-15
+   }
+  ],
+  "HMAC-SHA256": [
+   {
+    "M": 1,
+    "k_opt": 50,
+    "k_theory": 50,
+    "p_max": 0.9999453461091224,
+    "max_dev_vs_theory": 8.215650382226158e-15
    },
+   {
+    "M": 2,
+    "k_opt": 35,
+    "k_theory": 35,
+    "p_max": 0.9999968477766196,
+    "max_dev_vs_theory": 6.328271240363392e-15
+   },
+   {
+    "M": 4,
+    "k_opt": 25,
+    "k_theory": 25,
+    "p_max": 0.9994612447444075,
+    "max_dev_vs_theory": 9.992007221626409e-16
+   }
+  ],
+  "HMAC-SHA3-256": [
    {
     "M": 2,
     "k_opt": 35,
@@ -651,11 +622,41 @@
     "max_dev_vs_theory": 5.995204332975845e-15
    },
    {
+    "M": 4,
+    "k_opt": 25,
+    "k_theory": 25,
+    "p_max": 0.9994612447444077,
+    "max_dev_vs_theory": 3.3306690738754696e-16
+   },
+   {
+    "M": 2,
+    "k_opt": 35,
+    "k_theory": 35,
+    "p_max": 0.9999968477766198,
+    "max_dev_vs_theory": 6.217248937900877e-15
+   }
+  ],
+  "BLAKE2b (keyed)": [
+   {
+    "M": 2,
+    "k_opt": 35,
+    "k_theory": 35,
+    "p_max": 0.9999968477766201,
+    "max_dev_vs_theory": 5.440092820663267e-15
+   },
+   {
+    "M": 2,
+    "k_opt": 35,
+    "k_theory": 35,
+    "p_max": 0.9999968477766198,
+    "max_dev_vs_theory": 6.5503158452884236e-15
+   },
+   {
     "M": 1,
     "k_opt": 50,
     "k_theory": 50,
     "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.992806499463768e-15
+    "max_dev_vs_theory": 8.881784197001252e-15
    }
   ],
   "SHAKE256(k||m)": [
@@ -664,21 +665,21 @@
     "k_opt": 50,
     "k_theory": 50,
     "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.881784197001252e-15
+    "max_dev_vs_theory": 8.992806499463768e-15
    },
    {
-    "M": 1,
-    "k_opt": 50,
-    "k_theory": 50,
-    "p_max": 0.9999453461091229,
-    "max_dev_vs_theory": 8.881784197001252e-15
+    "M": 4,
+    "k_opt": 25,
+    "k_theory": 25,
+    "p_max": 0.9994612447444075,
+    "max_dev_vs_theory": 7.771561172376096e-16
    },
    {
-    "M": 5,
-    "k_opt": 22,
-    "k_theory": 22,
-    "p_max": 0.9999969058595272,
-    "max_dev_vs_theory": 4.773959005888173e-15
+    "M": 3,
+    "k_opt": 29,
+    "k_theory": 29,
+    "p_max": 0.9993172223082883,
+    "max_dev_vs_theory": 4.218847493575595e-15
    }
   ],
   "SHA3-256(k||m)": [
@@ -690,41 +691,41 @@
     "max_dev_vs_theory": 8.992806499463768e-15
    },
    {
-    "M": 2,
-    "k_opt": 35,
-    "k_theory": 35,
-    "p_max": 0.9999968477766201,
-    "max_dev_vs_theory": 5.440092820663267e-15
+    "M": 3,
+    "k_opt": 29,
+    "k_theory": 29,
+    "p_max": 0.9993172223082903,
+    "max_dev_vs_theory": 1.5543122344752192e-15
    },
    {
-    "M": 4,
-    "k_opt": 25,
-    "k_theory": 25,
-    "p_max": 0.9994612447444077,
-    "max_dev_vs_theory": 3.3306690738754696e-16
+    "M": 1,
+    "k_opt": 50,
+    "k_theory": 50,
+    "p_max": 0.9999453461091229,
+    "max_dev_vs_theory": 8.881784197001252e-15
    }
   ],
   "CONTROLE linear GF(2)": [
    {
-    "M": 4,
-    "k_opt": 25,
-    "k_theory": 25,
-    "p_max": 0.9994612447444075,
-    "max_dev_vs_theory": 6.661338147750939e-16
-   },
-   {
-    "M": 4,
-    "k_opt": 25,
-    "k_theory": 25,
-    "p_max": 0.9994612447444075,
-    "max_dev_vs_theory": 7.771561172376096e-16
+    "M": 2,
+    "k_opt": 35,
+    "k_theory": 35,
+    "p_max": 0.9999968477766198,
+    "max_dev_vs_theory": 6.5503158452884236e-15
    },
    {
     "M": 2,
     "k_opt": 35,
     "k_theory": 35,
     "p_max": 0.9999968477766198,
-    "max_dev_vs_theory": 5.995204332975845e-15
+    "max_dev_vs_theory": 6.217248937900877e-15
+   },
+   {
+    "M": 1,
+    "k_opt": 50,
+    "k_theory": 50,
+    "p_max": 0.9999453461091229,
+    "max_dev_vs_theory": 8.992806499463768e-15
    }
   ]
  },

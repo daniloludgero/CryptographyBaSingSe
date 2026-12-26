@@ -48,5 +48,6 @@ Se você agir de boa-fé, testar apenas o seu próprio ambiente e este repositó
 
 | Versão | Situação |
 |---|---|
+| 0.7.x (RSD-S v5.3) | Recebe correções |
 | 0.6.x (RSD-S v5.2) | Recebe correções |
 | 0.5.x e anteriores | Sem suporte. Publicadas antes desta política |

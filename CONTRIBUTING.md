@@ -4,7 +4,7 @@ Obrigado pelo interesse no **BaSingSe**. Aqui valem duas regras de integridade a
 
 ## 1. Regras de integridade científica
 
-1. **Preserve os contratos congelados.** `implementacao/rsd_s_v4_final.py` e os vetores `testes/vetores_v4.json` e `testes/vetores_v52.json` não mudam. Uma proposta de nova versão da primitiva começa numa issue de discussão, nunca num PR direto. As versões históricas (`v1`, `v2`, `v3`) existem para reproduzir o diagnóstico e ficam como estão.
+1. **Preserve os contratos congelados.** `implementacao/rsd_s_v4_final.py` e os vetores `testes/vetores_v4.json`, `testes/vetores_v52.json` e `testes/vetores_v53.json` não mudam. Uma proposta de nova versão da primitiva começa numa issue de discussão, nunca num PR direto. As versões históricas (`v1`, `v2`, `v3`) existem para reproduzir o diagnóstico e ficam como estão.
 2. **Honestidade intelectual** ([`especificacao/RESTRICOES_DE_PROJETO.md`](especificacao/RESTRICOES_DE_PROJETO.md)):
    - nunca chame um teste estatístico, um escore de avalanche ou um limite de característica única de "prova de segurança";
    - registre `unknown` ou *timeout* de SAT/SMT como **inconclusivo**, nunca como indício de segurança;
@@ -18,7 +18,7 @@ cd CryptographyBaSingSe
 pip install -r requirements.txt
 python3 -m unittest discover -s testes -p "test_*.py"
 python3 ferramentas/rsd_cli.py kat
-python3 ferramentas/rsd_cli.py kat52
+python3 ferramentas/rsd_cli.py kat53
 ```
 
 Para o núcleo C99, tenha `gcc`. Para os modelos SMT, instale `z3-solver`.
@@ -37,7 +37,7 @@ Para que o autor possa licenciar o projeto também de forma comercial, toda cont
 
 - [ ] `python3 -m unittest discover -s testes -p "test_*.py"` passa
 - [ ] `python3 testes/suite_testes_completa.py` passa
-- [ ] `python3 ferramentas/rsd_cli.py kat` e `kat52` passam
+- [ ] `python3 ferramentas/rsd_cli.py kat` e `kat53` passam
 - [ ] `python3 ferramentas/verificar_higiene.py` passa. Nenhum segredo, `.env`, chave ou `__pycache__` no commit
 - [ ] Se mexeu em `site/`: `cd site && npm ci && node --test "testes/*.test.js" "testes/*.e2e.mjs"` passa (veja [`site/README.md`](site/README.md))
 - [ ] Resultados novos trazem o ambiente (versões de Python, NumPy e solver, semente e comando) em `resultados/`

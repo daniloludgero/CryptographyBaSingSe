@@ -110,9 +110,9 @@ test('lab: Explorar e Verificar mostram os mesmos números, iguais aos do motor 
   assert.deepEqual(ex, ve);
   assert.equal(ve.pal.trim(), `${st.words} / 32`);
   assert.equal(ve.bits.trim(), `${st.bits} / 512`);
-  assert.equal(st.bits, 264);
+  assert.equal(st.bits, 252);
   await page.click('#grade-a button[data-i="0"]');
-  assert.match(await page.textContent('#painel-palavra'), /0xd626/);
+  assert.match(await page.textContent('#painel-palavra'), new RegExp('0x' + A.trace[1][0].toString(16).padStart(4, '0')));
   assert.deepEqual(problemas, []);
   await ctx.close();
 });
@@ -218,7 +218,7 @@ test('lab: livro de cercos recalcula ao vivo os achados que podem ser refeitos',
   await abrirLab(page);
   const clicar = async (id) => { await page.locator(`#cerco-${id} button`).click(); return (await page.textContent(`#cerco-${id} .resultado-cerco`)).trim(); };
   assert.match(await clicar('rt-f1-01'), /Em 9 de 9 chaves/);
-  assert.match(await clicar('rt-f1-03'), /0x1731/);
+  assert.match(await clicar('rt-f1-03'), /32 somas XOR distintas/);
   assert.match(await clicar('rt-f1-02'), /acendeu em 0\./);
   assert.match(await clicar('rt-f2-01'), /sentinelas/i);
   assert.equal(await page.locator('#cercos-lista article').count(), 9);
@@ -258,7 +258,7 @@ test('sem JavaScript: a página inicial e o laboratório mostram os resultados c
   const page = await ctx.newPage();
   await page.goto(srv.url, { waitUntil: 'load' });
   assert.equal(await page.locator('.painel-duplo .bloco').count(), 64);
-  assert.match(await page.textContent('main'), /264/);
+  assert.match(await page.textContent('main'), /252/);
   await page.goto(srv.url + 'lab/', { waitUntil: 'load' });
   assert.ok(await page.locator('.sem-js-aviso').isVisible());
   assert.ok(await page.locator('#cercos table').isVisible());

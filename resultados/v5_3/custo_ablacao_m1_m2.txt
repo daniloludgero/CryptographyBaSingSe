@@ -1,0 +1,21 @@
+Ablacao de custo: v5.2 (main), so V53-M1, e a versao INTERMEDIA da v5.3 (V53-M1 + V53-M2).
+NOTA: a V53-M2 foi retirada depois desta medicao; a v5.3 publicada e a variante "so_m1" (ver
+custo_v52_vs_v53.txt para a medicao final). Neste arquivo, "v53" significa a versao intermediaria.
+Mesma maquina, gcc -O3 -mavx2, ferramentas/medicao_v53/bench_core.c, CPU fixa (taskset -c 1),
+8 passes intercalados de 21 repeticoes x 4000 chamadas. Dados brutos: custo_ablacao_m1_m2.jsonl.
+Variante "so V53-M1": rsd_s_v5_ct.c da v5.3 com uma unica linha trocada em round_const_words_ct,
+  out[i] = (uint16_t)(gf16_mul_ct(rc, ALPHA_POW_V53[i]) ^ (uint16_t)i);  ->  out[i] = rc;
+(arquivo temporario, nao versionado).
+
+versao   R   mediana us   minimo us   custo pela mediana / pelo minimo
+v52      8      21.76       21.02     referencia
+so_m1    8      21.80       21.20     +0.2% / +0.9%
+v53      8      22.07       21.14     +1.4% / +0.6%
+v52      4      10.93       10.66     referencia
+so_m1    4      10.97       10.41     +0.3% / -2.4%
+v53      4      11.12       10.87     +1.7% / +1.9%
+
+Leitura: a escala de linhas (V53-M1) custa ~0,2-0,3 % pela mediana, dentro da variacao entre
+passes; quase todo o custo da v5.3 vem da constante por palavra (V53-M2), 32 multiplicacoes
+em GF(2^16) por rodada. Os minimos oscilam mais que as medianas e nao servem para separar
+diferencas desta ordem.

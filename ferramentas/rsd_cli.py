@@ -86,8 +86,8 @@ def cmd_kat(as_json: bool = False) -> int:
     return 0 if all_ok else 1
 
 
-def cmd_kat52(as_json: bool = False) -> int:
-    """Verifica os vetores congelados da RSD-S v5.2 (somente Python; não exige compilador C)."""
+def cmd_kat53(as_json: bool = False) -> int:
+    """Verifica os vetores congelados da RSD-S v5.3 (somente Python; não exige compilador C)."""
     from bandlimited_dual_key import BandlimitedDualKeyEngine
     from rsd_s_v5_hardened import (
         R_V5,
@@ -96,7 +96,7 @@ def cmd_kat52(as_json: bool = False) -> int:
         serialize_state_v5,
     )
 
-    doc = json.loads((ROOT / "testes" / "vetores_v52.json").read_text(encoding="utf-8"))
+    doc = json.loads((ROOT / "testes" / "vetores_v53.json").read_text(encoding="utf-8"))
     engine = BandlimitedDualKeyEngine()
     results: list[dict[str, Any]] = []
     all_ok = True
@@ -128,7 +128,7 @@ def cmd_kat52(as_json: bool = False) -> int:
     else:
         for item in results:
             print(f"[{'PASS' if item['matched'] else 'FAIL'}] {item['name']} ({len(item['checks'])} campos)")
-        print(f"\nVetores v5.2 verificados: {len(results)} | status: {'PASS' if all_ok else 'FAIL'}")
+        print(f"\nVetores v5.3 verificados: {len(results)} | status: {'PASS' if all_ok else 'FAIL'}")
     return 0 if all_ok else 1
 
 
@@ -284,7 +284,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("kat", help="Verify all Known-Answer Test (KAT) vectors from vetores_v4.json")
-    sub.add_parser("kat52", help="Verify the frozen RSD-S v5.2 Known-Answer vectors from vetores_v52.json")
+    sub.add_parser("kat53", help="Verify the frozen RSD-S v5.3 Known-Answer vectors from vetores_v53.json")
     sub.add_parser("demo", help="Run interactive v1 vs v4 high-bit truncation & avalanche demo")
 
     bounds_p = sub.add_parser("bounds", help="Compute conservative Wide-Trail bounds")
@@ -314,8 +314,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "kat":
         return cmd_kat(as_json=args.json)
-    if args.command == "kat52":
-        return cmd_kat52(as_json=args.json)
+    if args.command == "kat53":
+        return cmd_kat53(as_json=args.json)
     if args.command == "demo":
         return cmd_demo(as_json=args.json)
     if args.command == "bounds":

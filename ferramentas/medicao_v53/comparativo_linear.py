@@ -1,4 +1,4 @@
-"""Linear/Walsh com máscaras genéricas e o mesmo N para RSD-S v5.2 e AES (comparação simétrica)."""
+"""Linear/Walsh com máscaras genéricas e o mesmo N para RSD-S v5.3 e AES (comparação simétrica)."""
 import json
 import sys, os
 from pathlib import Path
@@ -20,7 +20,7 @@ for r in (1,2,3):
     rng=np.random.default_rng(777+r)
     p=RSDKeyedV5(rl,key,n_sess=1,rounds=r,schedule_rounds=8,with_sha=False)
     o=attack_linear_walsh(p,n_samples=N,n_masks=64,rng=rng)
-    out[f'RSD-S v5.2 {r}R (generico)']=(o['max_z'],o['detected'])
+    out[f'RSD-S v5.3 {r}R (generico)']=(o['max_z'],o['detected'])
     for nm,k,ro in (('AES-128',key[:16],r),('AES-256',key,r)):
         pa=AESKeyedPRP(al,k,rounds=ro,final_no_mixcolumns=True)
         oa=attack_linear_walsh(pa,n_samples=N,n_masks=64,rng=np.random.default_rng(900+r))

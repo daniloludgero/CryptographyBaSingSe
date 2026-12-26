@@ -160,7 +160,11 @@ static inline uint16_t sbox_v5_ct(uint16_t u) {
 
 /*
  * Matriz pública Cauchy MDS 32x32 com permutação assimétrica de colunas
- * p(j) = (5*j + 1) mod 32 (quebra M^2 = 0x5E26*I descoberta no Lote B) +
+ * p(j) = (5*j + 1) mod 32 (quebra M^2 = 0x5E26*I descoberta no Lote B) e, na v5.3,
+ * escala de linhas D = diag(alpha^i) com alpha = 2 (remove o autovetor (1,...,1):
+ * na v5.2 todas as somas de linha valiam 0x1731, o polinômio característico era
+ * x^32 + 0xB54C = (x + 0x1731)^32 e M^32 = 0xB54C*I. Escalar linhas preserva MDS,
+ * porque todo menor k x k fica multiplicado pelo produto dos d_i das linhas) +
  * Tabela pública de base de bits CAUCHY_BIT_BASIS[j][bit][i] para multiplicação
  * MDS vetorial em 16 passos (em vez de 32*32*16 = 16.384 passos escalares).
  *
@@ -168,6 +172,8 @@ static inline uint16_t sbox_v5_ct(uint16_t u) {
  * de loop públicas (j = 0..31, bit = 0..15), NUNCA por valores secretos!
  */
 static uint16_t CAUCHY_MDS[RSD_W][RSD_W];
+/* Potências de alpha = 2, gerador de GF(2^16)*, para a escala de linhas da MDS (v5.3). */
+static uint16_t ALPHA_POW_V53[RSD_W];
 static uint16_t CAUCHY_BIT_BASIS[RSD_W][16][RSD_W] __attribute__((aligned(32)));
 /* Estados: 0 = não inicializado, 1 = inicializando, 2 = pronto (RT-F2-02: thread-safe) */
 static int CAUCHY_INIT = 0;
@@ -179,11 +185,16 @@ static void init_cauchy_mds(void) {
     int expected = 0;
     if (__atomic_compare_exchange_n(
             &CAUCHY_INIT, &expected, 1, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
+        uint16_t alpha_acc = 1u;
+        for (int i = 0; i < RSD_W; ++i) {
+            ALPHA_POW_V53[i] = alpha_acc;
+            alpha_acc = gf16_mul_ct(alpha_acc, 2u);
+        }
         for (int i = 0; i < RSD_W; ++i) {
             for (int j = 0; j < RSD_W; ++j) {
                 int perm_j = (5 * j + 1) % RSD_W;
                 uint16_t denom = (uint16_t)(i ^ (RSD_W + perm_j));
-                CAUCHY_MDS[i][j] = gf16_inv_ct(denom);
+                CAUCHY_MDS[i][j] = gf16_mul_ct(ALPHA_POW_V53[i], gf16_inv_ct(denom));
             }
         }
         for (int j = 0; j < RSD_W; ++j) {

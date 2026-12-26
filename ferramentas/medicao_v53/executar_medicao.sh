@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Reproduz as medições da RSD-S v5.2. Uso: ferramentas/medicao_v52/executar_medicao.sh [cpu_fixa] [pasta_de_saida]
-# Requisitos: gcc, python3, numpy, scipy (apenas para o comparativo linear). Leva cerca de 10 a 15 minutos.
+# Reproduz as medições da RSD-S v5.3. Uso: ferramentas/medicao_v53/executar_medicao.sh [cpu_fixa] [pasta_de_saida]
+# Requisitos: gcc, python3, numpy, scipy (apenas para o comparativo linear). Leva cerca de 4 minutos.
 set -euo pipefail
 CPU="${1:-2}"; AQUI="$(cd "$(dirname "$0")" && pwd)"; RAIZ="$(cd "$AQUI/../.." && pwd)"
-SAIDA="${2:-$RAIZ/resultados/v5_2/medicao_local}"; mkdir -p "$SAIDA"; TMP="$(mktemp -d)"; export CPU_FIXA="$CPU"
+SAIDA="${2:-$RAIZ/resultados/v5_3/medicao_local}"; mkdir -p "$SAIDA"; TMP="$(mktemp -d)"; export CPU_FIXA="$CPU"
 CORE="$RAIZ/implementacao/c_core/rsd_s_v5_ct.c"
 { echo "cpu: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | xargs)"; echo "gcc: $(gcc --version | head -1)"
   echo "python: $(python3 --version)  numpy: $(python3 -c 'import numpy;print(numpy.__version__)')"

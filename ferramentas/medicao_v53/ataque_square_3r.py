@@ -1,6 +1,6 @@
-"""Ataque Square/Integral de recuperação da subchave equivalente da 3ª rodada (saída pré-SHA), RSD-S v5.2.
+"""Ataque Square/Integral de recuperação da subchave equivalente da 3ª rodada (saída pré-SHA), RSD-S v5.3.
 Modelo: chave desconhecida, textos claros escolhidos (estado de entrada), saída pré-SHA de 64 B observável.
-Alvo: k*_3 = rc_3·1 XOR M^{-1}·rk_3  (32 palavras de 16 bits = 512 bits)."""
+Alvo: k*_3[j] = rc_3 XOR (M^{-1}·rk_3)[j]  (32 palavras de 16 bits = 512 bits)."""
 import time, ctypes, json
 import numpy as np
 import sys, os

@@ -126,8 +126,8 @@
         },
         "M^32": {
           "diag_nonzero_of_32": 32,
-          "off_diag_nonzero_of_992": 0,
-          "total_nonzero_of_1024": 32
+          "off_diag_nonzero_of_992": 992,
+          "total_nonzero_of_1024": 1024
         },
         "M^33": {
           "diag_nonzero_of_32": 32,
@@ -141,57 +141,36 @@
         },
         "M^64": {
           "diag_nonzero_of_32": 32,
-          "off_diag_nonzero_of_992": 0,
-          "total_nonzero_of_1024": 32
+          "off_diag_nonzero_of_992": 992,
+          "total_nonzero_of_1024": 1024
         }
       },
-      "M_v5_1_all_non_multiples_of_32_fully_dense_1024_of_1024": true,
-      "M_v5_1_scalar_multiples_k_le_256": [
+      "M_v5_1_all_non_multiples_of_32_fully_dense_1024_of_1024": false,
+      "M_v5_1_powers_k_le_64_with_zero_entry": [
         {
-          "k": 32,
-          "scalar_hex": "0xb54c",
-          "scalar_int": 46412
+          "k": 14,
+          "zero_entries_of_1024": 1
         },
         {
-          "k": 64,
-          "scalar_hex": "0xeb4d",
-          "scalar_int": 60237
+          "k": 40,
+          "zero_entries_of_1024": 1
         },
         {
-          "k": 96,
-          "scalar_hex": "0x21d1",
-          "scalar_int": 8657
+          "k": 54,
+          "zero_entries_of_1024": 1
         },
         {
-          "k": 128,
-          "scalar_hex": "0x4937",
-          "scalar_int": 18743
-        },
-        {
-          "k": 160,
-          "scalar_hex": "0x3340",
-          "scalar_int": 13120
-        },
-        {
-          "k": 192,
-          "scalar_hex": "0x2fe6",
-          "scalar_int": 12262
-        },
-        {
-          "k": 224,
-          "scalar_hex": "0x9f4c",
-          "scalar_int": 40780
-        },
-        {
-          "k": 256,
-          "scalar_hex": "0xfc49",
-          "scalar_int": 64585
+          "k": 62,
+          "zero_entries_of_1024": 1
         }
       ],
-      "M_v5_1_first_scalar_power_k": 32,
-      "M_v5_1_power_32_scalar_hex": "0xb54c",
+      "M_v5_1_min_total_nonzero_k_le_64_of_1024": 1023,
+      "M_v5_1_scalar_multiples_k_le_256": [],
+      "M_v5_1_first_scalar_power_k": null,
+      "M_v5_1_power_32_is_scalar": false,
+      "M_v5_1_power_32_off_diag_nonzero_of_992": 992,
       "det_M_v5_0_hex": "0xb54c",
-      "det_M_v5_1_hex": "0xb54c",
+      "det_M_v5_1_hex": "0x91f",
       "minimal_polynomial_v5_0_degree": 2,
       "minimal_polynomial_v5_0_terms": [
         [
@@ -210,14 +189,138 @@
           "0x1"
         ],
         [
+          1,
+          "0x3ea5"
+        ],
+        [
+          2,
+          "0x70bb"
+        ],
+        [
+          3,
+          "0x7f94"
+        ],
+        [
+          4,
+          "0x9ae9"
+        ],
+        [
+          5,
+          "0xdc44"
+        ],
+        [
+          6,
+          "0x5f6"
+        ],
+        [
+          7,
+          "0x88e"
+        ],
+        [
+          8,
+          "0xa90e"
+        ],
+        [
+          9,
+          "0xa926"
+        ],
+        [
+          10,
+          "0x9ada"
+        ],
+        [
+          11,
+          "0xd7c"
+        ],
+        [
+          12,
+          "0x6e8b"
+        ],
+        [
+          13,
+          "0xe020"
+        ],
+        [
+          14,
+          "0x5ecc"
+        ],
+        [
+          15,
+          "0x271a"
+        ],
+        [
+          16,
+          "0xbb1f"
+        ],
+        [
+          17,
+          "0x2d24"
+        ],
+        [
+          18,
+          "0xfae9"
+        ],
+        [
+          19,
+          "0x2d1f"
+        ],
+        [
+          20,
+          "0x329d"
+        ],
+        [
+          21,
+          "0xbaec"
+        ],
+        [
+          22,
+          "0x498b"
+        ],
+        [
+          23,
+          "0x913d"
+        ],
+        [
+          24,
+          "0xcb02"
+        ],
+        [
+          25,
+          "0x2a5d"
+        ],
+        [
+          26,
+          "0xce82"
+        ],
+        [
+          27,
+          "0xbb75"
+        ],
+        [
+          28,
+          "0x237f"
+        ],
+        [
+          29,
+          "0x4916"
+        ],
+        [
+          30,
+          "0xc6"
+        ],
+        [
+          31,
+          "0x763e"
+        ],
+        [
           32,
-          "0xb54c"
+          "0x91f"
         ]
       ],
-      "characteristic_polynomial_v5_1": "x^32 + 0xb54c",
+      "characteristic_polynomial_v5_1_nonzero_terms_of_33": 33,
       "multiplicative_order_M_v5_0": 43690,
-      "multiplicative_order_M_v5_1": 699040,
-      "order_expansion_factor": 16
+      "multiplicative_order_M_v5_1": null,
+      "order_expansion_factor": null
     }
   },
   "mds_property_and_branch_number": {
@@ -264,11 +367,11 @@
   "reflection_involution_and_integral_1r_4r": {
     "M_v5_0_is_symmetric": true,
     "M_v5_1_is_symmetric": false,
-    "M_v5_1_asymmetric_off_diag_entries_of_992": 904,
+    "M_v5_1_asymmetric_off_diag_entries_of_992": 988,
     "M_v5_0_inv_to_M_distinct_entry_ratios": 1,
-    "M_v5_1_inv_to_M_distinct_entry_ratios": 153,
+    "M_v5_1_inv_to_M_distinct_entry_ratios": 600,
     "dyadic_translations_commuting_with_M_v5_0_of_31": 31,
-    "dyadic_translations_commuting_with_M_v5_1_of_31": 1,
+    "dyadic_translations_commuting_with_M_v5_1_of_31": 0,
     "lambda_set_and_anf_1r_to_4r": {
       "v5_0": {
         "1R": {
@@ -277,7 +380,7 @@
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 15,
           "word0_anf_deg16_bits_of_16": 0,
-          "word0_anf_avg_monomials": 32724.5
+          "word0_anf_avg_monomials": 32821.62
         },
         "2R": {
           "lambda_nonzero_words_of_32": 0,
@@ -285,23 +388,23 @@
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 15,
           "word0_anf_deg16_bits_of_16": 0,
-          "word0_anf_avg_monomials": 32801.31
+          "word0_anf_avg_monomials": 32764.44
         },
         "3R": {
           "lambda_nonzero_words_of_32": 32,
-          "lambda_nonzero_bits_of_512": 273,
-          "word0_anf_min_degree": 15,
-          "word0_anf_max_degree": 16,
-          "word0_anf_deg16_bits_of_16": 11,
-          "word0_anf_avg_monomials": 32756.38
-        },
-        "4R": {
-          "lambda_nonzero_words_of_32": 32,
-          "lambda_nonzero_bits_of_512": 239,
+          "lambda_nonzero_bits_of_512": 241,
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 16,
           "word0_anf_deg16_bits_of_16": 8,
-          "word0_anf_avg_monomials": 32751.69
+          "word0_anf_avg_monomials": 32737.31
+        },
+        "4R": {
+          "lambda_nonzero_words_of_32": 32,
+          "lambda_nonzero_bits_of_512": 262,
+          "word0_anf_min_degree": 15,
+          "word0_anf_max_degree": 16,
+          "word0_anf_deg16_bits_of_16": 8,
+          "word0_anf_avg_monomials": 32786.62
         }
       },
       "v5_1": {
@@ -311,7 +414,7 @@
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 15,
           "word0_anf_deg16_bits_of_16": 0,
-          "word0_anf_avg_monomials": 32717.56
+          "word0_anf_avg_monomials": 32766.06
         },
         "2R": {
           "lambda_nonzero_words_of_32": 0,
@@ -319,26 +422,26 @@
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 15,
           "word0_anf_deg16_bits_of_16": 0,
-          "word0_anf_avg_monomials": 32822.75
+          "word0_anf_avg_monomials": 32756.94
         },
         "3R": {
           "lambda_nonzero_words_of_32": 32,
-          "lambda_nonzero_bits_of_512": 245,
+          "lambda_nonzero_bits_of_512": 256,
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 16,
-          "word0_anf_deg16_bits_of_16": 6,
-          "word0_anf_avg_monomials": 32776.69
+          "word0_anf_deg16_bits_of_16": 11,
+          "word0_anf_avg_monomials": 32801.75
         },
         "4R": {
           "lambda_nonzero_words_of_32": 32,
-          "lambda_nonzero_bits_of_512": 255,
+          "lambda_nonzero_bits_of_512": 257,
           "word0_anf_min_degree": 15,
           "word0_anf_max_degree": 16,
-          "word0_anf_deg16_bits_of_16": 8,
-          "word0_anf_avg_monomials": 32707.38
+          "word0_anf_deg16_bits_of_16": 10,
+          "word0_anf_avg_monomials": 32757.5
         }
       }
     }
   },
-  "execution_time_sec": 14.033
+  "execution_time_sec": 8.824
 }

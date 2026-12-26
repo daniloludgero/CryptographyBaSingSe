@@ -71,7 +71,7 @@ O repositório de origem **não traz correção** para os achados Baixos. Execut
 | Achado | O que é | Situação na v5.2 |
 |---|---|---|
 | RT-F1-02 | O bit mais alto das palavras 15 e 31 do estado de entrada é sempre 0 (as entradas são menores que 2^255 − 19) | Igual. O viés some após a 1ª rodada (130 e 135 de 256, perto de 128) |
-| RT-F1-03 | A constante de rodada é a mesma nas 32 palavras e as 32 linhas da MDS têm a mesma soma (`0x1731`) | Igual. Só a subchave quebra o subespaço simétrico |
+| RT-F1-03 | A constante de rodada é a mesma nas 32 palavras e as 32 linhas da MDS têm a mesma soma (`0x1731`) | Igual na v5.2: só a subchave quebra o subespaço simétrico. **Corrigido na v5.3** ([`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)) |
 | RT-F2-05 | A serialização isolada de 64 B não é injetiva: 65536 e outro valor colidem | Igual. No motor completo as entradas diferentes mudam o *folding*; a forma de 96 B distingue. Documentado na especificação, §3.2 |
 | RT-F2-06 | A tabela de 32 KiB ocupa o cache L1D inteiro; o núcleo emite `vzeroupper`, mas não zera `xmm0..15` antes de retornar | **Aberto** |
 

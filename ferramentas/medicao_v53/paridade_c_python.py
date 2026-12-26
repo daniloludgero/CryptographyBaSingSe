@@ -12,7 +12,7 @@ def compilar(flags, nome, destino):
     return so
 import numpy as np
 from rsd_s_v5_hardened import diffuse_rsd_s_v5_pre_sha, run_c_core_pre_sha, P_CURVE25519, serialize_state_v5
-kat=json.load(open(ROOT/'testes'/'vetores_v52.json'))['vectors']
+kat=json.load(open(ROOT/'testes'/'vetores_v53.json'))['vectors']
 rng=random.Random(20261123)
 casos=[(int(v['x']),int(v['y']),bytes.fromhex(v['s_hex']),int(v['n_sess']),int(v['rounds']),v['pre_sha_hex']) for v in kat]
 for _ in range(120):

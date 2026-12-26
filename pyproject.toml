@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "basingse-rsd-s"
-version = "0.6.0"
-description = "Laboratório de criptoanálise e implementações de referência da RSD-S v5.2, primitiva simétrica experimental (protótipo de pesquisa, não auditado)."
+version = "0.7.0"
+description = "Laboratório de criptoanálise e implementações de referência da RSD-S v5.3, primitiva simétrica experimental (protótipo de pesquisa, não auditado)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

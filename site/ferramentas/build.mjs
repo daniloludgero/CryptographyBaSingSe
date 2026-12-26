@@ -31,7 +31,7 @@ for (const l of ['pt', 'en']) {
 const cercos = JSON.parse(ler(join(SRC, 'dados/cercos.json')));
 const alcance = JSON.parse(ler(join(SRC, 'dados/alcance.json')));
 const paridade = JSON.parse(ler(join(SITE, 'dados/paridade.json')));
-const kats = JSON.parse(ler(join(SITE, 'dados/vetores_v52.json')));
+const kats = JSON.parse(ler(join(SITE, 'dados/vetores_v53.json')));
 
 function hashDir(dir) {
   const h = createHash('sha256');
@@ -46,8 +46,8 @@ const pyproject = ler(join(RAIZ, 'pyproject.toml'));
 const VERSOES = {
   site: (pyproject.match(/^version\s*=\s*"([^"]+)"/m) || [])[1] || '0',
   motor: sha(Buffer.from(hashDir(join(SRC, 'js/engine')) + sha(readFileSync(join(SRC, 'js/runes.js'))))).slice(0, 16),
-  spec: sha(readFileSync(join(RAIZ, 'especificacao/ESPECIFICACAO_V5_2.md'))).slice(0, 16),
-  kat: sha(readFileSync(join(SITE, 'dados/vetores_v52.json'))).slice(0, 16),
+  spec: sha(readFileSync(join(RAIZ, 'especificacao/ESPECIFICACAO_V5_3.md'))).slice(0, 16),
+  kat: sha(readFileSync(join(SITE, 'dados/vetores_v53.json'))).slice(0, 16),
   commit: commitCurto(),
 };
 
@@ -111,9 +111,9 @@ function fragCercos(ctx, resumo = false) {
     const d = c[ctx.lang];
     const est = { corrigido: 'ok', nao_corrigido: 'aberto', aberto: 'aberto' }[c.estado];
     const icone = c.estado === 'corrigido' ? '✓' : c.estado === 'aberto' ? '!' : '–';
-    return `<tr id="${c.id.toLowerCase()}"><th scope="row"><span class="mono">${c.id}</span><br>${esc(d.titulo)}</th><td><span class="tag ${c.sev}">${t('sev_' + c.sev)}</span></td><td>${esc(d.v51)}</td><td>${esc(d.v52)}<br><span class="tag ${est}"><span aria-hidden="true">${icone}</span> ${t('estado_' + c.estado)}</span></td></tr>`;
+    return `<tr id="${c.id.toLowerCase()}"><th scope="row"><span class="mono">${c.id}</span><br>${esc(d.titulo)}</th><td><span class="tag ${c.sev}">${t('sev_' + c.sev)}</span></td><td>${esc(d.v51)}</td><td>${esc(d.v53)}<br><span class="tag ${est}"><span aria-hidden="true">${icone}</span> ${t('estado_' + c.estado)}</span></td></tr>`;
   }).join('');
-  return `<div class="tabela-rolavel"><table><thead><tr><th>${t('corr_col_id')}</th><th>${t('corr_col_sev')}</th><th>${t('corr_col_v51')}</th><th>${t('corr_col_v52')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  return `<div class="tabela-rolavel"><table><thead><tr><th>${t('corr_col_id')}</th><th>${t('corr_col_sev')}</th><th>${t('corr_col_v51')}</th><th>${t('corr_col_v53')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 function fragGarantias(ctx) {
   const t = ctx.t;

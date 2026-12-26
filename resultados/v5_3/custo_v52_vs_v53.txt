@@ -1,0 +1,8 @@
+Mesma maquina, mesma compilacao (-O3 -mavx2), CPU fixa, 8 passes intercalados de 21 repeticoes
+versao     R   mediana us   minimo us   cpb (mediana)
+v52         8        21.77       21.42         782
+v53         8        21.79       21.16         783
+  custo da v5.3 em 8R: +0.1% pela mediana, -1.2% pelo minimo
+v52         4        10.94       10.77         393
+v53         4        10.94       10.77         393
+  custo da v5.3 em 4R: +0.0% pela mediana, -0.0% pelo minimo

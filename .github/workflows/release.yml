@@ -33,7 +33,7 @@ jobs:
         run: |
           python ferramentas/verificar_higiene.py
           python ferramentas/rsd_cli.py kat
-          python ferramentas/rsd_cli.py kat52
+          python ferramentas/rsd_cli.py kat53
           python -m unittest \
             testes/test_rsd_s_v4.py \
             testes/test_cli_and_repo.py \
@@ -45,12 +45,12 @@ jobs:
             testes/test_milestone3_threat_model_bounds.py \
             testes/test_v52_high_fixes.py \
             testes/test_v52_medium_fixes.py \
-            testes/test_vetores_v52.py -v
+            testes/test_vetores_v53.py -v
 
       - name: Pacotes Python e somas de verificação
         run: |
           python -m build
-          sha256sum dist/* testes/vetores_v4.json testes/vetores_v52.json > dist/SHA256SUMS.txt
+          sha256sum dist/* testes/vetores_v4.json testes/vetores_v52.json testes/vetores_v53.json > dist/SHA256SUMS.txt
 
       - name: Publicar release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
@@ -60,4 +60,5 @@ jobs:
             dist/*
             testes/vetores_v4.json
             testes/vetores_v52.json
+            testes/vetores_v53.json
             docs/historia/RELATORIO_FINAL.md

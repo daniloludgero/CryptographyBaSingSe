@@ -1,0 +1,34 @@
+[
+ {
+  "versao": "v5.2 (main)",
+  "nucleo_reproduzido": "5/5",
+  "automorfismos_nao_triviais_da_MDS": 1,
+  "simetrias": [
+   {
+    "sigma": "i -> i xor 16",
+    "orbitas": 16,
+    "dimensao_de_Fix_sigma_em_bits": 256,
+    "rodada_sem_chave_comuta": "40/40",
+    "autossimilaridade_8R_com_subchaves_relacionadas": "40/40",
+    "Fix_sigma_invariante_8R_com_subchaves_fracas": "40/40",
+    "probabilidade_de_subchave_HMAC_em_Fix_sigma": "2^-256 por subchave; 2^-2304 para as 9"
+   }
+  ],
+  "diagonal_invariante_8R_com_subchaves_fracas": "40/40",
+  "probabilidade_de_subchave_HMAC_na_diagonal": "2^-496 por subchave; 2^-4464 para as 9"
+ },
+ {
+  "versao": "v5.3",
+  "nucleo_reproduzido": "5/5",
+  "automorfismos_nao_triviais_da_MDS": 0,
+  "simetrias": [],
+  "diagonal_invariante_8R_com_subchaves_fracas": "0/40",
+  "probabilidade_de_subchave_HMAC_na_diagonal": "2^-496 por subchave; 2^-4464 para as 9"
+ },
+ {
+  "variante": "matriz da v5.2 + constante por palavra alpha^i * rc XOR i (candidata M2, retirada)",
+  "autossimilaridade_8R_com_relacao_de_subchaves_ajustada": "40/40",
+  "Fix_sigma_invariante_8R_com_classe_de_chaves_fracas_deslocada": "40/40",
+  "diagonal_invariante_8R_com_classe_de_chaves_fracas_deslocada": "40/40"
+ }
+]

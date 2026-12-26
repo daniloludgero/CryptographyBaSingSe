@@ -2,6 +2,13 @@
 
 > **Histórico da v4.** Este relatório descreve a primitiva **v4** e os ataques contra ela. A v5 corrigiu os achados aqui listados; mantemos o texto como registro. Ele não descreve a v5.2.
 
+> **Leitura crítica (revisão de 2026-12-26).** Uma releitura do código das ferramentas citadas encontrou ressalvas que o texto abaixo não faz. O texto original foi mantido como registro.
+> - **Ataque algébrico de 1 rodada:** é uma variante reduzida de 1 rodada, com o estado **pré-SHA** visível. `ferramentas/audit_algebraic_attack.py` recupera `K0` sem segredo, mas reconstrói `K1` usando `rc1`, que é derivado da chave mestra (`:184`, `:209`). Sem `rc1`, o atacante obtém `K̃1 ⊕ rc1`, que é uma **chave equivalente** dessa variante (basta para calculá-la), não `K1`. "100 % de `K0*` e `K1*`" deve ser lido assim.
+> - **Colapso em 2 rodadas (2^36,6):** é contagem de monômios; o sistema para 32 palavras não foi montado nem resolvido (só a instância de brinquedo com 2 palavras).
+> - **Extração de chave por tempo:** a demonstração monta as entradas com `rc1⁻¹`, derivado da chave (`ferramentas/audit_timing_discriminator.py:179`, `:304`, `:463`), e testa **16 hipóteses** que incluem a verdadeira (`:483`). O mergulho de tempo revela o valor combinado `K0 ⊕ rc1⁻¹`, e a busca entre os 2^16 candidatos reais não foi medida. O AUC de 1,0 vem de um candidato verdadeiro contra 15 falsos, sem intervalo de confiança.
+> - **DFA:** exige ler o estado **pré-SHA**, como o próprio relatório diz mais abaixo; não se aplica a quem só vê a saída pública.
+> - **Comparação com AES-256 e ChaCha20 (§7) e notas CVSS (§8):** são qualitativas ou estimadas, não medidas. A linha "AES requer ≥ 4 falhas por bloco" está **errada**: na literatura pública, uma DFA no AES recupera a chave com 1 ou 2 falhas bem posicionadas.
+
 ## Verificação Empírica de Exploits, Ataques Algébricos, Canais Laterais e Falhas Diferenciais
 
 **Primitiva Alvo**: BaSingSe / RSD-S v4 (`implementacao/rsd_s_v4_final.py`, `implementacao/mds_real.py`)  

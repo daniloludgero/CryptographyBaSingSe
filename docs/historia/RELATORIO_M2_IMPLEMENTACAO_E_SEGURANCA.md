@@ -2,6 +2,8 @@
 
 > **Histórico da v4.** Este relatório descreve a primitiva **v4** e os ataques contra ela. A v5 corrigiu os achados aqui listados; mantemos o texto como registro. Ele não descreve a v5.2.
 
+> **Leitura crítica (revisão de 2026-12-26).** Os valores de *t* da tabela de TVLA abaixo **não coincidem** com o arquivo bruto `resultados/sidechannel_timing_results.json`, que registra *t* = −60,51 (suíte 1), **−6,43 (suíte 1B, que lá é FAIL e aqui aparece como PASS)**, +1,71 (suíte 2) e −1 261,57 (suíte 3). O vazamento da v4 se confirma nos dois casos. A suíte 2, com cerca de 500 amostras por grupo, não tem poder para afirmar "tempo constante": não detectar não é provar ausência. O texto original foi mantido como registro.
+
 
 **Primitiva Alvo**: BaSingSe / RSD-S v4 (`implementacao/rsd_s_v4_final.py`, `implementacao/mds_real.py`)  
 **Escopo**: Auditoria de Implementação Física/Software — Canais Laterais de Tempo (TVLA), Microarquitetura de Cache, Segurança de Memória e Criptanálise por Injeção de Falhas Diferenciais (DFA)  

@@ -2,7 +2,7 @@
 
 Este documento registra o que foi **medido na v5.2** (não herdado da v5.1), como foi medido, em que máquina, e o que cada número **não** mostra. Todo número do [`README`](../../README.md) sobre a v5.2 aponta para cá.
 
-Os dados brutos estão em [`resultados/v5_2/`](../../resultados/v5_2/) e o roteiro para reproduzir está em [`ferramentas/medicao_v52/`](../../ferramentas/medicao_v52/).
+Os dados brutos estão em [`resultados/v5_2/`](../../resultados/v5_2/) e o roteiro para reproduzir estava em `ferramentas/medicao_v52/`, que na v5.3 passou a ser [`ferramentas/medicao_v53/`](../../ferramentas/medicao_v53/) e mede a v5.3. Para reproduzir os números da v5.2, use o código do ramo `main` ou da versão 0.6.0.
 
 ## 1. O que foi medido
 
@@ -79,7 +79,7 @@ As 126 entradas são os 6 vetores congelados mais 120 entradas aleatórias, em 1
 | **Controle:** aleatório contra aleatório | 2,18 | 1,85 |
 | *Réplica (outra execução da ferramenta entregue): fixo / zeros / controle* | *2,03 / 2,30 / 2,00* | n/a |
 
-Nas 12 execuções (6 originais e 6 da réplica) o máximo de |t| foi **2,30**, sempre abaixo de 4,5. Os sinais de *t* alternam entre as execuções e as magnitudes ficam na mesma ordem do controle (até 2,18). **Nenhum vazamento detectável nesta máquina.**
+Nas 36 execuções (3 testes × 6 execuções, na medição original e na réplica) o máximo de |t| foi **2,30**, sempre abaixo de 4,5. Os sinais de *t* alternam entre as execuções e as magnitudes ficam na mesma ordem do controle (até 2,18). **Nenhum vazamento detectável nesta máquina.**
 
 **O que não mostra:** o controle atinge 2,18 por ruído, então esta VM tem sensibilidade limitada, e um efeito muito pequeno poderia passar despercebido. Vale para este compilador, esta CPU e esta versão; **não** garante ausência de vazamento em outra microarquitetura, nem de canais laterais de cache fora do modelo (não houve medição com cache preparado por um adversário). O módulo Python **não** é tempo constante e não é alvo desta medição.
 
@@ -105,7 +105,7 @@ Modelo: chave desconhecida, textos claros escolhidos, saída **pré-SHA** (64 B)
 | Palavras recuperadas, conferidas contra a subchave verdadeira | **32 / 32** (512 bits) |
 | Tempo total | ≈ 10 s (6,6 s de consultas ao núcleo + 2,9 s de análise) |
 
-O relatório da v5.1 registrava 296 s: o novo roteiro usa a transformada de Walsh–Hadamard para calcular a correlação XOR em vez de força bruta. O ataque **não** se estende a 4 rodadas, onde a propriedade integral é destruída. Roteiro: [`ataque_square_3r.py`](../../ferramentas/medicao_v52/ataque_square_3r.py).
+O relatório da v5.1 registrava 296 s: o novo roteiro usa a transformada de Walsh–Hadamard para calcular a correlação XOR em vez de força bruta. O ataque **não** se estende a 4 rodadas, onde a propriedade integral é destruída. Roteiro: [`ataque_square_3r.py`](../../ferramentas/medicao_v53/ataque_square_3r.py) (hoje em `medicao_v53/`).
 
 **O que não mostra:** a API pública (`diffuse_rsd_s_v5`) passa a saída por SHA-256 ou SHAKE256 e **não expõe** o estado pré-SHA; este ataque vale para quem o observa (por exemplo, um uso interno do SPN sem a compressão final). Não diz nada sobre 8 rodadas.
 
@@ -139,12 +139,14 @@ A ferramenta entregue (`executar_medicao.sh`) foi executada de novo, do zero, nu
 | Antes (herdado da v5.1) | Agora (v5.2) |
 |---|---|
 | Latência de 16,26 µs por chamada | **29,6 µs** (≈ 1,8× mais lento: o Anti-DFA agora cobre todas as rodadas, e a CPU é outra) |
-| TVLA \|t\| = 0,32, medido na v5.1 | Máx. \|t\| = 2,30 em 12 execuções, medido na v5.2, com controle |
+| TVLA \|t\| = 0,32, medido na v5.1 | Máx. \|t\| = 2,30 em 36 execuções, medido na v5.2, com controle |
 | Quebra de 3R em ≈ 5 min | ≈ 10 s, reproduzida na v5.2 |
 | Linear 0R sem ressalva | 0R com máscaras genéricas; 1R com máscaras estruturais |
 | NIST 10/10 sem dizer a versão | Reexecutado na v5.2, com a ressalva de que a entrada é sintética |
 
 ## 5. Reproduzir
+
+No código da v5.2 (ramo `main` ou versão 0.6.0):
 
 ```bash
 ferramentas/medicao_v52/executar_medicao.sh 2 resultados/v5_2/minha_medicao

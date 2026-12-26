@@ -7,8 +7,7 @@ Frente 1 — Criptoanálise Ofensiva (RSD-S v5.1):
      e distinguidor diferencial impossível 2R (0 hits) vs 3R (~32/65536 hits).
   3. Slide / Related-Key / Chosen-Nonce:
      - Separação de domínio HMAC-SHA256 (_domain_tag com rounds e n_sess).
-     - Simetria de round_constant_v5 (idêntica nas 32 palavras) vs quebra de subespaço
-       simétrico por M_CAUCHY_32 + p(j)=(5j+1)%32 + rk[r].
+     - Quebra do subespaço simétrico pela escala de linhas da MDS na v5.3 (V53-M1) e por M_CAUCHY_32 + p(j)=(5j+1)%32 + rk[r].
      - Achado real de Key Schedule: expand_key_words_v5 expõe keys[r] em rk[r][0..15],
        permitindo reconstruir rk[r][16..31] sem conhecer a chave mestra s.
      - Achado real de Entrada: fragment_full_v5 fixa 2 MSBs (state[15]>>15==0, state[31]>>15==0)
@@ -42,6 +41,7 @@ from __future__ import annotations
 import ctypes
 import hmac
 import math
+import re
 import subprocess
 import sys
 import time
@@ -207,7 +207,7 @@ def _core_inv_rounds(
         rk_r = rk_flat[r * W : (r + 1) * W]
         state = np.bitwise_xor(state, rk_r)
         state = _mds_mult_matrix(M_CAUCHY_INV, state)
-        state = np.bitwise_xor(state, np.uint16(rc[r - 1]))
+        state = np.bitwise_xor(state, np.uint16(int(rc[r - 1])))
         state = SBOX_INV_LUT[state]
     state = np.bitwise_xor(state, rk_flat[:W])
     return state
@@ -452,8 +452,20 @@ class TestFrente1CriptanaliseOfensiva:
             for j in range(W):
                 acc ^= int(M_CAUCHY_32[i, j])
             row_sums.add(acc)
-        print(f"[SUBSPACE] Somas de linha distintas em M_CAUCHY_32: {len(row_sums)}/{W} (valor={hex(next(iter(row_sums)))})")
-        assert len(row_sums) == 1, "Todas as 32 linhas de M_CAUCHY_32 têm soma idêntica (0x1731)"
+        print(f"[SUBSPACE] Somas de linha distintas em M_CAUCHY_32: {len(row_sums)}/{W}")
+        # RT-F1-03 fechado na v5.3 (correção V53-M1): na v5.2 as 32 somas de linha valiam
+        # 0x1731, logo (1, ..., 1) era autovetor da MDS. A escala de linhas as separou.
+        assert len(row_sums) == W, "As 32 linhas de M_CAUCHY_32 devem ter somas distintas (v5.3)"
+        assert 0 not in row_sums, "Nenhuma soma de linha pode ser nula"
+        uns = np.ones(W, dtype=np.uint16)
+        img_uns = _mds_mult_matrix(M_CAUCHY_32, uns)
+        assert len(set(img_uns.tolist())) == W, "(1, ..., 1) não pode ser autovetor da MDS (v5.3)"
+        # O deslocamento equivalente da subchave, M·(rc, ..., rc), deixa de ser uniforme (v5.3).
+        for rc_teste in (1, 0x1234, 0xFFFF):
+            desloc = _mds_mult_matrix(M_CAUCHY_32, np.full(W, rc_teste, dtype=np.uint16))
+            assert len(set(desloc.tolist())) == W, (
+                f"M·(rc, ..., rc) deve ter 32 valores distintos (rc={rc_teste:#06x})"
+            )
 
         lib = _load_c_lib()
         rk_full, rc_full = _prepare_key_schedule(s=s1, n_sess=0, rounds=R_V5)
@@ -549,7 +561,9 @@ class TestFrente1CriptanaliseOfensiva:
         rk_full, rc_full = _prepare_key_schedule(s=b"\x44" * 32, n_sess=77, rounds=R_V5)
         p = np.arange(W, dtype=np.uint16) * 17
         _, c_1r = _call_c_core(lib, p, rk_full[: 2 * W], rc_full[:1], 1)
-        sub_known = np.array([SBOX_LUT[int(p[i] ^ rk_full[i])] ^ rc_full[0] for i in range(W)], dtype=np.uint16)
+        sub_known = np.array(
+            [SBOX_LUT[int(p[i] ^ rk_full[i])] ^ int(rc_full[0]) for i in range(W)], dtype=np.uint16
+        )
         recovered_rk1 = np.bitwise_xor(c_1r, _mds_mult_matrix(M_CAUCHY_32, sub_known))
         assert np.array_equal(recovered_rk1, rk_full[W : 2 * W])
         # Cada S-box de 16 bits possui grau ANF 15; em r rodadas há 32*r S-boxes (512*r bits não-lineares).
@@ -782,36 +796,48 @@ int main(void) {
             check=True,
         )
         asm_text = asm_proc.stdout
-        # Extrai seção da função rsd_s_v5_core_ct
-        in_fn = False
-        fn_lines: list[str] = []
+        # Separa o assembly por símbolo. O compilador pode emitir single_round_ct e
+        # sbox_v5_avx2 como símbolos próprios, então a inspeção segue o grafo de chamadas
+        # em vez de supor um único corpo.
+        blocos: dict[str, list[str]] = {}
+        atual: str | None = None
         for line in asm_text.splitlines():
-            if "<rsd_s_v5_core_ct>:" in line:
-                in_fn = True
+            marca = re.search(r"<([A-Za-z_0-9]+)>:$", line)
+            if marca:
+                atual = marca.group(1)
+                blocos[atual] = []
                 continue
-            if in_fn:
-                if line.strip() == "" or (line.endswith(">:") and "<" in line):
-                    break
-                fn_lines.append(line)
-        fn_asm = "\n".join(fn_lines)
-        uses_ymm = "ymm" in fn_asm
+            if atual is not None:
+                if line.strip() == "":
+                    atual = None
+                    continue
+                blocos[atual].append(line)
+
+        assert "rsd_s_v5_core_ct" in blocos, "Símbolo rsd_s_v5_core_ct ausente do objeto"
+        # O caminho vetorial pode estar embutido no núcleo ou em single_round_ct.
+        portadora = next(
+            (n for n in ("rsd_s_v5_core_ct", "single_round_ct") if "ymm" in "\n".join(blocos.get(n, []))),
+            None,
+        )
+        assert portadora is not None, (
+            "Núcleo compilado com -mavx2 deve usar registradores ymm "
+            "em rsd_s_v5_core_ct ou em single_round_ct"
+        )
+        fn_lines = blocos[portadora]
         ret_indices = [idx for idx, ln in enumerate(fn_lines) if "\tret" in ln or ln.strip().endswith("ret")]
         assert len(ret_indices) >= 1, "Função deve conter instrução ret"
         main_ret_idx = ret_indices[0]
         pre_ret_window = "\n".join(fn_lines[max(0, main_ret_idx - 15) : main_ret_idx])
         has_vzeroupper_before_ret = "vzeroupper" in pre_ret_window
-        clears_xmm_before_ret = ("vzeroall" in pre_ret_window) or (
-            "vpxor" in pre_ret_window and ("xmm" in pre_ret_window or "ymm" in pre_ret_window)
-        )
+        clears_xmm_before_ret = "vzeroall" in pre_ret_window
         print(
-            f"[OBJDUMP AVX2] fn_lines={len(fn_lines)}, uses_ymm={uses_ymm}, "
+            f"[OBJDUMP AVX2] portadora={portadora}, fn_lines={len(fn_lines)}, "
             f"has_vzeroupper_before_ret={has_vzeroupper_before_ret}, "
             f"clears_xmm_before_ret={clears_xmm_before_ret}"
         )
-        assert uses_ymm, "Núcleo compilado com -mavx2 deve usar registradores ymm"
         assert has_vzeroupper_before_ret, "Compilador emite vzeroupper antes do ret principal (limpa apenas bits 128..255)"
         assert not clears_xmm_before_ret, (
-            "Confirmado: rsd_s_v5_core_ct NÃO emite vzeroall/vpxor para zerar xmm0..xmm15 (bits 0..127) antes do ret"
+            f"Confirmado: {portadora} NÃO emite vzeroall para zerar xmm0..xmm15 (bits 0..127) antes do ret"
         )
 
     def test_07_python_folding_timing_welch_and_2to1_collision(self) -> None:

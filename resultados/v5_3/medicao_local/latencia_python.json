@@ -1,0 +1,26 @@
+{
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "init_engine_ms": 3.2,
+ "pre_sha_8r": {
+  "ms_mediana": 55.339,
+  "ms_min": 54.792,
+  "ms_max": 94.806
+ },
+ "api_32B_8r": {
+  "ms_mediana": 55.181,
+  "ms_min": 54.515,
+  "ms_max": 55.434
+ },
+ "api_64B_8r": {
+  "ms_mediana": 55.448,
+  "ms_min": 54.857,
+  "ms_max": 59.415
+ },
+ "dual_key_refactor_8r": {
+  "ms_mediana": 55.497,
+  "ms_min": 55.033,
+  "ms_max": 55.684
+ },
+ "derive_keys_8r_us": 11.0
+}

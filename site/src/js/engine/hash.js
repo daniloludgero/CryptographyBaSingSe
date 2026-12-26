@@ -1,5 +1,5 @@
 // SHA-256, HMAC-SHA-256 e SHAKE256 em JavaScript puro e síncrono.
-// Escritos para o laboratório da RSD-S v5.2 e conferidos contra hashlib/hmac do Python
+// Escritos para o laboratório da RSD-S v5.3 e conferidos contra hashlib/hmac do Python
 // (site/testes/paridade.test.js). NÃO são implementações para proteger dados reais:
 // não têm tempo constante nem controle de memória.
 

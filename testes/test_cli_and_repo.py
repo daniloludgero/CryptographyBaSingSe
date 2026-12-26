@@ -127,22 +127,25 @@ class TestRepositoryGovernanceAndAssets(unittest.TestCase):
             ".github/dependabot.yml",
             ".github/workflows/ci.yml",
             ".github/workflows/release.yml",
-            "especificacao/ESPECIFICACAO_V5_2.md",
+            "especificacao/ESPECIFICACAO_V5_3.md",
             "especificacao/RESTRICOES_DE_PROJETO.md",
             "docs/evidencia/GARANTIAS_E_LIMITES.md",
             "docs/evidencia/COBERTURA_DE_CRIPTOANALISE.md",
             "docs/evidencia/MEDICOES_V5_2.md",
+            "docs/evidencia/MEDICOES_V5_3.md",
+            "docs/evidencia/CORRECOES_V5_3.md",
             "site/README.md",
             "site/ferramentas/build.mjs",
             ".github/workflows/pages.yml",
             "docs/evidencia/CORRECOES_V5_2.md",
             "ferramentas/verificacao_correcoes_v52/reproduzir.py",
-            "ferramentas/medicao_v52/executar_medicao.sh",
+            "ferramentas/medicao_v53/executar_medicao.sh",
             "resultados/v5_2/medicoes_v52_20261123.json",
             "docs/evidencia/OBJETIVO_E_MODELO_DE_AMEACA.md",
             "docs/DESAFIO.md",
             "docs/historia/RELATORIO_FINAL.md",
             "testes/vetores_v52.json",
+            "testes/vetores_v53.json",
         ]
         for rel_path in required_files:
             with self.subTest(path=rel_path):
@@ -187,11 +190,11 @@ class TestRepositoryGovernanceAndAssets(unittest.TestCase):
                 with self.subTest(readme=name, target=target):
                     self.assertTrue((ROOT / target).exists(), f"{name}: link quebrado -> {target}")
 
-    def test_cli_kat52_passes_all_v52_vectors(self) -> None:
+    def test_cli_kat53_passes_all_v53_vectors(self) -> None:
         out = io.StringIO()
         err = io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
-            code = rsd_cli.main(["--json", "kat52"])
+            code = rsd_cli.main(["--json", "kat53"])
         self.assertEqual(code, 0, err.getvalue())
         payload = json.loads(out.getvalue())
         self.assertEqual(payload["status"], "PASS")

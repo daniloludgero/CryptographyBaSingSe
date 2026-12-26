@@ -1,0 +1,6 @@
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+python: Python 3.13.18  numpy: 2.5.3
+nucleo_sha256: 9f7fcc1d586c3c4a2e09ee45a363eef5805b8d347d7884a6a2d05659cac429e3
+kernel: Linux 6.18.44-fc-v5705
+cpu_fixa: 2

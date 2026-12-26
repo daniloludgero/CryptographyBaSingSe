@@ -446,12 +446,18 @@ def collect_metric3_audit_results() -> dict[str, Any]:
     powers_summary: dict[str, Any] = {}
     scalar_multiples_up_to_256: list[dict[str, Any]] = []
     all_non_multiples_32_fully_dense_up_to_64 = True
+    powers_with_zero_entry: list[dict[str, Any]] = []
+    min_total_nonzero_k_le_64 = 1024
     for k in range(1, 257):
         if k > 1:
             Mk = GF_TABLES.mat_mul(Mk, M51)
         diag_nz = sum(1 for i in range(32) if Mk[i, i] != 0)
         off_nz = sum(1 for i in range(32) for j in range(32) if i != j and Mk[i, j] != 0)
         if k <= 64:
+            total_nz = diag_nz + off_nz
+            min_total_nonzero_k_le_64 = min(min_total_nonzero_k_le_64, total_nz)
+            if total_nz != 1024:
+                powers_with_zero_entry.append({"k": k, "zero_entries_of_1024": 1024 - total_nz})
             if k % 32 != 0 and (diag_nz != 32 or off_nz != 992):
                 all_non_multiples_32_fully_dense_up_to_64 = False
             if k in (1, 2, 3, 4, 8, 16, 31, 32, 33, 63, 64):
@@ -490,6 +496,11 @@ def collect_metric3_audit_results() -> dict[str, Any]:
         ),
     )
     c32_val = int(M32[0, 0])
+    m32_off_nz = sum(1 for i in range(32) for j in range(32) if i != j and M32[i, j] != 0)
+    m32_is_scalar = m32_off_nz == 0 and len({int(M32[i, i]) for i in range(32)}) == 1
+    # Medido, não assumido: na v5.2 valia M^32 = 0xb54c * I; a escala de linhas da v5.3
+    # remove toda potência escalar, então o primeiro k escalar passa a ser medido.
+    first_scalar_power = scalar_multiples_up_to_256[0]["k"] if scalar_multiples_up_to_256 else None
 
     # 5. Determinant, Characteristic Polynomial, Minimal Polynomial & Multiplicative Order
     det_v50, rank_v50 = GF_TABLES.det_and_rank(M50)
@@ -516,9 +527,10 @@ def collect_metric3_audit_results() -> dict[str, Any]:
     bm_deg_51, bm_terms_51 = run_bm_for_matrix(M51)
 
     ord_c0 = gf16_mult_order(0x5E26)
-    ord_c32 = gf16_mult_order(c32_val)
     mult_order_v50 = 2 * ord_c0
-    mult_order_v51 = 32 * ord_c32
+    # A fórmula 32 * ordem(c32) só vale quando M^32 = c32 * I. Sem potência escalar,
+    # a ordem multiplicativa não é dada por ela e fica sem valor medido.
+    mult_order_v51 = 32 * gf16_mult_order(c32_val) if m32_is_scalar else None
 
     # 6. MDS Minors (1x1, all 246,016 2x2, sampled k in {3,4,8,16}, exhaustive k in {31,32}) & Branch Number B=33
     m1_nonzero = int(np.count_nonzero(M51))
@@ -617,19 +629,27 @@ def collect_metric3_audit_results() -> dict[str, Any]:
                 "M_v5_0_squared_diag_values_hex": [hex(v) for v in m50_2_diag_set],
                 "M_v5_1_powers_k_1_to_64_summary": powers_summary,
                 "M_v5_1_all_non_multiples_of_32_fully_dense_1024_of_1024": all_non_multiples_32_fully_dense_up_to_64,
+                # Na v5.3 as potências se comportam como as de uma matriz genérica: alguns k
+                # trazem uma entrada nula isolada, sem significado estrutural. O esperado para
+                # 64 potências de 1.024 entradas sobre GF(2^16) é 64*1024/65536 = 1 entrada nula.
+                "M_v5_1_powers_k_le_64_with_zero_entry": powers_with_zero_entry,
+                "M_v5_1_min_total_nonzero_k_le_64_of_1024": min_total_nonzero_k_le_64,
                 "M_v5_1_scalar_multiples_k_le_256": scalar_multiples_up_to_256,
-                "M_v5_1_first_scalar_power_k": 32,
-                "M_v5_1_power_32_scalar_hex": hex(c32_val),
+                "M_v5_1_first_scalar_power_k": first_scalar_power,
+                "M_v5_1_power_32_is_scalar": m32_is_scalar,
+                "M_v5_1_power_32_off_diag_nonzero_of_992": m32_off_nz,
                 "det_M_v5_0_hex": hex(det_v50),
                 "det_M_v5_1_hex": hex(det_v51),
                 "minimal_polynomial_v5_0_degree": bm_deg_50,
                 "minimal_polynomial_v5_0_terms": bm_terms_50,
                 "minimal_polynomial_v5_1_degree": bm_deg_51,
                 "minimal_polynomial_v5_1_terms": bm_terms_51,
-                "characteristic_polynomial_v5_1": "x^32 + 0xb54c",
+                "characteristic_polynomial_v5_1_nonzero_terms_of_33": len(bm_terms_51),
                 "multiplicative_order_M_v5_0": mult_order_v50,
                 "multiplicative_order_M_v5_1": mult_order_v51,
-                "order_expansion_factor": mult_order_v51 // mult_order_v50,
+                "order_expansion_factor": (
+                    mult_order_v51 // mult_order_v50 if mult_order_v51 is not None else None
+                ),
             },
         },
         "mds_property_and_branch_number": {
@@ -692,16 +712,28 @@ class TestR3Metric3MDSAlgebra(unittest.TestCase):
             self.assertEqual(p_sum[k_str]["off_diag_nonzero_of_992"], 992)
             self.assertEqual(p_sum[k_str]["total_nonzero_of_1024"], 1024)
 
-        self.assertTrue(comp["M_v5_1_all_non_multiples_of_32_fully_dense_1024_of_1024"])
-        self.assertEqual(comp["M_v5_1_first_scalar_power_k"], 32)
-        self.assertEqual(comp["M_v5_1_power_32_scalar_hex"], "0xb54c")
+        # v5.3: a escala de linhas removeu toda potência escalar. As potências passam a se
+        # comportar como as de uma matriz genérica, com entradas nulas isoladas em alguns k
+        # (4 potências de 1 a 64, uma entrada cada, contra 1 esperada ao acaso).
+        self.assertEqual(comp["M_v5_1_scalar_multiples_k_le_256"], [])
+        self.assertIsNone(comp["M_v5_1_first_scalar_power_k"])
+        self.assertFalse(comp["M_v5_1_power_32_is_scalar"])
+        self.assertEqual(comp["M_v5_1_power_32_off_diag_nonzero_of_992"], 992)
+        self.assertEqual(comp["M_v5_1_min_total_nonzero_k_le_64_of_1024"], 1023)
+        self.assertEqual(
+            [e["k"] for e in comp["M_v5_1_powers_k_le_64_with_zero_entry"]], [14, 40, 54, 62]
+        )
+        for e in comp["M_v5_1_powers_k_le_64_with_zero_entry"]:
+            self.assertEqual(e["zero_entries_of_1024"], 1)
         self.assertEqual(comp["det_M_v5_0_hex"], "0xb54c")
-        self.assertEqual(comp["det_M_v5_1_hex"], "0xb54c")
+        self.assertEqual(comp["det_M_v5_1_hex"], "0x91f")
         self.assertEqual(comp["minimal_polynomial_v5_0_degree"], 2)
         self.assertEqual(comp["minimal_polynomial_v5_1_degree"], 32)
+        # Na v5.2 o polinômio tinha 2 termos não nulos (x^32 + 0xb54c); agora tem os 33.
+        self.assertEqual(comp["characteristic_polynomial_v5_1_nonzero_terms_of_33"], 33)
         self.assertEqual(comp["multiplicative_order_M_v5_0"], 43690)
-        self.assertEqual(comp["multiplicative_order_M_v5_1"], 699040)
-        self.assertEqual(comp["order_expansion_factor"], 16)
+        self.assertIsNone(comp["multiplicative_order_M_v5_1"])
+        self.assertIsNone(comp["order_expansion_factor"])
 
     def test_03_mds_minors_and_exact_branch_number_33(self) -> None:
         mds = self.results["mds_property_and_branch_number"]
@@ -721,11 +753,14 @@ class TestR3Metric3MDSAlgebra(unittest.TestCase):
         refl = self.results["reflection_involution_and_integral_1r_4r"]
         self.assertTrue(refl["M_v5_0_is_symmetric"])
         self.assertFalse(refl["M_v5_1_is_symmetric"])
-        self.assertEqual(refl["M_v5_1_asymmetric_off_diag_entries_of_992"], 904)
+        # v5.3: a escala de linhas aumentou a assimetria (988 de 992, contra 904 na v5.2),
+        # as razões distintas entre M^-1 e M (600, contra 153) e zerou as translações
+        # diádicas que comutavam com M (0 de 31, contra 1 na v5.2).
+        self.assertEqual(refl["M_v5_1_asymmetric_off_diag_entries_of_992"], 988)
         self.assertEqual(refl["M_v5_0_inv_to_M_distinct_entry_ratios"], 1)
-        self.assertEqual(refl["M_v5_1_inv_to_M_distinct_entry_ratios"], 153)
+        self.assertEqual(refl["M_v5_1_inv_to_M_distinct_entry_ratios"], 600)
         self.assertEqual(refl["dyadic_translations_commuting_with_M_v5_0_of_31"], 31)
-        self.assertEqual(refl["dyadic_translations_commuting_with_M_v5_1_of_31"], 1)
+        self.assertEqual(refl["dyadic_translations_commuting_with_M_v5_1_of_31"], 0)
 
         v51_anf = refl["lambda_set_and_anf_1r_to_4r"]["v5_1"]
         self.assertEqual(v51_anf["1R"]["lambda_nonzero_words_of_32"], 0)

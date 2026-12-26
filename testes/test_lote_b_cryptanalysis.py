@@ -44,6 +44,30 @@ from rsd_s_v5_hardened import (  # noqa: E402
 )
 
 
+def _gf_matrix_inverse(mat: np.ndarray) -> np.ndarray:
+    """Inversa de uma matriz n x n sobre GF(2^16) por eliminação de Gauss-Jordan.
+
+    A v5.2 permitia o atalho M^-1[j, i] = 0x5E26^-1 * base[p(j), i], que vinha de
+    M_base^2 = 0x5E26 * I. A v5.3 escala as linhas da MDS justamente para remover essa
+    degeneração, então a inversa passa a ser calculada no caso geral.
+    """
+    n = int(mat.shape[0])
+    aug = [
+        [int(mat[i, j]) for j in range(n)] + [1 if i == j else 0 for j in range(n)]
+        for i in range(n)
+    ]
+    for c in range(n):
+        piv = next(r for r in range(c, n) if aug[r][c] != 0)
+        aug[c], aug[piv] = aug[piv], aug[c]
+        inv_piv = gf_inv(aug[c][c])
+        aug[c] = [gf_mult(v, inv_piv) for v in aug[c]]
+        for r in range(n):
+            if r != c and aug[r][c] != 0:
+                fac = aug[r][c]
+                aug[r] = [v ^ gf_mult(fac, w) for v, w in zip(aug[r], aug[c])]
+    return np.array([row[n:] for row in aug], dtype=np.uint16)
+
+
 def _gf2_rank(mat: np.ndarray) -> int:
     m = mat.copy()
     rows, cols = m.shape
@@ -125,14 +149,15 @@ class TestLoteBCryptanalysis(unittest.TestCase):
         self.assertEqual(off_diag_v51, 992)
 
     def test_03_1r_bilinear_v4_fails_and_word_decoupled_succeeds(self) -> None:
-        # Como M_CAUCHY_32[:, j] = _M_CAUCHY_BASE[:, MDS_COL_PERM_V51[j]],
-        # a inversa exata M_INV satisfaz M_INV[j, i] = 0x5E26^{-1} * _M_CAUCHY_BASE[MDS_COL_PERM_V51[j], i].
-        c_inv = gf_inv(0x5E26)
-        M_INV = np.zeros((32, 32), dtype=np.uint16)
-        for j in range(32):
-            pj = MDS_COL_PERM_V51[j]
-            for i in range(32):
-                M_INV[j, i] = gf_mult(int(_M_CAUCHY_BASE[pj, i]), c_inv)
+        # A inversa da MDS da v5.3 é calculada por eliminação, sem o atalho algébrico
+        # que a v5.2 permitia, e conferida contra a identidade antes do uso.
+        M_INV = _gf_matrix_inverse(np.asarray(M_CAUCHY_32))
+        for i in range(32):
+            for j in range(32):
+                acc = 0
+                for k in range(32):
+                    acc ^= gf_mult(int(M_CAUCHY_32[i, k]), int(M_INV[k, j]))
+                self.assertEqual(acc, 1 if i == j else 0)
 
         def mds_inv(vec: np.ndarray) -> np.ndarray:
             out = np.zeros(32, dtype=np.uint16)
@@ -149,7 +174,7 @@ class TestLoteBCryptanalysis(unittest.TestCase):
         rk0_true = expand_key_words_v5(keys[0], 32)
         rk1_true = expand_key_words_v5(keys[1], 32)
         rc1_true = round_constant_v5(s, n_sess, 1, rounds=1)
-        k1_star_true = mds_inv(rk1_true) ^ np.uint16(rc1_true)
+        k1_star_true = mds_inv(rk1_true) ^ rc1_true
 
         # 1. Relação bilinear u * y == 1 de v4 falha em v5
         out0 = diffuse_rsd_s_v5_pre_sha(0, 0, s, n_sess, rounds=1)

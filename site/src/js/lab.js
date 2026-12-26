@@ -1,4 +1,4 @@
-// Laboratório da RSD-S v5.2. Tudo o que aparece é calculado pelo motor (engine/rsd.js), conferido bit a bit
+// Laboratório da RSD-S v5.3. Tudo o que aparece é calculado pelo motor (engine/rsd.js), conferido bit a bit
 // contra o Python nos testes do repositório. Os dois modos (Explorar e Verificar) leem o MESMO traço.
 import * as E from './engine/rsd.js';
 import { sha256, hex, fromHex } from './engine/hash.js';
@@ -341,8 +341,11 @@ const verificacoes = {
   somas() {
     const somas = new Set();
     for (let i = 0; i < 32; i++) { let q = 0; for (let j = 0; j < 32; j++) q ^= E.MDS[i * 32 + j]; somas.add(q); }
-    const rcs = new Set(Array.from(C.sch.rc));
-    return t('cerco_somas', { distintas: somas.size, valor: '0x' + hex4([...somas][0]), constantes: rcs.size, rounds: C.sch.rc.length });
+    // Deslocamento equivalente da subchave: M·(rc, ..., rc) tem na linha i o valor rc * (soma da linha i).
+    const rc = C.sch.rc[0];
+    const deslocamento = new Set();
+    for (let i = 0; i < 32; i++) { let q = 0; for (let j = 0; j < 32; j++) q ^= E.MDS[i * 32 + j]; deslocamento.add(E.gfMul(rc, q)); }
+    return t('cerco_somas', { distintas: somas.size, valores: deslocamento.size });
   },
 };
 function desenharCercos() {
@@ -355,7 +358,7 @@ function desenharCercos() {
     const art = el('article', { class: 'cartao cerco', id: `cerco-${c.id.toLowerCase()}` });
     art.innerHTML = `<h3><span class="mono">${c.id}</span> <span class="tag ${c.sev}">${t('sev_' + c.sev)}</span> <span class="tag ${est}">${t('estado_' + c.estado)}</span></h3>
 <p><strong>${esc(d.titulo)}</strong></p>
-<dl class="dl-tec"><dt>${t('corr_col_v51')}</dt><dd>${esc(d.v51)}</dd><dt>${t('corr_col_v52')}</dt><dd>${esc(d.v52)}</dd></dl>
+<dl class="dl-tec"><dt>${t('corr_col_v51')}</dt><dd>${esc(d.v51)}</dd><dt>${t('corr_col_v53')}</dt><dd>${esc(d.v53)}</dd></dl>
 <p class="suave pequeno">${t('cerco_nao_mostra')}: ${esc(d.limite)}</p>`;
     if (c.refazer) {
       const b = el('button', { type: 'button', class: 'btn sec pequeno' }, t('cerco_refazer'));
@@ -373,7 +376,7 @@ function desenharCercos() {
 function exportar() {
   const incluir = $('#exp-chave').checked;
   const obj = {
-    laboratorio: 'BaSingSe', primitiva: 'RSD-S v5.2', aviso: t('aviso_curto'),
+    laboratorio: 'BaSingSe', primitiva: 'RSD-S v5.3', aviso: t('aviso_curto'),
     entrada: { x: S.x.toString(), y: S.y.toString(), n_sess: S.nSess.toString(), rounds: S.rounds, bit_invertido: S.bit, saida_bytes: S.saida },
     chave: incluir ? hex(S.chave) : null,
     chaves_K: C.sch.keys.map(hex),

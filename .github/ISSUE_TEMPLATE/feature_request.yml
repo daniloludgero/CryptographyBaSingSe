@@ -24,7 +24,7 @@ body:
     attributes:
       label: Compatibility & Honesty Verification
       options:
-        - label: This proposal preserves backwards compatibility with `testes/vetores_v4.json` and `testes/vetores_v52.json`
+        - label: This proposal preserves backwards compatibility with `testes/vetores_v4.json` and `testes/vetores_v53.json`
           required: true
         - label: This proposal respects the scientific honesty rules in `especificacao/RESTRICOES_DE_PROJETO.md`
           required: true

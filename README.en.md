@@ -7,11 +7,11 @@
 
 # BaSingSe
 
-**A cryptanalysis lab for RSD-S v5.2, an experimental symmetric primitive. A wall proves itself when exposed to fire.**
+**A cryptanalysis lab for RSD-S v5.3, an experimental symmetric primitive. A wall proves itself when exposed to fire.**
 
 [![CI](https://github.com/daniloludgero/CryptographyBaSingSe/actions/workflows/ci.yml/badge.svg)](https://github.com/daniloludgero/CryptographyBaSingSe/actions/workflows/ci.yml)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
-![Version 0.6.0](https://img.shields.io/badge/version-0.6.0-informational)
+![Version 0.7.0](https://img.shields.io/badge/version-0.7.0-informational)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 
 > **Research prototype. Do not use in production.** RSD-S has had no independent audit, has no FIPS validation and has no security proof. The source code is available for study and research, but this is **not an open-source license**: commercial use requires a license from the author ([`COMMERCIAL.md`](COMMERCIAL.md)).
@@ -24,8 +24,8 @@
 |---|---|
 | Independent audit | **None** |
 | FIPS validation | **No** |
-| Formal security proof | **Conditional draft**, written for v5.1 and not yet updated to v5.2 ([`REDUCAO_QROM_RASCUNHO_V5_1.md`](especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md)). It does not certify post-quantum security |
-| Internal offensive review (red team) | 9 findings. The 2 **High** and 3 **Medium** findings were fixed in v5.2, and the same v5.1 exploit fails against the new code ([proof](docs/evidencia/CORRECOES_V5_2.md), Portuguese). The 4 **Low** findings were not fixed: 1 dissipates after round 1, 1 is broken by the round key, 1 is a documented property of the isolated function and **1 remains open** (L1D cache footprint and partial clearing of AVX2 registers) |
+| Formal security proof | **Conditional draft**, written for v5.1 and not yet updated to v5.3 ([`REDUCAO_QROM_RASCUNHO_V5_1.md`](especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md)). It does not certify post-quantum security |
+| Internal offensive review (red team) | 9 findings. The 2 **High** and 3 **Medium** findings were fixed in v5.2, and the same v5.1 exploit fails against the new code ([proof](docs/evidencia/CORRECOES_V5_2.md), Portuguese). Of the 4 **Low** findings, 1 was fixed in v5.3 (round-constant and MDS symmetry, [proof](docs/evidencia/CORRECOES_V5_3.md), Portuguese); of the other 3, 1 dissipates after round 1, 1 is a documented property of the isolated function and **1 remains open** (L1D cache footprint and partial clearing of AVX2 registers) |
 | Peer review | **Pending** |
 
 Details, and what each line does **not** guarantee: [`docs/evidencia/GARANTIAS_E_LIMITES.md`](docs/evidencia/GARANTIAS_E_LIMITES.md) (Portuguese).
@@ -42,7 +42,7 @@ RSD-S mixes a 512-bit state (32 words of 16 bits in GF(2^16)) over 8 rounds. Eac
                               SHA-256 (32 B)  or  SHAKE256 (64 B)  ──▶  output
 ```
 
-Full specification (Portuguese): [`especificacao/ESPECIFICACAO_V5_2.md`](especificacao/ESPECIFICACAO_V5_2.md).
+Full specification (Portuguese): [`especificacao/ESPECIFICACAO_V5_3.md`](especificacao/ESPECIFICACAO_V5_3.md).
 
 ## Quick start (60 seconds)
 
@@ -50,16 +50,35 @@ Full specification (Portuguese): [`especificacao/ESPECIFICACAO_V5_2.md`](especif
 git clone https://github.com/daniloludgero/CryptographyBaSingSe.git
 cd CryptographyBaSingSe
 pip install -r requirements.txt
-python3 ferramentas/rsd_cli.py kat52
+python3 ferramentas/rsd_cli.py kat53
 ```
 
-The last command checks the 6 frozen v5.2 vectors. For the full deterministic suite:
+The last command checks the 6 frozen v5.3 vectors. For the full deterministic suite:
 
 ```bash
 python3 -m unittest discover -s testes -p "test_*.py"
 ```
 
-`testes/test_vetores_v52.py` also compiles the C99 core and checks bit-for-bit parity with Python, so it needs `gcc`.
+`testes/test_vetores_v53.py` also compiles the C99 core and checks bit-for-bit parity with Python, so it needs `gcc`.
+
+## What v5.3 fixed
+
+v5.3 closes finding `RT-F1-03`, of Low severity, open since v5.1. The finding recorded two symmetries: the round constant was the same in all 32 words, and the 32 rows of the MDS matrix had the same sum. The analysis of the matrix went further than the record: `(1, …, 1)` was an eigenvector, the matrix had a single eigenvalue and `M³² = 0xb54c·I`, and one word permutation (swapping the two halves of the state) commuted with the matrix. Because of that, the constant's contribution was equivalent to adding a **uniform** value to the round key, which did not break the symmetry. The fix is **a single one**: scaling the MDS rows.
+
+| Property | On v5.2 | On v5.3 |
+|---|---|---|
+| Distinct MDS row sums | 1 of 32 | 32 of 32 |
+| Smallest scalar power `Mᵏ` | `k = 32` | none up to `k = 256` |
+| Constant's contribution equals a uniform round-key offset | 216 of 216 | 0 of 216 |
+| MDS property and branch number 33 | yes | yes |
+| Word permutations that commute with the MDS | 1 (swapping the two halves) | none |
+| Cost, same machine, 8 rounds | 21.77 µs | 21.79 µs (+0.1%) |
+
+```bash
+python3 ferramentas/verificacao_correcoes_v53/reproduzir.py
+```
+
+This fix was **not** a response to a break: none of the findings reduced the stated margin, and the weak-key classes it removes have probability 2⁻²⁵⁶ or less with the real key schedule (HMAC). It is **structural hardening**, with no demonstrated security gain. The remediation prescribed in the finding, a per-word constant, was implemented, measured and **withdrawn**: any constant can be absorbed into the round key, so it removes nothing an attack uses, and it cost +1.4% latency. Differential-linear, integral/Square and avalanche were measured on both versions with the same tool, and the 3-round attack still recovers all 512 bits. **The outputs changed**, so the v5.2 vectors do not reproduce with this code. Details, proof and limits: [`docs/evidencia/CORRECOES_V5_3.md`](docs/evidencia/CORRECOES_V5_3.md) (Portuguese).
 
 ## What v5.2 fixed
 
@@ -77,11 +96,11 @@ The v5.1 offensive review found 5 High and Medium severity flaws. All were fixed
 python3 ferramentas/verificacao_correcoes_v52/reproduzir.py
 ```
 
-The 4 Low severity findings were **not** fixed; 1 of them (leftover data in AVX2 registers) remains open. Details, costs and limits: [`docs/evidencia/CORRECOES_V5_2.md`](docs/evidencia/CORRECOES_V5_2.md) (Portuguese).
+The 4 Low severity findings were **not** fixed in v5.2; 1 of them was fixed in v5.3 (above), and 1 (leftover data in AVX2 registers) remains open. Details, costs and limits: [`docs/evidencia/CORRECOES_V5_2.md`](docs/evidencia/CORRECOES_V5_2.md) (Portuguese).
 
 ## Laboratory in the browser
 
-Flip a bit, fire the mirror beam, inject a fault into the two sentinels and check every vector, **with nothing to install**. The laboratory runs RSD-S v5.2 in your browser, in Portuguese and English, in Explore and Verify modes. The values are computed, and the engine code is checked bit for bit against Python and the C core.
+Flip a bit, fire the mirror beam, inject a fault into the two sentinels and check every vector, **with nothing to install**. The laboratory runs RSD-S v5.3 in your browser, in Portuguese and English, in Explore and Verify modes. The values are computed, and the engine code is checked bit for bit against Python and the C core.
 
 **<https://daniloludgero.github.io/CryptographyBaSingSe/en/lab/>** (available once the owner enables GitHub Pages). How it works and what it does not cover: [`site/README.md`](site/README.md) (Portuguese).
 
@@ -89,29 +108,29 @@ Flip a bit, fire the mirror beam, inject a fault into the two sentinels and chec
 
 | Result | What it does **not** show |
 |---|---|
-| **v5.2 vectors**: 6 vectors and 120 random inputs with C99 × Python parity (126 of 126) in three builds, and 24 of 24 injected faults detected ([`testes/vetores_v52.json`](testes/vetores_v52.json)) | That the construction is secure. It shows two implementations agree with each other |
+| **v5.3 vectors**: 6 vectors and 120 random inputs with C99 × Python parity (126 of 126) in three builds, and 24 of 24 injected faults detected ([`testes/vetores_v53.json`](testes/vetores_v53.json)) | That the construction is secure. It shows two implementations agree with each other |
 | **Wide-trail**: at least 66 active S-boxes over 4 rounds and 132 over 8; single-characteristic differential bound 2^-1848 | It does not sum trails and is not a security proof |
-| **Constant time** (v5.2): TVLA with 100,000 samples per group; max \|t\| 2.30 over 12 runs, the same order as the random-vs-random control (2.18); threshold 4.5; `-O3 -mavx2` | Absence of leakage on another CPU or compiler. The measurement VM is noisy, which limits sensitivity |
-| **Speed** (v5.2): 29.6 µs per call of the 8-round AVX2 core (≈ 2.06 MiB/s). Anti-DFA costs 1.95× (15.2 µs with a single stream) | Holds for one 2.10 GHz Xeon VM. It is the SPN core, without HMAC or the final hash. The Python reference takes ≈ 78 ms |
-| **NIST SP 800-22** (re-run on v5.2): 10 of 10 core and 12 of 12 extended tests on 1,024,000 bits of the 64-byte serialization | The data are synthetic uniform vectors passed through the v5.2 folding function, not the end-to-end engine. Statistical sanity, not security |
+| **Constant time** (v5.3): TVLA with 100,000 samples per group; max \|t\| 1.96 over 18 runs (2.88 with trimming, against 1.15 for the random-vs-random control); threshold 4.5; `-O3 -mavx2` | Absence of leakage on another CPU or compiler. The measurement VM is noisy, which limits sensitivity |
+| **Speed** (v5.3): 21.8 µs per call of the 8-round AVX2 core (≈ 2.80 MiB/s); v5.3 costs +0.1% over v5.2 on the same machine, within the variation. On v5.2, Anti-DFA cost 1.95× | Holds for one 2.30 GHz Xeon VM, not the one used for v5.2. It is the SPN core, without HMAC or the final hash. The Python reference takes ≈ 55 ms |
+| **NIST SP 800-22** (run on v5.2; the tested stage did not change in v5.3): 10 of 10 core and 12 of 12 extended tests on 1,024,000 bits of the 64-byte serialization | The data are synthetic uniform vectors passed through the folding function, not the end-to-end engine. Statistical sanity, not security |
 
-Method, environment, limits and the reproduction command: [`docs/evidencia/MEDICOES_V5_2.md`](docs/evidencia/MEDICOES_V5_2.md) (Portuguese). Raw data in [`resultados/v5_2/`](resultados/v5_2/).
+Method, environment, limits and the reproduction command: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md) (Portuguese). Raw data in [`resultados/v5_3/`](resultados/v5_3/).
 
 ## Reduced-round versions already broken
 
-RSD-S does not hide where it fails. With few rounds, structural attacks work: with the pre-SHA output observable, a Square/Integral attack recovers 512 bits of the equivalent 3-round subkey with 131,072 chosen plaintexts in about 10 seconds (reproduced on v5.2: [`ataque_square_3r.py`](ferramentas/medicao_v52/ataque_square_3r.py)). With 4 rounds the integral property disappears, and the public API hides the pre-SHA state. The official version uses 8 rounds. See [`docs/evidencia/COBERTURA_DE_CRIPTOANALISE.md`](docs/evidencia/COBERTURA_DE_CRIPTOANALISE.md) and the [public challenge](docs/DESAFIO.md).
+RSD-S does not hide where it fails. With few rounds, structural attacks work: with the pre-SHA output observable, a Square/Integral attack recovers 512 bits of the equivalent 3-round subkey with 131,072 chosen plaintexts in about 6 seconds (reproduced on v5.3: [`ataque_square_3r.py`](ferramentas/medicao_v53/ataque_square_3r.py)). With 4 rounds the integral property disappears, and the public API hides the pre-SHA state. The official version uses 8 rounds. See [`docs/evidencia/COBERTURA_DE_CRIPTOANALISE.md`](docs/evidencia/COBERTURA_DE_CRIPTOANALISE.md) and the [public challenge](docs/DESAFIO.md).
 
 ## Comparison with AES
 
-A harness of 5 automated attacks ran on AES-128, AES-256 and RSD-S v5.2 with the same tools. The maximum number of rounds at which the attack works:
+A harness of 5 automated attacks ran on AES-128, AES-256 and RSD-S v5.3 with the same tools. The maximum number of rounds at which the attack works:
 
-| Attack in the harness | AES-128 (10R) | AES-256 (14R) | RSD-S v5.2 (8R) |
+| Attack in the harness | AES-128 (10R) | AES-256 (14R) | RSD-S v5.3 (8R) |
 |---|---:|---:|---:|
 | Integral / Square | 3R | 3R | 2R |
 | Differential and truncated | 2R | 2R | 1R |
 | Linear / Walsh (generic masks, same N) | 1R | 1R | 0R |
 
-**Read with care.** This reach measures what the harness detects, not security. AES has over 25 years of public cryptanalysis, known attacks stronger than the harness and hardware acceleration. RSD-S has 8 rounds and no external review. With masks designed for the MDS structure, RSD-S is detected at 1R in the linear test. Method and source: [`docs/evidencia/MEDICOES_V5_2.md`](docs/evidencia/MEDICOES_V5_2.md) (Portuguese).
+**Read with care.** This reach measures what the harness detects, not security. AES has over 25 years of public cryptanalysis, known attacks stronger than the harness and hardware acceleration. RSD-S has 8 rounds and no external review. With masks that cancel the MDS, the linear test detects 1R, but that measures a single S-box, holds for any SPN and gives the same z in v5.2 and v5.3. Method and source: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md) (Portuguese).
 
 ## Security
 
@@ -131,7 +150,7 @@ Contributions go through a contributor license agreement ([`CLA.md`](CLA.md)); s
 
 ## History
 
-The primitive started as a linear transformation (v0) and went through diagnostic versions up to v4. Then came v5.0, v5.1 and v5.2, each fixing flaws found by the project's own attacks. The full story, mistakes included, is in [`docs/historia/RELATORIO_FINAL.md`](docs/historia/RELATORIO_FINAL.md) (Portuguese).
+The primitive started as a linear transformation (v0) and went through diagnostic versions up to v4. Then came v5.0, v5.1, v5.2 and v5.3, each fixing flaws found by the project's own attacks. The full story, mistakes included, is in [`docs/historia/RELATORIO_FINAL.md`](docs/historia/RELATORIO_FINAL.md) (Portuguese).
 
 ---
 

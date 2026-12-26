@@ -1,4 +1,4 @@
-// Motor de referência da RSD-S v5.2 para o navegador (JavaScript puro).
+// Motor de referência da RSD-S v5.3 para o navegador (JavaScript puro).
 // Porte fiel de implementacao/rsd_s_v5_hardened.py. A paridade bit a bit com o Python é
 // conferida em site/testes/paridade.test.js (vetores congelados + casos aleatórios + rastros).
 //
@@ -47,13 +47,18 @@ export function affine16(v) {
 export const SBOX = new Uint16Array(65536);
 for (let u = 0; u < 65536; u++) SBOX[u] = affine16(gfInv(u)) ^ AFFINE_CONST;
 
-// ---------- MDS 32x32: M[i][j] = (i xor (32 + p(j)))^-1, p(j) = (5j+1) mod 32 ----------
+// ---------- MDS 32x32: M[i][j] = alpha^i * (i xor (32 + p(j)))^-1, p(j) = (5j+1) mod 32 ----------
+// v5.3: escala de linhas D = diag(alpha^i), alpha = 2. Na v5.2 todas as 32 somas de linha
+// valiam 0x1731, logo (1, ..., 1) era autovetor, o polinômio característico era
+// x^32 + 0xB54C = (x + 0x1731)^32 e M^32 = 0xB54C * I. Escalar linhas preserva MDS, porque
+// todo menor k x k fica multiplicado pelo produto dos d_i das linhas escolhidas.
 export const MDS_COL_PERM = Array.from({ length: W }, (_, j) => (5 * j + 1) % W);
+export const ALPHA_POW = Uint16Array.from({ length: W }, (_, i) => EXP[i]);
 export const MDS = new Uint16Array(W * W);
 const LOGM = new Int32Array(W * W);
 for (let i = 0; i < W; i++) {
   for (let j = 0; j < W; j++) {
-    const v = gfInv(i ^ (32 + MDS_COL_PERM[j]));
+    const v = gfMul(ALPHA_POW[i], gfInv(i ^ (32 + MDS_COL_PERM[j])));
     MDS[i * W + j] = v;
     LOGM[i * W + j] = LOG[v];
   }
@@ -176,9 +181,9 @@ export function rawRounds(inState, sched, rounds = sched.rounds, out = new Uint1
 }
 
 /**
- * Núcleo com proteção Anti-DFA (v5.2): fluxos A e B percorrem R1..R e são comparados ao final.
+ * Núcleo com proteção Anti-DFA (desde a v5.2): fluxos A e B percorrem R1..R e são comparados ao final.
  * fault = { round, word, mask, modo } injeta uma falha. Modos:
- *   'A'      (padrão) só no fluxo A, na entrada da rodada `round`: é o que a v5.2 detecta.
+ *   'A'      (padrão) só no fluxo A, na entrada da rodada `round`: é o que a proteção detecta.
  *   'ambos'  a mesma falha nos dois fluxos: LIMITE da redundância (não é detectada).
  *   'antes'  no estado inicial, antes de copiar para A e B (ignora `round`): LIMITE (não é detectada).
  * Os modos 'ambos' e 'antes' são cenários didáticos construídos aqui; o núcleo C só injeta em A.

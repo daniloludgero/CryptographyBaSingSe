@@ -49,4 +49,4 @@ As definições formais estão no [rascunho QROM](../../especificacao/REDUCAO_QR
 
 ## Alvo numérico de segurança
 
-**Não declarado nesta versão.** Declarar um número (por exemplo, "128 bits") sem revisão externa e sem prova seria uma alegação que o projeto não consegue sustentar. Os limites genéricos (Grover, BHT) estão na [especificação](../../especificacao/ESPECIFICACAO_V5_2.md), seção 4, e não são garantia da construção.
+**Não declarado nesta versão.** Declarar um número (por exemplo, "128 bits") sem revisão externa e sem prova seria uma alegação que o projeto não consegue sustentar. Os limites genéricos (Grover, BHT) estão na [especificação](../../especificacao/ESPECIFICACAO_V5_3.md), seção 4, e não são garantia da construção.

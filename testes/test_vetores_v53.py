@@ -1,5 +1,5 @@
 """
-Verificação determinística dos vetores KAT congelados de RSD-S v5.2 (`testes/vetores_v52.json`).
+Verificação determinística dos vetores KAT congelados de RSD-S v5.3 (`testes/vetores_v53.json`).
 
 Valida:
   - Paridade exata bit-a-bit de todos os vetores contra Python (`rsd_s_v5_hardened.py`)
@@ -31,19 +31,19 @@ from rsd_s_v5_hardened import (  # noqa: E402
     serialize_state_v5,
 )
 
-KAT_PATH = ROOT / "testes" / "vetores_v52.json"
+KAT_PATH = ROOT / "testes" / "vetores_v53.json"
 C_SRC = ROOT / "implementacao" / "c_core" / "rsd_s_v5_ct.c"
 
 
-class TestVetoresV52KAT(unittest.TestCase):
-    """Confirma que todos os vetores KAT congelados de RSD-S v5.2 reproduzem exatamente."""
+class TestVetoresV53KAT(unittest.TestCase):
+    """Confirma que todos os vetores KAT congelados de RSD-S v5.3 reproduzem exatamente."""
 
     @classmethod
     def setUpClass(cls) -> None:
         cls.doc = json.loads(KAT_PATH.read_text(encoding="utf-8"))
         cls.eng = BandlimitedDualKeyEngine()
-        cls._tmpdir = tempfile.TemporaryDirectory(prefix="rsd_v52_kat_")
-        cls.so_path = Path(cls._tmpdir.name) / "lib_rsd_v52_kat.so"
+        cls._tmpdir = tempfile.TemporaryDirectory(prefix="rsd_v53_kat_")
+        cls.so_path = Path(cls._tmpdir.name) / "lib_rsd_v53_kat.so"
         subprocess.run(
             [
                 "gcc",
@@ -64,8 +64,8 @@ class TestVetoresV52KAT(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls._tmpdir.cleanup()
 
-    def test_kat_schema_and_all_v52_vectors_python_and_c99(self) -> None:
-        self.assertEqual(self.doc["primitive"], "RSD-S v5.2")
+    def test_kat_schema_and_all_v53_vectors_python_and_c99(self) -> None:
+        self.assertEqual(self.doc["primitive"], "RSD-S v5.3")
         vectors = self.doc["vectors"]
         self.assertGreaterEqual(len(vectors), 6)
 

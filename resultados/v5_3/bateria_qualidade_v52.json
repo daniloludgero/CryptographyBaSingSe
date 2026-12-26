@@ -1,0 +1,48 @@
+{
+  "primitiva": "RSD-S v5.2 (ramo main)",
+  "paridade_do_motor_de_medicao": "30/30",
+  "diferencial_linear": {
+    "1R": {
+      "maior_vies": 0.005177,
+      "acima_do_limiar": true
+    },
+    "2R": {
+      "maior_vies": 0.002312,
+      "acima_do_limiar": false
+    },
+    "3R": {
+      "maior_vies": 0.00103,
+      "acima_do_limiar": false
+    },
+    "4R": {
+      "maior_vies": 0.001225,
+      "acima_do_limiar": false
+    },
+    "pares_por_rodada": 262144,
+    "limiar_4_sigma": 0.003906,
+    "alcance": 1
+  },
+  "integral_square": {
+    "1R": {
+      "palavras_com_soma_nao_nula_de_32": 0,
+      "propriedade_integral_vale": true
+    },
+    "2R": {
+      "palavras_com_soma_nao_nula_de_32": 0,
+      "propriedade_integral_vale": true
+    },
+    "3R": {
+      "palavras_com_soma_nao_nula_de_32": 32,
+      "propriedade_integral_vale": false
+    }
+  },
+  "avalanche_8r": {
+    "amostras": 4096,
+    "media": 255.79,
+    "desvio": 11.29,
+    "minimo": 208,
+    "maximo": 305,
+    "ideal_media": 256.0,
+    "ideal_desvio": 11.31
+  }
+}

@@ -1,0 +1,203 @@
+{
+ "matriz_v52": {
+  "somas_de_linha_distintas": 1,
+  "soma_de_linha_unica": "0x1731",
+  "um_e_autovetor": true,
+  "polinomio_caracteristico_coef_nao_nulos_de_33": 2,
+  "polinomio_caracteristico_termos": {
+   "0": "0xb54c",
+   "32": "0x1"
+  },
+  "autovalores_em_GF(2^16)": [
+   {
+    "valor": "0x1731",
+    "dim_autoespaco": 1
+   }
+  ],
+  "indice_de_nilpotencia_de_M_mais_lambda_I": 32,
+  "potencias_escalares_k_ate_256": [
+   32,
+   64,
+   96,
+   128,
+   160,
+   192,
+   224,
+   256
+  ],
+  "entradas_assimetricas_fora_da_diagonal_de_992": 904,
+  "translacoes_diadicas_que_comutam_de_31": 1,
+  "razoes_distintas_Minv_sobre_M": 153,
+  "razoes_distintas_Minv_sobre_M_transposta": 1,
+  "inversa_e_transposta_com_escala_diagonal_de_colunas": true,
+  "determinante": "0xb54c"
+ },
+ "matriz_v53": {
+  "somas_de_linha_distintas": 32,
+  "soma_de_linha_unica": null,
+  "um_e_autovetor": false,
+  "polinomio_caracteristico_coef_nao_nulos_de_33": 33,
+  "polinomio_caracteristico_termos": "denso",
+  "autovalores_em_GF(2^16)": [
+   {
+    "valor": "0xd067",
+    "dim_autoespaco": 1
+   },
+   {
+    "valor": "0xf616",
+    "dim_autoespaco": 1
+   }
+  ],
+  "indice_de_nilpotencia_de_M_mais_lambda_I": null,
+  "potencias_escalares_k_ate_256": [],
+  "entradas_assimetricas_fora_da_diagonal_de_992": 988,
+  "translacoes_diadicas_que_comutam_de_31": 0,
+  "razoes_distintas_Minv_sobre_M": 600,
+  "razoes_distintas_Minv_sobre_M_transposta": 32,
+  "inversa_e_transposta_com_escala_diagonal_de_colunas": true,
+  "determinante": "0x91f"
+ },
+ "0x1731^32": "0xb54c",
+ "variantes": [
+  {
+   "matriz": "v5.2",
+   "constante": "uniforme rc",
+   "V_preservado_pela_rodada_sem_chave": true,
+   "contribuicao_da_constante_e_deslocamento_uniforme_da_subchave": true,
+   "autovalores_distintos_em_GF(2^16)": 1,
+   "potencias_escalares_k_ate_256": [
+    32,
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+   ]
+  },
+  {
+   "matriz": "v5.2",
+   "constante": "rc xor i",
+   "V_preservado_pela_rodada_sem_chave": false,
+   "contribuicao_da_constante_e_deslocamento_uniforme_da_subchave": false,
+   "autovalores_distintos_em_GF(2^16)": 1,
+   "potencias_escalares_k_ate_256": [
+    32,
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+   ]
+  },
+  {
+   "matriz": "v5.2",
+   "constante": "alpha^i rc xor i",
+   "V_preservado_pela_rodada_sem_chave": false,
+   "contribuicao_da_constante_e_deslocamento_uniforme_da_subchave": false,
+   "autovalores_distintos_em_GF(2^16)": 1,
+   "potencias_escalares_k_ate_256": [
+    32,
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+   ]
+  },
+  {
+   "matriz": "v5.3",
+   "constante": "uniforme rc",
+   "V_preservado_pela_rodada_sem_chave": false,
+   "contribuicao_da_constante_e_deslocamento_uniforme_da_subchave": false,
+   "autovalores_distintos_em_GF(2^16)": 2,
+   "potencias_escalares_k_ate_256": []
+  },
+  {
+   "matriz": "v5.3",
+   "constante": "rc xor i",
+   "V_preservado_pela_rodada_sem_chave": false,
+   "contribuicao_da_constante_e_deslocamento_uniforme_da_subchave": false,
+   "autovalores_distintos_em_GF(2^16)": 2,
+   "potencias_escalares_k_ate_256": []
+  },
+  {
+   "matriz": "v5.3",
+   "constante": "alpha^i rc xor i",
+   "V_preservado_pela_rodada_sem_chave": false,
+   "contribuicao_da_constante_e_deslocamento_uniforme_da_subchave": false,
+   "autovalores_distintos_em_GF(2^16)": 2,
+   "potencias_escalares_k_ate_256": []
+  }
+ ],
+ "absorcao_da_constante": [
+  {
+   "versao": "v5.2 (main)",
+   "nucleo_real_com_constante_absorvida_na_subchave_saida_identica": {
+    "8R": "20/20",
+    "1R": "8/8",
+    "2R": "8/8",
+    "4R": "8/8"
+   },
+   "deslocamento_equivalente_da_subchave_uniforme": "216/216"
+  },
+  {
+   "versao": "v5.3",
+   "nucleo_real_com_constante_absorvida_na_subchave_saida_identica": {
+    "8R": "20/20",
+    "1R": "8/8",
+    "2R": "8/8",
+    "4R": "8/8"
+   },
+   "deslocamento_equivalente_da_subchave_uniforme": "0/216"
+  }
+ ],
+ "sbox": {
+  "GF(2^2)": {
+   "elementos": 4,
+   "inversao_preserva": true,
+   "sbox_leva_para_dentro": 0
+  },
+  "GF(2^4)": {
+   "elementos": 16,
+   "inversao_preserva": true,
+   "sbox_leva_para_dentro": 0
+  },
+  "GF(2^8)": {
+   "elementos": 256,
+   "inversao_preserva": true,
+   "sbox_leva_para_dentro": 0
+  },
+  "afim16_comuta_com_rotacao_de_1_bit": true,
+  "sbox_comuta_com_rotacao_x_de_65536": 2,
+  "inversao_comuta_com_rotacao_x_de_65536": 3
+ },
+ "cast": {
+  "maximo_sobre_caracteres_e_mascaras": 0.636629,
+  "dois_sobre_pi": 0.63662,
+  "caractere_do_maximo": 2,
+  "mascara_do_maximo": "0x4000",
+  "minimo_do_melhor_por_caractere": 0.104508,
+  "log2_do_minimo": -3.258,
+  "mediana": 0.1656,
+  "erro_maximo_formula_vs_dft_direta": 2.2795242256290482e-14,
+  "homomorfismos": {
+   "(F2^16,+) -> (Z_p,+)": "trivial: ordens 2 e 65537 primas entre si",
+   "(GF*,x) -> (Z_p*,x)": "trivial: mdc(65535, 65536) = 1",
+   "(GF*,x) -> (Z_p,+)": "trivial: mdc(65535, 65537) = 1",
+   "(F2^16,+) -> (Z_p*,x)": "NAO trivial: x -> (-1)^(a.x), pois -1 tem ordem 2 em Z_p*"
+  }
+ },
+ "modo_cru": {
+  "estado_pre_sha_inteiro_recuperado_por_B_inversa_no_modo_cru": "5/5"
+ },
+ "chaves_fracas": {
+  "subchaves_de_rodada_em_V": "0/16000",
+  "probabilidade_por_subchave": "2^-496 (31 palavras iguais à primeira)"
+ }
+}

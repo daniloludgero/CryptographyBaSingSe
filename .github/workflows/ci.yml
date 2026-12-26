@@ -38,15 +38,15 @@ jobs:
           pip install -r requirements.txt
 
       - name: Compilação e verificação de sintaxe
-        run: python -m py_compile implementacao/*.py testes/*.py ferramentas/*.py ferramentas/medicao_v52/*.py site/ferramentas/*.py ferramentas/verificacao_correcoes_v52/*.py ferramentas/verificacao_correcoes_v52/historico_v5_1/*.py
+        run: python -m py_compile implementacao/*.py testes/*.py ferramentas/*.py ferramentas/medicao_v53/*.py site/ferramentas/*.py ferramentas/verificacao_correcoes_v52/*.py ferramentas/verificacao_correcoes_v52/historico_v5_1/*.py ferramentas/verificacao_correcoes_v53/*.py
 
       - name: Higiene (segredos e arquivos sensíveis)
         run: python ferramentas/verificar_higiene.py
 
-      - name: Vetores KAT da v4 e da v5.2
+      - name: Vetores KAT da v4 e da v5.3
         run: |
           python ferramentas/rsd_cli.py --json kat
-          python ferramentas/rsd_cli.py --json kat52
+          python ferramentas/rsd_cli.py --json kat53
 
   testes-unitarios:
     name: Testes determinísticos (${{ matrix.numpy-spec }})
@@ -84,7 +84,7 @@ jobs:
             testes/test_milestone3_threat_model_bounds.py \
             testes/test_v52_high_fixes.py \
             testes/test_v52_medium_fixes.py \
-            testes/test_vetores_v52.py -v
+            testes/test_vetores_v53.py -v
 
       - name: Suíte estatística de avalanche e MDS
         run: python testes/suite_testes_completa.py

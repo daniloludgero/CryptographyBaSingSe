@@ -46,7 +46,32 @@ DOMAIN_PREFIX_V5 = b"RSD-S-V5.1|CORE|"
 # escalar M^2 = 0x5E26 * I descoberta no Lote B (992/992 entradas fora da diagonal de M^2 não-nulas).
 MDS_COL_PERM_V51 = tuple((5 * j + 1) % W for j in range(W))
 _M_CAUCHY_BASE = build_cauchy_mds(W)
-M_CAUCHY_32 = _M_CAUCHY_BASE[:, MDS_COL_PERM_V51].copy()
+_M_CAUCHY_PERM = _M_CAUCHY_BASE[:, MDS_COL_PERM_V51].copy()
+
+
+def _alpha_powers(n: int) -> tuple[int, ...]:
+    """Potências de alpha = 2, gerador de GF(2^16)*."""
+    out: list[int] = []
+    v = 1
+    for _ in range(n):
+        out.append(v)
+        v = gf_mult(v, 2)
+    return tuple(out)
+
+
+ALPHA_POW_V53 = _alpha_powers(W)
+
+# Escala de linhas D = diag(alpha^i) aplicada à matriz de Cauchy permutada.
+# Motivo: na v5.2 todas as 32 somas de linha valiam 0x1731, logo (1, ..., 1) era
+# autovetor, o polinômio característico era x^32 + 0xB54C = (x + 0x1731)^32 e
+# M^32 = 0xB54C * I. A permutação de colunas da v5.1 não podia corrigir isso,
+# porque permutar colunas não altera soma de linha.
+# Escalar linhas preserva MDS: todo menor k x k de D * M fica multiplicado pelo
+# produto dos d_i das linhas escolhidas, todos não nulos. Número de ramificação 33.
+M_CAUCHY_32 = np.array(
+    [[gf_mult(ALPHA_POW_V53[i], int(_M_CAUCHY_PERM[i, j])) for j in range(W)] for i in range(W)],
+    dtype=np.uint32,
+)
 
 
 class FaultDetectedError(RuntimeError):
@@ -200,6 +225,10 @@ def _mds_mult_v5_ref(state: np.ndarray) -> np.ndarray:
 
 
 def _single_round_v5(state_in: np.ndarray, rc: int, rk_words: np.ndarray) -> np.ndarray:
+    # A mesma rc em todas as palavras. Em qualquer SPN a contribuição M·c da constante
+    # pode ser somada à subchave, então uma constante por palavra não tira nenhuma
+    # simetria que a escala de linhas da MDS (V53-M1) já não tire; ver
+    # docs/evidencia/CORRECOES_V5_3.md.
     sub = np.array([(sbox_v5_eval(int(state_in[i])) ^ rc) & MASK16 for i in range(W)], dtype=np.uint16)
     diffused = _mds_mult_v5_ref(sub)
     return np.bitwise_xor(diffused, rk_words)

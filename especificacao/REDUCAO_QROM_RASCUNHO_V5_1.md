@@ -1,16 +1,18 @@
-# Rascunho Formal de Redução QROM — RSD-S v5.1 e Dupla-Chave SIV (histórico, pendente de atualização para a v5.2)
+# Rascunho Formal de Redução QROM — RSD-S v5.1 e Dupla-Chave SIV (histórico, pendente de atualização para a v5.3)
 
-> **Rascunho condicional, escrito para a linha v5.1 e não atualizado para a v5.2.**
-> Este documento **não certifica segurança pós-quântica** e não foi revisado por terceiros. Antes de usá-lo como base de qualquer afirmação, observe as divergências conhecidas em relação à v5.2:
+> **Rascunho condicional, escrito para a linha v5.1 e não atualizado para a v5.2 nem para a v5.3.**
+> Este documento **não certifica segurança pós-quântica** e não foi revisado por terceiros. Antes de usá-lo como base de qualquer afirmação, observe as divergências conhecidas em relação à versão atual, a v5.3:
 >
-> | Ponto | No rascunho | Na v5.2 (ver [`ESPECIFICACAO_V5_2.md`](ESPECIFICACAO_V5_2.md)) |
+> | Ponto | No rascunho | Na v5.3 (ver [`ESPECIFICACAO_V5_3.md`](ESPECIFICACAO_V5_3.md)) |
 > | :--- | :--- | :--- |
 > | Expansão de chave | `K_r ‖ HMAC(K_r, "EXP\|" ‖ 1)` (1º bloco = `K_r` literal) | HMAC em **todos** os blocos (`block_idx = 0, 1`) |
 > | Anti-DFA | rodada final duplicada | dois fluxos A/B por `R1..R`, comparados ao final |
 > | *Folding* do `Z_65537` | `SHA-256` com rótulo `FOLD16`, uma chamada por coordenada | um fluxo `SHAKE256` com rótulo `FOLD16\|V5.2\|`, seleção por máscara |
 > | S-boxes ativas | texto dizia 132 em 4 rodadas | **66 em 4 rodadas**; 132 em 8 (correção já aplicada abaixo) |
+> | Camada linear | Cauchy com colunas permutadas | Cauchy com colunas permutadas **e linhas escaladas** por `αⁱ` (V53-M1); continua MDS, número de ramificação 33 |
+> | Constante de rodada | a mesma `rc_r` nas 32 palavras | a mesma `rc_r` nas 32 palavras (uma constante por palavra, V53-M2, foi medida e retirada) |
 >
-> As seções 2.2, 2.3 e 5 e os jogos híbridos `G_1`, `G_2` e `H_1`–`H_4` **precisam ser refeitos** para a v5.2 antes de qualquer revisão externa.
+> As seções 2.2, 2.3 e 5 e os jogos híbridos `G_1`, `G_2` e `H_1`–`H_4` **precisam ser refeitos** para a v5.3 antes de qualquer revisão externa.
 
 
 > [!CAUTION]

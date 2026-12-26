@@ -1,0 +1,43 @@
+{
+  "primitiva": "RSD-S",
+  "correcoes": {
+    "V53-M1": "escala de linhas D = diag(alpha^i) na MDS de Cauchy permutada"
+  },
+  "achado_fechado": "RT-F1-03",
+  "alpha_pow_v53_primeiros_8": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "v5_2": {
+    "versao": "v5.2",
+    "somas_de_linha_distintas_de_32": 1,
+    "uns_e_autovetor": true,
+    "menor_k_com_potencia_escalar_ate_64": 32,
+    "determinante_hex": "0xb54c",
+    "constante_equivale_a_deslocamento_uniforme_da_subchave": true,
+    "subespaco_diagonal_preservado": true,
+    "menores_1x1_nao_nulos_de_1024": 1024,
+    "menores_2x2_nao_nulos_de_246016": 246016,
+    "mds_preservada": true
+  },
+  "v5_3": {
+    "versao": "v5.3",
+    "somas_de_linha_distintas_de_32": 32,
+    "uns_e_autovetor": false,
+    "menor_k_com_potencia_escalar_ate_64": null,
+    "determinante_hex": "0x91f",
+    "constante_equivale_a_deslocamento_uniforme_da_subchave": false,
+    "subespaco_diagonal_preservado": false,
+    "menores_1x1_nao_nulos_de_1024": 1024,
+    "menores_2x2_nao_nulos_de_246016": 246016,
+    "mds_preservada": true
+  },
+  "v5_2_apresenta_as_degeneracoes": true,
+  "v5_3_livre_das_degeneracoes": true
+}

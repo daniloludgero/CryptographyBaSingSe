@@ -1,6 +1,6 @@
 # Site e laboratório (GitHub Pages)
 
-Site estático com a página inicial e o **laboratório** da RSD-S v5.2, em português e inglês. O laboratório executa o motor no navegador do visitante: tudo o que aparece é calculado, e cada valor é conferido bit a bit contra o Python e o núcleo C do repositório.
+Site estático com a página inicial e o **laboratório** da RSD-S v5.3, em português e inglês. O laboratório executa o motor no navegador do visitante: tudo o que aparece é calculado, e cada valor é conferido bit a bit contra o Python e o núcleo C do repositório.
 
 **Endereço:** <https://daniloludgero.github.io/CryptographyBaSingSe/>
 
@@ -12,11 +12,11 @@ Site estático com a página inicial e o **laboratório** da RSD-S v5.2, em port
 | `src/paginas/` | Modelos HTML (`index.html`, `lab.html`) com marcadores `{{t:chave}}` e `{{@fragmento}}` |
 | `src/i18n/` | Textos em português e inglês (um dicionário por idioma; o teste exige as mesmas chaves) |
 | `src/dados/` | Achados do red-team (`cercos.json`) e quadro de alcance (`alcance.json`) |
-| `src/js/engine/` | Motor: SHA-256, HMAC, SHAKE256 e a RSD-S v5.2 em JavaScript puro |
+| `src/js/engine/` | Motor: SHA-256, HMAC, SHAKE256 e a RSD-S v5.3 em JavaScript puro |
 | `src/js/` | `runes.js` (glifos), `lab.js` (interface), `ui.js`, `sessao.js`, `worker.js` (missão do feixe) |
 | `src/css/site.css` | Tokens de design (claro e escuro) e componentes |
 | `src/assets/` | Arte aprovada (cenas, logotipo, favicon) |
-| `dados/` | `vetores_v52.json` (cópia dos vetores congelados) e `paridade.json` (verdade do Python e do núcleo C) |
+| `dados/` | `vetores_v53.json` (cópia dos vetores congelados) e `paridade.json` (verdade do Python e do núcleo C) |
 | `ferramentas/build.mjs` | Gera `dist/`: as páginas, e as tabelas e grades estáticas calculadas pelo próprio motor |
 | `ferramentas/gerar_dados.py` | Regenera `dados/paridade.json` (leva ~2 min; precisa de `gcc`) |
 | `testes/` | Paridade, glifos, feixe e E2E |
@@ -34,7 +34,7 @@ O E2E usa Playwright e axe-core, que são **dependências só de desenvolvimento
 
 ## O que os testes garantem
 
-- **Paridade** (`paridade.test.js`): SHA-256, HMAC e SHAKE256 contra `hashlib`; S-box e MDS inteiras; os 6 vetores congelados da v5.2 (pré-hash, 32 B e 64 B); 300 casos aleatórios com 1 a 8 rodadas; rastro estado a estado; injeção de falha; contrato de entradas com as mesmas mensagens do Python; integral recalculado.
+- **Paridade** (`paridade.test.js`): SHA-256, HMAC e SHAKE256 contra `hashlib`; S-box e MDS inteiras; os 6 vetores congelados da v5.3 (pré-hash, 32 B e 64 B); 300 casos aleatórios com 1 a 8 rodadas; rastro estado a estado; injeção de falha; contrato de entradas com as mesmas mensagens do Python; integral recalculado.
 - **Glifos** (`runas.test.js`): as 65.536 palavras reconstroem o próprio valor lendo o pixel central de cada quadrante. O E2E repete isso nos pixels reais da tela, em claro e escuro.
 - **E2E** (`site.e2e.mjs`): nenhuma requisição a terceiros; CSP sem estilo nem script inline; Explorar e Verificar com os mesmos números; as missões; os 6 vetores e a adulteração; teclado; versão sem JavaScript; movimento reduzido; 320, 360 e 1280 px; alvos de toque de 44 px; vocabulário proibido; orçamentos de peso; acessibilidade automática (axe) em 4 páginas, 2 temas e 2 modos.
 

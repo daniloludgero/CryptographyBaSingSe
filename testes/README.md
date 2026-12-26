@@ -92,15 +92,37 @@ reduzidas nem truncadas silenciosamente.
 
 Os módulos `test_r3_*`, `test_r4_*` e `test_r5_*` reproduzem as campanhas de criptoanálise e levam vários minutos (a R5 leva cerca de 8). Eles exigem `scipy` (`pip install scipy`) e `gcc`, e gravam relatórios em `resultados/`. Rode-os com `python3 -m pytest testes/test_r5_m1_hardened_margin.py` (e semelhantes).
 
-## Medições da v5.2
+## Medições da v5.3
 
-A latência, o TVLA, a paridade C99 × Python, o ataque Square de 3 rodadas e o comparativo linear com o AES têm roteiro próprio, que reproduz todas as medições da v5.2 em cerca de 5 minutos:
+A latência, o TVLA, a paridade C99 × Python, o ataque Square de 3 rodadas e o comparativo linear com o AES têm roteiro próprio, que reproduz todas as medições da v5.3 em cerca de 4 minutos:
 
 ```bash
-ferramentas/medicao_v52/executar_medicao.sh 2 resultados/v5_2/minha_medicao
+ferramentas/medicao_v53/executar_medicao.sh 2 resultados/v5_3/minha_medicao
 ```
 
-Método, ambiente e limites: [`docs/evidencia/MEDICOES_V5_2.md`](../docs/evidencia/MEDICOES_V5_2.md).
+Método, ambiente e limites: [`docs/evidencia/MEDICOES_V5_3.md`](../docs/evidencia/MEDICOES_V5_3.md).
+
+## Prova das correções da v5.3
+
+Reconstrói a matriz e a constante da v5.2 a partir das fórmulas publicadas e roda o mesmo teste contra as duas versões, em menos de um minuto. A auditoria recalcula cada afirmação estrutural da documentação, com a v5.2 carregada do ramo `main`, em cerca de 2 minutos. A bateria de qualidade (diferencial-linear, integral e avalanche) leva cerca de 4 minutos por versão:
+
+```bash
+python3 ferramentas/verificacao_correcoes_v53/reproduzir.py
+```
+
+```bash
+python3 ferramentas/verificacao_correcoes_v53/auditoria_afirmacoes.py resultados/v5_3/minha_auditoria.json
+```
+
+```bash
+python3 ferramentas/verificacao_correcoes_v53/bateria_qualidade.py --versao v52 resultados/v5_3/minha_bateria_v52.json
+```
+
+```bash
+python3 ferramentas/verificacao_correcoes_v53/bateria_qualidade.py --versao v53 resultados/v5_3/minha_bateria_v53.json
+```
+
+Explicação: [`docs/evidencia/CORRECOES_V5_3.md`](../docs/evidencia/CORRECOES_V5_3.md).
 
 ## Prova das correções da v5.2
 
@@ -116,11 +138,11 @@ Explicação de cada achado: [`docs/evidencia/CORRECOES_V5_2.md`](../docs/eviden
 
 Os arquivos `*.cnf` com mais de 1 MB não ficam na árvore do repositório. Eles são publicados como *asset* de cada release, com soma SHA-256 (veja `ferramentas/LEIAME_CNF.md`). Os geradores em `implementacao/` os recriam: `rsd_round_cnf.py`, `rsd_differential_cnf.py`, `analise_duas_rodadas.py` e `mds_xor_synthesis.py`.
 
-## Vetores da v5.2
+## Vetores da v5.3
 
 ```bash
-python3 ferramentas/rsd_cli.py kat52
-python3 -m unittest testes/test_vetores_v52.py -v
+python3 ferramentas/rsd_cli.py kat53
+python3 -m unittest testes/test_vetores_v53.py -v
 ```
 
-O teste exige `gcc` para conferir a paridade Python ↔ C99; a CLI `kat52` confere só o Python.
+O teste exige `gcc` para conferir a paridade Python ↔ C99; a CLI `kat53` confere só o Python.
