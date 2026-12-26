@@ -1,0 +1,258 @@
+{
+ "motor_conferido": {
+  "v5.2 (main)": "30/30",
+  "v5.3": "30/30"
+ },
+ "1_condicoes_de_cauchy": {
+  "x_i_distintos": true,
+  "y_k_distintos": true,
+  "x_i": "0..31",
+  "y_k": "32..63",
+  "somas_x_i_mais_y_k_nulas_de_1024": 0,
+  "condicoes_conferidas": 1088,
+  "conclusao": "C é matriz de Cauchy legítima, logo MDS: todo menor de qualquer ordem tem fórmula fechada não nula"
+ },
+ "2_decomposicao": {
+  "v5.2 (main)": {
+   "M_igual_a_C_vezes_sigma_(forma_da_v5.2)": true,
+   "M_igual_a_D_vezes_C_vezes_sigma_(forma_da_v5.3)": false,
+   "alpha": 2,
+   "sigma": "p(j) = (5j+1) mod 32",
+   "sigma_esta_nas_duas_versoes": true,
+   "a_V53_M1_acrescenta": "apenas a escala de linhas D = diag(alpha^i)",
+   "zeros_na_diagonal_de_D": 0,
+   "entradas_conferidas": 1024,
+   "consequencia": "escalar linhas por constantes não nulas multiplica cada menor pelo produto delas; permutar colunas não o anula. MDS(M) <=> MDS(C)"
+  },
+  "v5.3": {
+   "M_igual_a_C_vezes_sigma_(forma_da_v5.2)": false,
+   "M_igual_a_D_vezes_C_vezes_sigma_(forma_da_v5.3)": true,
+   "alpha": 2,
+   "sigma": "p(j) = (5j+1) mod 32",
+   "sigma_esta_nas_duas_versoes": true,
+   "a_V53_M1_acrescenta": "apenas a escala de linhas D = diag(alpha^i)",
+   "zeros_na_diagonal_de_D": 0,
+   "entradas_conferidas": 1024,
+   "consequencia": "escalar linhas por constantes não nulas multiplica cada menor pelo produto delas; permutar colunas não o anula. MDS(M) <=> MDS(C)"
+  }
+ },
+ "3_menores": {
+  "v5.2 (main)": {
+   "ordem_1": {
+    "menores": 1024,
+    "nulos": 0,
+    "exaustivo": true
+   },
+   "ordem_2": {
+    "menores": 246016,
+    "nulos": 0,
+    "exaustivo": true
+   },
+   "ordem_3": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_4": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_5": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_6": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_7": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_8": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_16": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_24": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_31": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_32": {
+    "menores": 1,
+    "nulos": 0,
+    "exaustivo": true
+   },
+   "menores_nulos_no_total": 0,
+   "numero_de_ramificacao": 33
+  },
+  "v5.3": {
+   "ordem_1": {
+    "menores": 1024,
+    "nulos": 0,
+    "exaustivo": true
+   },
+   "ordem_2": {
+    "menores": 246016,
+    "nulos": 0,
+    "exaustivo": true
+   },
+   "ordem_3": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_4": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_5": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_6": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_7": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_8": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_16": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_24": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_31": {
+    "menores": 120,
+    "nulos": 0,
+    "exaustivo": false
+   },
+   "ordem_32": {
+    "menores": 1,
+    "nulos": 0,
+    "exaustivo": true
+   },
+   "menores_nulos_no_total": 0,
+   "numero_de_ramificacao": 33
+  }
+ },
+ "4_limite_wide_trail": {
+  "branch_number_usado": 33,
+  "ddt_max": 4,
+  "walsh_max": 512,
+  "por_rodadas": [
+   {
+    "rodadas": 4,
+    "ativas_formula_fechada": 66,
+    "ativas_programacao_dinamica": 66,
+    "formula_confere_com_a_dp": true,
+    "padrao_de_pesos": [
+     1,
+     32,
+     1,
+     32
+    ],
+    "limite_diferencial": "2^-924",
+    "limite_diferencial_do_modulo": "2^-924",
+    "limite_linear_do_modulo": "2^-462",
+    "limite_linear": "2^-462"
+   },
+   {
+    "rodadas": 6,
+    "ativas_formula_fechada": 99,
+    "ativas_programacao_dinamica": 99,
+    "formula_confere_com_a_dp": true,
+    "padrao_de_pesos": [
+     1,
+     32,
+     1,
+     32,
+     1,
+     32
+    ],
+    "limite_diferencial": "2^-1386",
+    "limite_diferencial_do_modulo": "2^-1386",
+    "limite_linear_do_modulo": "2^-693",
+    "limite_linear": "2^-693"
+   },
+   {
+    "rodadas": 8,
+    "ativas_formula_fechada": 132,
+    "ativas_programacao_dinamica": 132,
+    "formula_confere_com_a_dp": true,
+    "padrao_de_pesos": [
+     1,
+     32,
+     1,
+     32,
+     1,
+     32,
+     1,
+     32
+    ],
+    "limite_diferencial": "2^-1848",
+    "limite_diferencial_do_modulo": "2^-1848",
+    "limite_linear_do_modulo": "2^-924",
+    "limite_linear": "2^-924"
+   },
+   {
+    "rodadas": 10,
+    "ativas_formula_fechada": 165,
+    "ativas_programacao_dinamica": 165,
+    "formula_confere_com_a_dp": true,
+    "padrao_de_pesos": [
+     1,
+     32,
+     1,
+     32,
+     1,
+     32,
+     1,
+     32,
+     1,
+     32
+    ],
+    "limite_diferencial": "2^-2310",
+    "limite_diferencial_do_modulo": "2^-2310",
+    "limite_linear_do_modulo": "2^-1155",
+    "limite_linear": "2^-1155"
+   }
+  ],
+  "nao_cobre": [
+   "soma de trilhas: o limite é de característica ÚNICA, não do diferencial inteiro",
+   "subchaves independentes, que a agenda real (256 bits em 4608) não garante",
+   "realizabilidade: 132 é um limite INFERIOR de S-boxes ativas, e não há garantia de que exista trilha que o atinja — o limite é conservador",
+   "ataques que não sejam diferencial ou linear de característica única"
+  ]
+ }
+}

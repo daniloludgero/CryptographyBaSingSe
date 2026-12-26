@@ -2,14 +2,14 @@
 
 O que já foi tentado contra a RSD-S, com o resultado e a fonte. Todos os números são do projeto, na linha v5.1 salvo indicação, e **não substituem revisão externa**.
 
-As seis últimas linhas da tabela são famílias abertas na v5.3, que não constavam das campanhas anteriores. Duas delas encontraram estrutura explorável e levaram à correção V53-M1 ([`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)).
+As seis últimas linhas da tabela são famílias abertas na v5.3, que não constavam das campanhas anteriores. Duas delas encontraram estrutura explorável e levaram à correção V53-M1 ([`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)). Doze dessas famílias foram rodadas de novo contra as **duas** versões, pareadas, em [`ATAQUES_PAREADOS_V52_V53.md`](ATAQUES_PAREADOS_V52_V53.md): 5 a favor da v5.3, 7 empates, nenhuma a favor da v5.2.
 
 ## Ataques tentados
 
 | Família | Resultado | Fonte |
 |---|---|---|
-| **Diferencial e linear sobre a S-box** | Uniformidade diferencial 4 (p ≤ 2^-14); não linearidade 32512, \|W\| máx. 512; grau 15; 0 pontos fixos | `resultados/v5_sandbox/lote_b_cryptanalysis_report.md` |
-| **Wide-trail** | Mínimo de 66, 99 e 132 S-boxes ativas em 4, 6 e 8 rodadas; limite de característica única 2^-1848 | `implementacao/analise_wide_trail.py` |
+| **Diferencial e linear sobre a S-box** | Uniformidade diferencial 4 (p ≤ 2^-14); não linearidade 32512, \|W\| máx. 512; grau 15; 0 pontos fixos. Recalculado por outro caminho e confere: [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md) §2 | `resultados/v5_sandbox/lote_b_cryptanalysis_report.md` |
+| **Wide-trail** | Mínimo de 66, 99 e 132 S-boxes ativas em 4, 6 e 8 rodadas; limite de característica única 2^-1848. O número de ramificação 33 de que isso depende é **verificado**, não suposto: [`MDS_E_WIDE_TRAIL_VERIFICADO.md`](MDS_E_WIDE_TRAIL_VERIFICADO.md) | `implementacao/analise_wide_trail.py` |
 | **Algébrico (bilinear da v4)** | Quebrava a v4 em 25 ms; **bloqueado** pela camada afim da v5 | `lote_b_cryptanalysis_report.md` |
 | **Algébrico e integral em rodadas reduzidas** | 1R quebrada em 0,244 s; **3R quebrada** por Square/Integral (131 072 entradas; ≈ 6 s, **reproduzido na v5.3**); 4R destrói a propriedade | `lote_b_cryptanalysis_report.md`, [`MEDICOES_V5_3.md`](MEDICOES_V5_3.md) |
 | **Integral/Square (harness R5)** | Detectado até 2R; margem de 6R sobre 8R (reexecutado na v5.3) | `docs/evidencia/CONSOLIDADO_R5.md`, [`MEDICOES_V5_3.md`](MEDICOES_V5_3.md) |
@@ -47,6 +47,25 @@ As seis últimas linhas da tabela são famílias abertas na v5.3, que não const
 - **Modo cru** `linear_bandlimited_raw`: não tem proteção nenhuma, por construção. Devolve `B·s mod q` sem ruído, e o estado pré-SHA inteiro sai por `B⁻¹` (5 de 5). É a linha de base de ablação, não um modo de uso.
 - **Invariantes não lineares** além dos subespaços lineares e dos subcorpos testados acima.
 - **Busca automatizada de subespaços invariantes** a partir de sementes arbitrárias; o que foi feito foi verificação dirigida dos candidatos que a estrutura sugeria.
+- **Propriedade de divisão propriamente dita**, que é mais fina que a soma zero — é por onde integrais modernos costumam avançar. A soma zero foi levada a cubos de dimensão 32 no núcleo C99 (alcance 2R, sem mudança), mas a propagação da propriedade de divisão não foi rastreada.
+- **Independência das subchaves**, que o limite de wide-trail supõe. A agenda real expande 256 bits de semente em 4608 bits de subchave (9 × 512), então a suposição é modelo, não fato; as 512 tuplas testadas não mostraram estrutura, o que não é o mesmo que independência. O espaço de chaves efetivo é o da semente: **256 bits**.
+
+## Famílias abertas na bateria ampla
+
+Doze famílias novas, nenhuma repetida das anteriores, pareadas contra as duas versões com as
+mesmas sementes. Detalhe e números em [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md).
+
+| Família | Resultado | Fonte |
+|---|---|---|
+| **Bumerangue / yoyo** | Nenhum retorno em 4096 quartetos por contagem, em 2R, 3R e 4R, contra 2^-512 ao acaso. Exigiu a inversa da cifra, implementada e conferida (`E⁻¹(E(x)) = x`) | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B6 |
+| **Soma zero de ordem superior** | Alcance **2R** em bits, com cubos de dimensão até 17 em Python e até 32 no núcleo C99 (4 294 967 296 estados, duas palavras inteiras ativas), em três colocações. Igual nas duas versões; confirma em bits o alcance que o integral dava em palavras | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B4 |
+| **Avalanche estrito (SAC)** | Matriz completa de 512×512 em 8 rodadas: média 0,5000; 13 (v5.2) e 11 (v5.3) células acima de 4σ contra **16,2 esperadas pela binomial exata** — abaixo do esperado, não acima | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B7 |
+| **Avalanche sobre a semente da chave** | Vira 1 bit dos 256 da semente e refaz a agenda HMAC: peso de Hamming 256,9 ± 10,6 (v5.2) e 255,2 ± 11,5 (v5.3), contra 256,00 ± 11,31 esperado | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B8 |
+| **Rotacional-XOR na cifra completa** | 0 de 64 nas 8 rodadas, nas duas versões, girando entrada, subchaves e constantes | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B9 |
+| **Pontos fixos e ciclos de ordem 2** | Nenhum `E(x) = x` nem `E(E(x)) = x` em 4096 amostras; coincidências palavra a palavra batem com as 2,0 esperadas | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B10 |
+| **Agenda de chaves** | 512 sementes: nenhuma colisão na tupla de 9 subchaves; viés máximo de bit 2,53σ; distância entre rodadas a 2,47σ de 256 nos 36 pares. **Verificado: a agenda é idêntica nas duas versões (32/32)** | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B11 |
+| **Barreira de extensão do Square a 4R** | `M` e `M⁻¹` têm **zero** entradas nulas, logo desfazer uma palavra da última rodada exige as 32 palavras da subchave: a extensão custaria 2^512, não 2^16 por palavra | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B12 |
+| **Número de ramificação medido** | 33 confirmado em 1R por medição. Os mínimos de 31 em 2R e 3R são coincidência: **1,00 palavra nula esperada ao acaso** em 2048 amostras | [`BATERIA_AMPLA_V52_V53.md`](BATERIA_AMPLA_V52_V53.md), B5 |
 
 ## Como acrescentar um resultado
 

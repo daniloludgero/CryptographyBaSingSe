@@ -1,0 +1,101 @@
+{
+ "ferramenta": "ferramentas/verificacao_correcoes_v53/cubo_dimensao_alta.{c,sh}",
+ "nota": "a agenda de chaves depende da contagem de rodadas, então TODAS as contagens aqui usam a agenda de 8 rodadas, truncada. Isso é consistente dentro do teste; a propriedade de soma zero é estrutural e não depende de qual chave.",
+ "conferencia_do_enumerador_em_C_contra_python": {
+  "d=16": "igual",
+  "d=17": "igual",
+  "o_que_confere": "soma zero em 1R e 2R, não nula em 3R e 4R, 32 palavras"
+ },
+ "alcance_por_dimensao": {
+  "concentrado_d=16": {
+   "estados": 65536,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "concentrado_d=17": {
+   "estados": 131072,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "concentrado_d=18": {
+   "estados": 262144,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "concentrado_d=20": {
+   "estados": 1048576,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "concentrado_d=22": {
+   "estados": 4194304,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "concentrado_d=24": {
+   "estados": 16777216,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "concentrado_d=26": {
+   "estados": 67108864,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "espalhado_d=20": {
+   "estados": 1048576,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "espalhado_d=24": {
+   "estados": 16777216,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "espalhado_d=26": {
+   "estados": 67108864,
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  },
+  "duas_palavras_d=32": {
+   "estados": 4294967296,
+   "threads": 3,
+   "colocacao": "duas palavras inteiras ativas (as 32 variáveis de duas palavras de 16 bits), o análogo exato da coluna cheia do AES",
+   "1R": "soma zero",
+   "2R": "soma zero",
+   "3R": "32 palavras não nulas",
+   "4R": "32 palavras não nulas",
+   "alcance_rodadas": 2
+  }
+ }
+}

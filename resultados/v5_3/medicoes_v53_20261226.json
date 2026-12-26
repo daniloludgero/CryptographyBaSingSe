@@ -1,20 +1,20 @@
 {
  "data": "2026-12-26",
- "versao": "RSD-S v5.3 (só V53-M1)",
+ "versao": "RSD-S v5.3 (só V53-M1), com a S-box otimizada",
  "ambiente": [
   "cpu: Intel(R) Xeon(R) Processor @ 2.30GHz",
   "gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
   "python: Python 3.13.18  numpy: 2.5.3",
-  "nucleo_sha256: 9f7fcc1d586c3c4a2e09ee45a363eef5805b8d347d7884a6a2d05659cac429e3",
+  "nucleo_sha256: 97790382e5814eeec78bbe0f421afbd44ee4709083036509105f820721a0aaec",
   "kernel: Linux 6.18.44-fc-v5705",
-  "cpu_fixa: 2"
+  "cpu_fixa: 1"
  ],
  "sha256_dos_arquivos_medidos": {
-  "implementacao/c_core/rsd_s_v5_ct.c": "9f7fcc1d586c3c4a2e09ee45a363eef5805b8d347d7884a6a2d05659cac429e3",
+  "implementacao/c_core/rsd_s_v5_ct.c": "97790382e5814eeec78bbe0f421afbd44ee4709083036509105f820721a0aaec",
   "implementacao/rsd_s_v5_hardened.py": "c400e9df9502b484f9295fda62f63323e3e7f8e78996a4524993a3b0e39f9b51",
   "implementacao/bandlimited_dual_key.py": "99aa6d5703f1a3a29ccdef08c320fac733147ae9c582ccb39cb3e542a394c3bd",
   "site/src/js/engine/rsd.js": "74222e6dae613a81ef19d075dadb48ec5eadbaf0ccaf954aa9c524d16528f3ec",
   "testes/vetores_v53.json": "c9a34ec9a2557c353efc6ef6dd8435f203f48aac6c6d5b1bffcf6fabcecd5151"
  },
- "nota": "Medido depois de retirada a V53-M2, sobre estes arquivos. Os comentários do código podem mudar sem alterar o código de máquina; se o SHA-256 de um arquivo divergir deste, a medição não vale para ele sem ser refeita."
+ "nota": "Medido depois de retirada a V53-M2 e depois da otimização da S-box (mapas F2-lineares em tabela de nibble), que não altera nenhuma saída. Se o SHA-256 de um arquivo divergir deste, a medição não vale para ele sem ser refeita."
 }

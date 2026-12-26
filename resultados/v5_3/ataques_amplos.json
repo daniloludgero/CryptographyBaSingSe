@@ -1,0 +1,346 @@
+{
+ "primitiva": "RSD-S",
+ "familias": {
+  "B1. S-box: uniformidade diferencial (DDT exata por diferença)": {
+   "as duas versões": {
+    "diferencas_testadas": 160,
+    "maior_entrada_da_DDT": 4,
+    "media_da_maior_entrada_por_diferenca": 4.0,
+    "esperado_para_inversao_em_GF(2^16)": 4,
+    "probabilidade_diferencial_maxima": "2^-14",
+    "segundos": 0.1
+   }
+  },
+  "B2. S-box: linearidade (espectro de Walsh exato por máscara)": {
+   "as duas versões": {
+    "mascaras_de_saida_testadas": 48,
+    "maior_|Walsh|": 512,
+    "esperado_para_inversao_em_GF(2^16)": 512,
+    "correlacao_linear_maxima": "2^-7",
+    "nao_linearidade": 32512,
+    "segundos": 0.1
+   }
+  },
+  "B3. S-box: grau algébrico, pontos fixos e involuções": {
+   "as duas versões": {
+    "grau_algebrico_min_max": [
+     15,
+     15
+    ],
+    "esperado_para_inversao_em_GF(2^16)": 15,
+    "pontos_fixos_S(x)=x": 0,
+    "pontos_fixos_S(x)=x_xor_0xffff": 0,
+    "involucoes_S(S(x))=x": 0,
+    "segundos": 0.1
+   }
+  },
+  "B11. Agenda de chaves: colisões, viés e independência": {
+   "as duas versões": {
+    "sementes": 512,
+    "colisoes_de_agenda_completa": 0,
+    "viés_maximo_de_bit": 0.00329,
+    "viés_maximo_em_sigmas": 2.53,
+    "bits_contados": 147456,
+    "maior_desvio_de_256_na_distancia_entre_rodadas": 1.236,
+    "maior_desvio_em_sigmas": 2.47,
+    "pares_de_rodadas": 36,
+    "segundos": 0.1
+   }
+  },
+  "B4. Soma zero de ordem superior (cubo de bits espalhados)": {
+   "v5.2 (main)": {
+    "concentrado_em_uma_palavra": {
+     "1R": {
+      "d_com_soma_zero": [
+       16,
+       17
+      ],
+      "soma_zero_sobrevive": true
+     },
+     "2R": {
+      "d_com_soma_zero": [
+       16,
+       17
+      ],
+      "soma_zero_sobrevive": true
+     },
+     "3R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     },
+     "4R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     }
+    },
+    "espalhado_um_bit_por_palavra": {
+     "1R": {
+      "d_com_soma_zero": "2..17",
+      "soma_zero_sobrevive": true
+     },
+     "2R": {
+      "d_com_soma_zero": [
+       16,
+       17
+      ],
+      "soma_zero_sobrevive": true
+     },
+     "3R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     },
+     "4R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     }
+    },
+    "dimensao_maxima_testada": 17,
+    "segundos": 69.6
+   },
+   "v5.3": {
+    "concentrado_em_uma_palavra": {
+     "1R": {
+      "d_com_soma_zero": [
+       16,
+       17
+      ],
+      "soma_zero_sobrevive": true
+     },
+     "2R": {
+      "d_com_soma_zero": [
+       16,
+       17
+      ],
+      "soma_zero_sobrevive": true
+     },
+     "3R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     },
+     "4R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     }
+    },
+    "espalhado_um_bit_por_palavra": {
+     "1R": {
+      "d_com_soma_zero": "2..17",
+      "soma_zero_sobrevive": true
+     },
+     "2R": {
+      "d_com_soma_zero": [
+       16,
+       17
+      ],
+      "soma_zero_sobrevive": true
+     },
+     "3R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     },
+     "4R": {
+      "d_com_soma_zero": [],
+      "soma_zero_sobrevive": false
+     }
+    },
+    "dimensao_maxima_testada": 17,
+    "segundos": 66.4
+   }
+  },
+  "B5. Número de ramificação na prática (palavras ativas)": {
+   "v5.2 (main)": {
+    "1R": {
+     "palavras_ativas_min": 32,
+     "entrada_ativa_mais_saida_min": 33
+    },
+    "2R": {
+     "palavras_ativas_min": 31,
+     "entrada_ativa_mais_saida_min": 32
+    },
+    "3R": {
+     "palavras_ativas_min": 31,
+     "entrada_ativa_mais_saida_min": 32
+    },
+    "numero_de_ramificacao_declarado": 33,
+    "palavras_nulas_esperadas_ao_acaso": 1.0,
+    "nota": "o número de ramificação vale para UMA camada MDS, isto é, 1R. Em 2R e 3R uma palavra nula aparece por coincidência: são esperadas 1.0 em 2048 amostras, então um mínimo de 31 é ruído, não propriedade",
+    "segundos": 0.1
+   },
+   "v5.3": {
+    "1R": {
+     "palavras_ativas_min": 32,
+     "entrada_ativa_mais_saida_min": 33
+    },
+    "2R": {
+     "palavras_ativas_min": 32,
+     "entrada_ativa_mais_saida_min": 33
+    },
+    "3R": {
+     "palavras_ativas_min": 31,
+     "entrada_ativa_mais_saida_min": 32
+    },
+    "numero_de_ramificacao_declarado": 33,
+    "palavras_nulas_esperadas_ao_acaso": 1.0,
+    "nota": "o número de ramificação vale para UMA camada MDS, isto é, 1R. Em 2R e 3R uma palavra nula aparece por coincidência: são esperadas 1.0 em 2048 amostras, então um mínimo de 31 é ruído, não propriedade",
+    "segundos": 0.1
+   }
+  },
+  "B6. Bumerangue / yoyo em 2, 3 e 4 rodadas": {
+   "v5.2 (main)": {
+    "2R": {
+     "quartetos": 4096,
+     "retornos": 0,
+     "esperado_ao_acaso": "2^-512",
+     "detectado": false
+    },
+    "3R": {
+     "quartetos": 4096,
+     "retornos": 0,
+     "esperado_ao_acaso": "2^-512",
+     "detectado": false
+    },
+    "4R": {
+     "quartetos": 4096,
+     "retornos": 0,
+     "esperado_ao_acaso": "2^-512",
+     "detectado": false
+    },
+    "inversa_confere": true,
+    "segundos": 0.7
+   },
+   "v5.3": {
+    "2R": {
+     "quartetos": 4096,
+     "retornos": 0,
+     "esperado_ao_acaso": "2^-512",
+     "detectado": false
+    },
+    "3R": {
+     "quartetos": 4096,
+     "retornos": 0,
+     "esperado_ao_acaso": "2^-512",
+     "detectado": false
+    },
+    "4R": {
+     "quartetos": 4096,
+     "retornos": 0,
+     "esperado_ao_acaso": "2^-512",
+     "detectado": false
+    },
+    "inversa_confere": true,
+    "segundos": 0.7
+   }
+  },
+  "B7. Avalanche estrito (SAC) 512x512, 8 rodadas": {
+   "v5.2 (main)": {
+    "amostras_por_bit": 48,
+    "pares_avaliados": 49152,
+    "P_media": 0.5,
+    "maior_desvio_de_0,5": 0.3125,
+    "maior_desvio_em_sigmas": 4.33,
+    "celulas_acima_de_4_sigma_de_262144": 13,
+    "esperado_ao_acaso_pela_binomial_exata": 16.2,
+    "razao_observado_sobre_esperado": 0.8,
+    "segundos": 1.2
+   },
+   "v5.3": {
+    "amostras_por_bit": 48,
+    "pares_avaliados": 49152,
+    "P_media": 0.49999,
+    "maior_desvio_de_0,5": 0.3333,
+    "maior_desvio_em_sigmas": 4.62,
+    "celulas_acima_de_4_sigma_de_262144": 11,
+    "esperado_ao_acaso_pela_binomial_exata": 16.2,
+    "razao_observado_sobre_esperado": 0.68,
+    "segundos": 1.2
+   }
+  },
+  "B8. Avalanche sobre a semente da chave, agenda real": {
+   "v5.2 (main)": {
+    "sementes": 24,
+    "bits_virados_por_semente": 8,
+    "amostras": 192,
+    "peso_de_hamming_medio_de_512": 256.89,
+    "desvio_padrao": 10.61,
+    "esperado": "256,00 +- 11,31",
+    "z_da_media": 1.08,
+    "segundos": 0.2
+   },
+   "v5.3": {
+    "sementes": 24,
+    "bits_virados_por_semente": 8,
+    "amostras": 192,
+    "peso_de_hamming_medio_de_512": 255.2,
+    "desvio_padrao": 11.5,
+    "esperado": "256,00 +- 11,31",
+    "z_da_media": -0.98,
+    "segundos": 0.2
+   }
+  },
+  "B9. Rotacional-XOR na cifra completa": {
+   "v5.2 (main)": {
+    "pares_rotacionais_que_casam": "0/64",
+    "rodadas": 8,
+    "segundos": 0.1
+   },
+   "v5.3": {
+    "pares_rotacionais_que_casam": "0/64",
+    "rodadas": 8,
+    "segundos": 0.1
+   }
+  },
+  "B10. Pontos fixos e ciclos de ordem 2, 8 rodadas": {
+   "v5.2 (main)": {
+    "amostras": 4096,
+    "pontos_fixos_E(x)=x": 0,
+    "ciclos_de_ordem_2_E(E(x))=x": 0,
+    "coincidencias_palavra_a_palavra_de_131072": 1,
+    "esperado_ao_acaso": 2.0,
+    "segundos": 0.3
+   },
+   "v5.3": {
+    "amostras": 4096,
+    "pontos_fixos_E(x)=x": 0,
+    "ciclos_de_ordem_2_E(E(x))=x": 0,
+    "coincidencias_palavra_a_palavra_de_131072": 2,
+    "esperado_ao_acaso": 2.0,
+    "segundos": 0.3
+   }
+  },
+  "B12. Barreira de extensão a 4R e espaço de chaves real": {
+   "v5.2 (main)": {
+    "entradas_nulas_em_M": 0,
+    "entradas_nulas_em_M_inversa": 0,
+    "M_inversa_confere": true,
+    "palavras_da_subchave_necessarias_para_desfazer_1_palavra": 32,
+    "custo_da_extensao_para_4R": "2^512 (a subchave inteira), não 2^16 por palavra",
+    "sbox_e_bijecao": true,
+    "tuplas_de_subchave_distintas": "256/256",
+    "bits_de_semente": 256,
+    "bits_de_subchave_expandidos": 4608,
+    "nota": "o limite de wide-trail supõe subchaves independentes; a agenda real expande 256 bits em 4608, então essa suposição é modelo, não fato",
+    "segundos": 0.1
+   },
+   "v5.3": {
+    "entradas_nulas_em_M": 0,
+    "entradas_nulas_em_M_inversa": 0,
+    "M_inversa_confere": true,
+    "palavras_da_subchave_necessarias_para_desfazer_1_palavra": 32,
+    "custo_da_extensao_para_4R": "2^512 (a subchave inteira), não 2^16 por palavra",
+    "sbox_e_bijecao": true,
+    "tuplas_de_subchave_distintas": "256/256",
+    "bits_de_semente": 256,
+    "bits_de_subchave_expandidos": 4608,
+    "nota": "o limite de wide-trail supõe subchaves independentes; a agenda real expande 256 bits em 4608, então essa suposição é modelo, não fato",
+    "segundos": 0.1
+   }
+  }
+ },
+ "motor_conferido": {
+  "v5.2 (main)": "30/30",
+  "v5.3": "30/30"
+ },
+ "sbox_identica_nas_duas_versoes": true,
+ "agenda_identica_nas_duas_versoes": "32/32",
+ "matriz_mds_identica": false
+}

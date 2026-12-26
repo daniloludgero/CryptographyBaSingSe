@@ -1,0 +1,209 @@
+{
+ "primitiva": "RSD-S",
+ "familias": {
+  "A1. Distinguidor integral/Square (Λ-conjunto 2^16)": {
+   "v5.2 (main)": {
+    "alcance_rodadas": 2,
+    "palavras_com_soma_nao_nula": {
+     "1R": 0,
+     "2R": 0,
+     "3R": 32,
+     "4R": 32
+    },
+    "segundos": 3.5
+   },
+   "v5.3": {
+    "alcance_rodadas": 2,
+    "palavras_com_soma_nao_nula": {
+     "1R": 0,
+     "2R": 0,
+     "3R": 32,
+     "4R": 32
+    },
+    "segundos": 4.3
+   }
+  },
+  "A2. Square: recuperação da subchave de 3 rodadas": {
+   "v5.2 (main)": {
+    "textos_claros_escolhidos": 131072,
+    "palavras_com_candidato_unico_e_correto_de_32": 32,
+    "palavras_cujo_conjunto_contem_a_verdadeira_de_32": 32,
+    "bits_recuperados": 512,
+    "candidatos_por_palavra_min_max": [
+     1,
+     1
+    ],
+    "tempo_consultas_s": 2.0,
+    "tempo_total_s": 6.0,
+    "segundos": 6.0
+   },
+   "v5.3": {
+    "textos_claros_escolhidos": 131072,
+    "palavras_com_candidato_unico_e_correto_de_32": 32,
+    "palavras_cujo_conjunto_contem_a_verdadeira_de_32": 32,
+    "bits_recuperados": 512,
+    "candidatos_por_palavra_min_max": [
+     1,
+     1
+    ],
+    "tempo_consultas_s": 1.6,
+    "tempo_total_s": 5.4,
+    "segundos": 5.4
+   }
+  },
+  "A3. Distinguidor diferencial-linear (2^18 pares)": {
+   "v5.2 (main)": {
+    "alcance_rodadas": 1,
+    "limiar_4_sigma": 0.003906,
+    "maior_vies": {
+     "1R": 0.005177,
+     "2R": 0.002312,
+     "3R": 0.00103,
+     "4R": 0.001225
+    },
+    "segundos": 157.2
+   },
+   "v5.3": {
+    "alcance_rodadas": 1,
+    "limiar_4_sigma": 0.003906,
+    "maior_vies": {
+     "1R": 0.00499,
+     "2R": 0.001984,
+     "3R": 0.002365,
+     "4R": 0.001598
+    },
+    "segundos": 160.4
+   }
+  },
+  "A4. Diferencial truncado (1 palavra ativa)": {
+   "v5.2 (main)": {
+    "1R": {
+     "palavras_ativas_min": 32,
+     "colisoes_por_palavra": 0,
+     "esperado": 2.0,
+     "z": -1.414,
+     "detectado": false
+    },
+    "2R": {
+     "palavras_ativas_min": 31,
+     "colisoes_por_palavra": 3,
+     "esperado": 2.0,
+     "z": 0.707,
+     "detectado": false
+    },
+    "3R": {
+     "palavras_ativas_min": 31,
+     "colisoes_por_palavra": 3,
+     "esperado": 2.0,
+     "z": 0.707,
+     "detectado": false
+    },
+    "pares": 4096,
+    "segundos": 0.2
+   },
+   "v5.3": {
+    "1R": {
+     "palavras_ativas_min": 32,
+     "colisoes_por_palavra": 0,
+     "esperado": 2.0,
+     "z": -1.414,
+     "detectado": false
+    },
+    "2R": {
+     "palavras_ativas_min": 31,
+     "colisoes_por_palavra": 3,
+     "esperado": 2.0,
+     "z": 0.707,
+     "detectado": false
+    },
+    "3R": {
+     "palavras_ativas_min": 31,
+     "colisoes_por_palavra": 1,
+     "esperado": 2.0,
+     "z": -0.707,
+     "detectado": false
+    },
+    "pares": 4096,
+    "segundos": 0.2
+   }
+  },
+  "A5. Algébrico: rk[1] em 1 rodada com 1 consulta": {
+   "v5.2 (main)": {
+    "rk1_recuperada_com_1_consulta": "8/8",
+    "consultas": 1,
+    "rodadas": 1,
+    "segundos": 0.0
+   },
+   "v5.3": {
+    "rk1_recuperada_com_1_consulta": "8/8",
+    "consultas": 1,
+    "rodadas": 1,
+    "segundos": 0.0
+   }
+  },
+  "A6-A8. Subespaços invariantes e chave relacionada": {
+   "v5.2 (main)": {
+    "permutacoes_de_palavras_que_comutam_com_a_MDS": 1,
+    "diagonal_16_bits_invariante_8R_com_subchaves_fracas": "40/40",
+    "probabilidade_de_subchave_HMAC_na_diagonal": "2^-496 por subchave",
+    "sigma": "i -> i xor 16",
+    "autossimilaridade_8R_com_subchaves_relacionadas": "40/40",
+    "Fix_sigma_256_bits_invariante_8R_com_subchaves_fracas": "40/40",
+    "probabilidade_de_subchave_HMAC_em_Fix_sigma": "2^-256 por subchave",
+    "segundos": 0.1
+   },
+   "v5.3": {
+    "permutacoes_de_palavras_que_comutam_com_a_MDS": 0,
+    "diagonal_16_bits_invariante_8R_com_subchaves_fracas": "0/40",
+    "probabilidade_de_subchave_HMAC_na_diagonal": "2^-496 por subchave",
+    "autossimilaridade_8R_com_subchaves_relacionadas": "não se aplica (não há sigma)",
+    "Fix_sigma_256_bits_invariante_8R_com_subchaves_fracas": "não se aplica",
+    "segundos": 0.0
+   }
+  },
+  "A9. Deslizamento (slide)": {
+   "v5.2 (main)": {
+    "pares_de_rodadas_testados": 5600,
+    "pares_com_subchave_igual": 0,
+    "pares_com_constante_igual": 0,
+    "deslizamento_possivel": false,
+    "segundos": 0.0
+   },
+   "v5.3": {
+    "pares_de_rodadas_testados": 5600,
+    "pares_com_subchave_igual": 0,
+    "pares_com_constante_igual": 0,
+    "deslizamento_possivel": false,
+    "segundos": 0.0
+   }
+  },
+  "A10. Rotacional": {
+   "v5.2 (main)": {
+    "rodada_comuta_com_rotacao": "0/64",
+    "segundos": 0.0
+   },
+   "v5.3": {
+    "rodada_comuta_com_rotacao": "0/64",
+    "segundos": 0.0
+   }
+  },
+  "A11-A12. Estrutura da camada linear": {
+   "v5.2 (main)": {
+    "menor_k_com_M^k_escalar_ate_256": 32,
+    "somas_de_linha_distintas_de_32": 1,
+    "uns_e_autovetor": true,
+    "segundos": 0.0
+   },
+   "v5.3": {
+    "menor_k_com_M^k_escalar_ate_256": null,
+    "somas_de_linha_distintas_de_32": 32,
+    "uns_e_autovetor": false,
+    "segundos": 0.0
+   }
+  }
+ },
+ "motor_conferido": {
+  "v5.2 (main)": "30/30",
+  "v5.3": "30/30"
+ }
+}

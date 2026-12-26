@@ -31,16 +31,47 @@ A v5.2 foi medida em **outra** CPU (Xeon @ 2,10 GHz). Os tempos das duas página
 
 ### 3.1 Latência do núcleo C99 (uma chamada = 64 bytes de estado)
 
-21 repetições por passada, 2 passadas independentes. Mediana por passada. As duas passadas diferem menos de 1 %.
+21 repetições por passada, 8 passadas independentes no caminho AVX2 (2 nas demais). Mediana das medianas.
 
 | Compilação | Rodadas | Latência (µs) | Vazão (MiB/s) | Ciclos por byte |
 |---|---:|---:|---:|---:|
-| `-O3 -mavx2` | **8** (oficial) | **21,8** | 2,80 | ≈ 783 |
-| `-O3 -mavx2` | 4 | 11,0 | 5,57 | ≈ 394 |
+| `-O3 -mavx2` | **8** (oficial) | **11,4** | 5,35 | ≈ 410 |
+| `-O3 -mavx2` | 4 | 5,74 | 10,63 | ≈ 206 |
 | `-O2`, sem AVX2 (escalar) | 8 | 254 | 0,24 | ≈ 9 130 |
 | `-O0` | 8 | ≈ 1 370 | 0,04 | ≈ 49 400 |
 
 **O que não mostra:** é a latência do **núcleo** (o SPN). Não inclui derivação das chaves de rodada (HMAC), a compressão final (SHA-256/SHAKE256) nem o módulo de dupla chave. Não é vazão de cifra: a RSD-S não é uma cifra. Em outra CPU o resultado muda.
+
+#### Otimização da implementação da S-box: 1,91× sem mudar nenhuma saída
+
+A S-box era **66 %** do custo do núcleo e a MDS apenas **24 %**, medido por ablação
+(núcleo completo 21,9 µs; com a S-box trocada pela identidade 7,5 µs; com a MDS trocada
+pela identidade 16,8 µs).
+
+A causa era uma incoerência entre a matemática e o código. A cadeia de Itoh-Tsujii que
+calcula `x^65534` existe para **trocar multiplicações gerais por elevações ao quadrado**:
+são 15 quadrados e 6 multiplicações. Mas a implementação fazia
+`gf16_sq_avx2(a) = gf16_mul_avx2(a, a)`, isto é, cada quadrado custava uma multiplicação
+completa de 16 iterações, e a vantagem inteira da cadeia era jogada fora.
+
+Em GF(2^16) a elevação ao quadrado é **F₂-linear**, porque `(a+b)² = a² + b²` em
+característica 2, e o mesmo vale para `x → x^(2^k)`. Cada um desses mapas cabe em quatro
+tabelas de 16 entradas lidas por `vpshufb`, que é embaralhamento de registrador, **sem
+acesso a memória indexado por valor secreto**. Os 15 quadrados viram 7 mapas lineares:
+`x²`, `x⁸` no lugar de `sqn(·,3)` e `x¹²⁸` no lugar de `sqn(·,7)`.
+
+| 8 rodadas, `-O3 -mavx2`, CPU fixa, 8 passadas intercaladas | Antes | Depois |
+|---|---:|---:|
+| Latência | 21,79 µs | **11,42 µs** |
+| Ciclos por byte | 783 | **410** |
+| Vazão | 2,80 MiB/s | **5,35 MiB/s** |
+
+**Ganho de 1,91×.** Isto é otimização de implementação, **não** uma versão nova: a
+especificação não muda, os vetores congelados continuam valendo e as saídas são idênticas.
+Conferido: a S-box AVX2 bate com a referência escalar nos **65 536** valores possíveis, e
+o núcleo produz as **512** mesmas saídas (1R a 8R, 64 entradas por contagem de rodadas) de
+antes da mudança. O caminho escalar, sem AVX2, **não** foi alterado — é justamente contra
+ele que a conferência exaustiva é feita.
 
 ### 3.2 Custo da correção: v5.2 contra v5.3 na mesma máquina
 
@@ -51,7 +82,7 @@ As duas versões do núcleo foram compiladas com a mesma linha de comando (`-O3 
 | 8 | 21,77 µs | 21,79 µs | **+0,1 %** | −1,2 % |
 | 4 | 10,94 µs | 10,94 µs | **0,0 %** | 0,0 % |
 
-O custo é **nulo dentro da variação da medição**: o código da v5.3 difere do da v5.2 só na inicialização da tabela da MDS, e a rodada executa as mesmas operações. Dados: [`custo_v52_vs_v53.txt`](../../resultados/v5_3/custo_v52_vs_v53.txt) e [`custo_v52_vs_v53.jsonl`](../../resultados/v5_3/custo_v52_vs_v53.jsonl).
+O custo é **nulo dentro da variação da medição**: o código da v5.3 difere do da v5.2 só na inicialização da tabela da MDS, e a rodada executa as mesmas operações. Esta comparação foi feita com a implementação **anterior** da S-box nas duas versões, para isolar a V53-M1; a otimização descrita logo abaixo veio depois e se aplica igualmente às duas. Dados: [`custo_v52_vs_v53.txt`](../../resultados/v5_3/custo_v52_vs_v53.txt) e [`custo_v52_vs_v53.jsonl`](../../resultados/v5_3/custo_v52_vs_v53.jsonl).
 
 **Por que a V53-M2 foi retirada.** Uma versão intermediária da v5.3 tinha também a constante por palavra, e custava +1,4 % em 8R e +1,7 % em 4R sobre a v5.2, pela mediana. A ablação, que isola a escala de linhas, deu +0,2 % e +0,3 % ([`custo_ablacao_m1_m2.txt`](../../resultados/v5_3/custo_ablacao_m1_m2.txt)): quase todo o custo vinha das 32 multiplicações em GF(2¹⁶) por rodada da constante. Como a V53-M2 não removia nada que um ataque use (seção 2 de [`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)), foi retirada, e o custo medido acima é o da versão final.
 
@@ -87,9 +118,9 @@ As 126 entradas são os 6 vetores congelados mais 120 entradas aleatórias, em 1
 
 | Teste | |t| máximo (bruto) | |t| máximo (recorte de 1 % superior) |
 |---|---:|---:|
-| Estado fixo contra aleatório | 1,36 | 2,88 |
-| Zeros contra uns | 1,96 | 2,80 |
-| **Controle:** aleatório contra aleatório | 1,11 | 1,15 |
+| Estado fixo contra aleatório | 1,15 | 2,02 |
+| Zeros contra uns | 1,81 | 3,50 |
+| **Controle:** aleatório contra aleatório | 1,23 | 1,89 |
 
 Nas 18 execuções o máximo de |t| bruto foi **1,96**, abaixo de 4,5. Com o recorte, uma execução do teste fixo contra aleatório (2,88) e duas de zeros contra uns (2,68 e 2,80) ficam acima do máximo do controle (1,15); as demais ficam entre 0,35 e 1,38. Nenhuma chega perto do limiar. Dois pontos de honestidade: o controle desta rodada saiu mais baixo que o da v5.2 (2,18), então o ruído desta VM varia entre medições; e, no teste fixo contra aleatório, 5 das 6 execuções têm sinal positivo, o que acontece por acaso em cerca de 22 % das vezes. **Nenhum vazamento detectável nesta máquina.** O código da v5.3 difere do da v5.2 só na inicialização da tabela da MDS, então não há operação nova que dependa de dado secreto.
 
@@ -140,7 +171,7 @@ Modelo: chave desconhecida, textos claros escolhidos, saída **pré-SHA** (64 B)
 |---|---|
 | Textos claros escolhidos | 131 072 (2 Λ-conjuntos de 2^16) |
 | Palavras recuperadas, conferidas contra a subchave verdadeira | **32 / 32** (512 bits) |
-| Tempo total | ≈ 6,3 s (4,7 s de consultas ao núcleo + 1,6 s de análise) |
+| Tempo total | ≈ 5,9 s (4,3 s de consultas ao núcleo + 1,6 s de análise) |
 
 A correção da v5.3 **não** afeta este ataque, e não era de esperar que afetasse: ele explora a propriedade integral, que depende da S-box e do número de rodadas, não da estrutura que foi removida. O ataque **não** se estende a 4 rodadas. Roteiro: [`ataque_square_3r.py`](../../ferramentas/medicao_v53/ataque_square_3r.py).
 

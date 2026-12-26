@@ -81,15 +81,60 @@ static inline __m256i gf16_mul_avx2(__m256i a, __m256i b) {
     return res;
 }
 
-static inline __m256i gf16_sq_avx2(__m256i a) {
-    return gf16_mul_avx2(a, a);
+/*
+ * Elevacao a potencia de 2 em GF(2^16) por tabela de nibble (v5.3, otimizacao de
+ * implementacao: NAO muda nenhuma saida).
+ *
+ * x -> x^(2^k) e F2-LINEAR, porque (a+b)^2 = a^2 + b^2 em caracteristica 2. Logo
+ * L(x) = XOR_p T_p[nibble_p(x)] com quatro tabelas de 16 entradas, lidas por vpshufb.
+ * A cadeia de Itoh-Tsujii existe justamente para trocar multiplicacoes gerais por
+ * quadrados; calcular cada quadrado como gf16_mul_avx2(a, a) jogava fora essa
+ * vantagem. Os 15 quadrados da cadeia viram 7 mapas lineares: x^2, x^8 e x^128.
+ *
+ * Nota de seguranca de cache: vpshufb e embaralhamento de registrador, SEM acesso
+ * a memoria indexado por valor secreto. As tabelas sao carregadas uma vez, de
+ * enderecos publicos fixos, e vivem em registradores durante a avaliacao.
+ */
+enum { LIN_SQ = 0, LIN_POW8 = 1, LIN_POW128 = 2, LIN_MAPAS = 3 };
+static __m256i LIN_LO[LIN_MAPAS][4], LIN_HI[LIN_MAPAS][4];
+
+static uint16_t gf16_pow2k_ct(uint16_t x, int k) {
+    for (int i = 0; i < k; ++i) {
+        x = gf16_mul_ct(x, x);
+    }
+    return x;
 }
 
-static inline __m256i gf16_sqn_avx2(__m256i a, int n) {
-    for (int i = 0; i < n; ++i) {
-        a = gf16_sq_avx2(a);
+static void init_lin_pow2(void) {
+    static const int EXPO[LIN_MAPAS] = {1, 3, 7};  /* x^2, x^8 = (x^2)^(2^2), x^128 */
+    for (int m = 0; m < LIN_MAPAS; ++m) {
+        for (int p = 0; p < 4; ++p) {
+            uint8_t lo[16], hi[16];
+            for (int n = 0; n < 16; ++n) {
+                uint16_t v = gf16_pow2k_ct((uint16_t)((unsigned)n << (4 * p)), EXPO[m]);
+                lo[n] = (uint8_t)(v & 0xFFu);
+                hi[n] = (uint8_t)(v >> 8);
+            }
+            LIN_LO[m][p] = _mm256_broadcastsi128_si256(_mm_loadu_si128((const __m128i *)lo));
+            LIN_HI[m][p] = _mm256_broadcastsi128_si256(_mm_loadu_si128((const __m128i *)hi));
+        }
     }
-    return a;
+}
+
+static inline __m256i gf16_lin_avx2(__m256i x, int mapa) {
+    const __m256i quinze = _mm256_set1_epi16(0x000F);
+    const __m256i so_byte_baixo = _mm256_set1_epi16((short)0x8000);
+    const __m256i so_byte_alto = _mm256_set1_epi16((short)0x0080);
+    __m256i acc = _mm256_setzero_si256();
+    for (int p = 0; p < 4; ++p) {
+        __m256i n = _mm256_and_si256(_mm256_srli_epi16(x, 4 * p), quinze);
+        acc = _mm256_xor_si256(
+            acc, _mm256_shuffle_epi8(LIN_LO[mapa][p], _mm256_or_si256(n, so_byte_baixo)));
+        acc = _mm256_xor_si256(
+            acc, _mm256_shuffle_epi8(LIN_HI[mapa][p],
+                                     _mm256_or_si256(_mm256_slli_epi16(n, 8), so_byte_alto)));
+    }
+    return acc;
 }
 
 static inline __m256i rotl16_avx2(__m256i x, int k) {
@@ -98,13 +143,13 @@ static inline __m256i rotl16_avx2(__m256i x, int k) {
 
 /* Avalia 16 S-boxes v5 em paralelo via AVX2 (Itoh-Tsujii + A_16 + 0x63A9). */
 static inline __m256i sbox_v5_avx2(__m256i x) {
-    __m256i a2  = gf16_mul_avx2(gf16_sq_avx2(x), x);
-    __m256i a3  = gf16_mul_avx2(gf16_sq_avx2(a2), x);
-    __m256i a6  = gf16_mul_avx2(gf16_sqn_avx2(a3, 3), a3);
-    __m256i a7  = gf16_mul_avx2(gf16_sq_avx2(a6), x);
-    __m256i a14 = gf16_mul_avx2(gf16_sqn_avx2(a7, 7), a7);
-    __m256i a15 = gf16_mul_avx2(gf16_sq_avx2(a14), x);
-    __m256i v   = gf16_sq_avx2(a15);
+    __m256i a2  = gf16_mul_avx2(gf16_lin_avx2(x,   LIN_SQ),     x);    /* x^3     */
+    __m256i a3  = gf16_mul_avx2(gf16_lin_avx2(a2,  LIN_SQ),     x);    /* x^7     */
+    __m256i a6  = gf16_mul_avx2(gf16_lin_avx2(a3,  LIN_POW8),   a3);   /* x^63    */
+    __m256i a7  = gf16_mul_avx2(gf16_lin_avx2(a6,  LIN_SQ),     x);    /* x^127   */
+    __m256i a14 = gf16_mul_avx2(gf16_lin_avx2(a7,  LIN_POW128), a7);   /* x^16383 */
+    __m256i a15 = gf16_mul_avx2(gf16_lin_avx2(a14, LIN_SQ),     x);    /* x^32767 */
+    __m256i v   = gf16_lin_avx2(a15, LIN_SQ);                          /* x^65534 */
 
     __m256i aff = v;
     aff = _mm256_xor_si256(aff, rotl16_avx2(v, 1));
@@ -185,6 +230,9 @@ static void init_cauchy_mds(void) {
     int expected = 0;
     if (__atomic_compare_exchange_n(
             &CAUCHY_INIT, &expected, 1, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
+#if defined(__AVX2__)
+        init_lin_pow2();  /* tabelas de nibble: uma vez so, sob a mesma trava */
+#endif
         uint16_t alpha_acc = 1u;
         for (int i = 0; i < RSD_W; ++i) {
             ALPHA_POW_V53[i] = alpha_acc;

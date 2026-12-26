@@ -1,26 +1,26 @@
 {
  "python": "3.13.18",
  "numpy": "2.5.3",
- "init_engine_ms": 3.2,
+ "init_engine_ms": 3.3,
  "pre_sha_8r": {
-  "ms_mediana": 55.339,
-  "ms_min": 54.792,
-  "ms_max": 94.806
+  "ms_mediana": 55.757,
+  "ms_min": 54.746,
+  "ms_max": 71.725
  },
  "api_32B_8r": {
-  "ms_mediana": 55.181,
-  "ms_min": 54.515,
-  "ms_max": 55.434
+  "ms_mediana": 55.845,
+  "ms_min": 55.051,
+  "ms_max": 56.529
  },
  "api_64B_8r": {
-  "ms_mediana": 55.448,
-  "ms_min": 54.857,
-  "ms_max": 59.415
+  "ms_mediana": 55.523,
+  "ms_min": 54.715,
+  "ms_max": 56.211
  },
  "dual_key_refactor_8r": {
-  "ms_mediana": 55.497,
-  "ms_min": 55.033,
-  "ms_max": 55.684
+  "ms_mediana": 55.446,
+  "ms_min": 55.043,
+  "ms_max": 55.763
  },
  "derive_keys_8r_us": 11.0
 }

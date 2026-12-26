@@ -35,8 +35,8 @@
    1
   ]
  ],
- "tempo_consultas_s": 4.7,
- "tempo_analise_s": 1.6,
+ "tempo_consultas_s": 4.3,
+ "tempo_analise_s": 1.7,
  "tempo_tabela_sbox_s": 3.4,
- "tempo_total_s": 6.3
+ "tempo_total_s": 5.9
 }
