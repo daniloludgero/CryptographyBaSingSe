@@ -388,6 +388,25 @@ static inline int rsd_s_v5_core_ct_impl(
     secure_wipe(state_b, sizeof(state_b));
     secure_wipe(next_b, sizeof(next_b));
 
+    /* RT-F2-06: limpar os registradores vetoriais antes de retornar.
+     *
+     * Sem isto, xmm0..15 retêm fragmentos do estado final pré-hash depois do
+     * retorno: medido, 16 das 32 palavras (256 bits) e 160 de 256 bytes não
+     * nulos. Esse estado não é público — é a entrada do hash final. O
+     * compilador emite vzeroupper, que zera apenas a metade alta de ymm e
+     * deixa xmm0..15 intactos; vzeroall zera os 16 registradores inteiros.
+     *
+     * A barreira de memória garante que a escrita de out_state já aconteceu:
+     * vzeroall não é barreira e o compilador poderia, sem ela, adiar o armazenamento.
+     *
+     * Limite declarado: isto cobre os registradores vetoriais. Os registradores
+     * de uso geral do caminho escalar não são zerados — não há maneira portátil
+     * de fazê-lo em C sem presumir a ABI, e tentar quebraria o compilador. */
+#if defined(__AVX2__)
+    __asm__ __volatile__("" ::: "memory");
+    _mm256_zeroall();
+#endif
+
     return status;
 }
 

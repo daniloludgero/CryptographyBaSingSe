@@ -69,7 +69,7 @@ segurança demonstrada**. A tabela mede isso em vez de afirmar.
 - **Não é uma busca por ataques novos.** São famílias conhecidas, instanciadas contra esta
   primitiva. Um ataque fora dessas doze famílias não aparece aqui.
 - **Canal lateral fica de fora.** Tempo, cache e falhas têm medição própria em
-  [`MEDICOES_V5_3.md`](MEDICOES_V5_3.md), §3.5 e §3.6.
+  [`MEDICOES_V5_3.md`](../evidencia/MEDICOES_V5_3.md), §3.5 e §3.6.
 - **Os tamanhos de amostra são modestos** em A4 (4 096 pares), A6–A8 (40 casos), A9 (5 600
   pares de rodadas) e A10 (64 casos). Servem para separar "vale sempre" de "nunca vale",
   que é o que está em jogo nessas famílias; não servem para medir um viés pequeno.

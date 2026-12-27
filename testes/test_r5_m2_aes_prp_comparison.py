@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "testes") not in sys.path:
     sys.path.insert(0, str(ROOT / "testes"))
 
+from registro_de_resultado import diretorio_de_build  # noqa: E402
+
 from r5_metrics_harness import (  # noqa: E402
     RSDKeyedV5,
     attack_algebraic_anf,
@@ -34,12 +36,12 @@ from r5_metrics_harness import (  # noqa: E402
     measure_uniformity,
 )
 
-RESULTS_JSON = Path("/tmp/r5_build/r5_m2_results.json")
+RESULTS_JSON = diretorio_de_build("r5_build") / "r5_m2_results.json"
 
 
-def load_aes_c_core(build_dir: Path = Path("/tmp/r5_build")) -> ctypes.CDLL:
+def load_aes_c_core(build_dir: Path | None = None) -> ctypes.CDLL:
     """Compila `testes/aes_prp_baseline.c` com flags estritas e carrega a .so."""
-    build_dir = Path(build_dir)
+    build_dir = Path(build_dir) if build_dir is not None else diretorio_de_build("r5_build")
     build_dir.mkdir(parents=True, exist_ok=True)
     src = ROOT / "testes" / "aes_prp_baseline.c"
     so_path = build_dir / "lib_aes_prp_baseline.so"
@@ -259,7 +261,7 @@ def test_m2_integral_square_aes128_and_aes256(aes_lib, fixed_key_32):
 def test_m2_full_suite_and_throughput_comparison(aes_lib, rsd_lib, fixed_key_32):
     """
     Executa todas as métricas do harness em AES-128 e AES-256, compara throughput
-    contra RSD-S v5.1 e salva o resumo JSON em `/tmp/r5_build/r5_m2_results.json`.
+    contra RSD-S v5.1 e salva o resumo JSON num diretório de build por usuário sob TMPDIR.
     """
     rng = np.random.default_rng(2026112220)
     k128 = fixed_key_32[:16]

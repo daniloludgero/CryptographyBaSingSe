@@ -165,7 +165,7 @@
   "kat_igual": "igual ao vetor",
   "kat_diferente": "diferente",
   "cercos_titulo": "Livro de cercos",
-  "cercos_intro": "Os 9 achados da revisão ofensiva interna, com o estado em cada versão. Os que têm botão podem ser refeitos aqui. Os outros dizem claramente que não são recalculados no navegador.",
+  "cercos_intro": "Os 9 achados da revisão ofensiva interna, com o estado em cada versão. Os que têm botão podem ser refeitos aqui. Os outros dizem claramente que não são recalculados no navegador. Esta tabela é o registro de como cada achado foi encontrado e fechado, e não a documentação da versão vigente.",
   "cerco_refazer": "Refazer aqui",
   "cerco_nao_recalculado": "Não recalculado aqui.",
   "cerco_nao_mostra": "O que isto não mostra",
@@ -178,5 +178,7 @@
   "lab_nao_8": "A missão do feixe usa instâncias reduzidas, não a API de 8 rodadas.",
   "lab_pontuacao": "O laboratório não tem pontuação que meça segurança. Só o palpite guarda um erro médio, neste navegador.",
   "feixe_distintos": "Valores distintos por palavra de saída: no mínimo {min} de 65.536; {perm} das 32 palavras de saída são permutações do feixe (65.536 distintos).",
-  "feixe_distintos_nota": "Em 1 rodada, cada palavra de saída é uma permutação do feixe, e a soma dá zero por construção. Em 2 rodadas a saída já não é permutação, mas é uma combinação linear de palavras que ainda são permutações (as entradas da última S-box), e a camada linear preserva a soma zero. De 3 rodadas em diante isso deixa de valer e a soma não zera. O mosaico mostra 2 bits reais da saída de cada um dos 65.536 valores."
+  "feixe_distintos_nota": "Em 1 rodada, cada palavra de saída é uma permutação do feixe, e a soma dá zero por construção. Em 2 rodadas a saída já não é permutação, mas é uma combinação linear de palavras que ainda são permutações (as entradas da última S-box), e a camada linear preserva a soma zero. De 3 rodadas em diante isso deixa de valer e a soma não zera. O mosaico mostra 2 bits reais da saída de cada um dos 65.536 valores.",
+  "rodape_folha": "Folha de verificação",
+  "rodape_arquivo": "Arquivo das versões anteriores"
 }

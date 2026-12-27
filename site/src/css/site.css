@@ -167,6 +167,15 @@ td.num, th.num { text-align: right; }
 .tag.baixa { color: var(--c-info); }
 .tag.ok { color: var(--c-ok); }
 .tag.aberto { color: var(--c-erro); border-style: dashed; }
+/* proveniência: as três palavras que a folha de verificação usa, e só elas.
+   Verificado = enumeração exaustiva; Medido = execução nas condições nomeadas;
+   Afirmado = hipótese sem prova. O tracejado já significa "não fechado" em .aberto. */
+.tag.verificado { color: var(--c-ok); }
+.tag.medido { color: var(--c-info); }
+.tag.afirmado { color: var(--c-aviso); border-style: dashed; }
+td .tag { margin: 0; }
+table.folha th[scope="row"] { font-weight: 400; }
+table.folha td:nth-child(2) { font-variant-numeric: tabular-nums lining-nums; }
 .nota-limite { border-left: 6px solid var(--c-aviso); background: var(--c-superficie); padding: .75rem 1rem; margin: 1rem 0; }
 .nota-limite strong:first-child { display: block; }
 details.limite { border: 2px dashed var(--c-borda); padding: .5rem .9rem; margin: 1rem 0; background: var(--c-superficie); }

@@ -1,0 +1,217 @@
+{
+ "ferramentas": [
+  "ferramentas/verificacao_correcoes_v53/delta_sbox.c",
+  "ferramentas/verificacao_correcoes_v53/escada_de_graus.py"
+ ],
+ "o_que_e": "limite de grau algebrico por Boura-Canteaut-De Canniere, com o parametro gamma medido exaustivamente, e o alcance de distinguidor de soma zero que ele da",
+ "delta_da_sbox": {
+  "nota": "delta_i = grau maximo do produto de i coordenadas; exaustivo sobre os 65535 subconjuntos nao vazios",
+  "sbox": {
+   "delta_por_tamanho": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 15,
+    "5": 15,
+    "6": 15,
+    "7": 15,
+    "8": 15,
+    "9": 15,
+    "10": 15,
+    "11": 15,
+    "12": 15,
+    "13": 15,
+    "14": 15,
+    "15": 15,
+    "16": 16
+   },
+   "grau_da_sbox_delta_1": 15,
+   "delta_i_maximo_sobre_i_ate_15": 15,
+   "gamma": 15.0,
+   "gamma_atingido_em_i": 1,
+   "gamma_e_o_generico_n0_menos_1": true
+  },
+  "sbox_inversa": {
+   "delta_por_tamanho": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 15,
+    "5": 15,
+    "6": 15,
+    "7": 15,
+    "8": 15,
+    "9": 15,
+    "10": 15,
+    "11": 15,
+    "12": 15,
+    "13": 15,
+    "14": 15,
+    "15": 15,
+    "16": 16
+   },
+   "grau_da_sbox_delta_1": 15,
+   "delta_i_maximo_sobre_i_ate_15": 15,
+   "gamma": 15.0,
+   "gamma_atingido_em_i": 1,
+   "gamma_e_o_generico_n0_menos_1": true
+  }
+ },
+ "escada_e_alcance": {
+  "parametros": {
+   "bits_do_estado": 512,
+   "bits_por_sbox": 16,
+   "grau_da_sbox": 15,
+   "gamma_medido": 15,
+   "gamma_vem_de": "delta_sbox.c, exaustivo sobre os 65535 subconjuntos; delta_i = 15 para i de 1 a 15, na S-box e na inversa",
+   "limite_de_grau_de_permutacao": 511
+  },
+  "escada_de_grau": [
+   {
+    "rodada": 1,
+    "produto": 15,
+    "bcd": null,
+    "limite": 15
+   },
+   {
+    "rodada": 2,
+    "produto": 225,
+    "bcd": 478,
+    "limite": 225
+   },
+   {
+    "rodada": 3,
+    "produto": 3375,
+    "bcd": 492,
+    "limite": 492
+   },
+   {
+    "rodada": 4,
+    "produto": 7380,
+    "bcd": 510,
+    "limite": 510
+   },
+   {
+    "rodada": 5,
+    "produto": 7650,
+    "bcd": 511,
+    "limite": 511
+   },
+   {
+    "rodada": 6,
+    "produto": 7665,
+    "bcd": 511,
+    "limite": 511
+   },
+   {
+    "rodada": 7,
+    "produto": 7665,
+    "bcd": 511,
+    "limite": 511
+   },
+   {
+    "rodada": 8,
+    "produto": 7665,
+    "bcd": 511,
+    "limite": 511
+   },
+   {
+    "rodada": 9,
+    "produto": 7665,
+    "bcd": 511,
+    "limite": 511
+   },
+   {
+    "rodada": 10,
+    "produto": 7665,
+    "bcd": 511,
+    "limite": 511
+   }
+  ],
+  "chave_secreta_cubo_no_texto_claro": [
+   {
+    "rodadas": 1,
+    "limite_de_grau": 15,
+    "dimensao_de_cubo_necessaria": 16,
+    "dados": "2^16",
+    "nao_trivial": true
+   },
+   {
+    "rodadas": 2,
+    "limite_de_grau": 225,
+    "dimensao_de_cubo_necessaria": 226,
+    "dados": "2^226",
+    "nao_trivial": true
+   },
+   {
+    "rodadas": 3,
+    "limite_de_grau": 492,
+    "dimensao_de_cubo_necessaria": 493,
+    "dados": "2^493",
+    "nao_trivial": true
+   },
+   {
+    "rodadas": 4,
+    "limite_de_grau": 510,
+    "dimensao_de_cubo_necessaria": 511,
+    "dados": "2^511",
+    "nao_trivial": true
+   },
+   {
+    "rodadas": 5,
+    "limite_de_grau": 511,
+    "dimensao_de_cubo_necessaria": 512,
+    "dados": "2^512",
+    "nao_trivial": false
+   },
+   {
+    "rodadas": 6,
+    "limite_de_grau": 511,
+    "dimensao_de_cubo_necessaria": 512,
+    "dados": "2^512",
+    "nao_trivial": false
+   },
+   {
+    "rodadas": 7,
+    "limite_de_grau": 511,
+    "dimensao_de_cubo_necessaria": 512,
+    "dados": "2^512",
+    "nao_trivial": false
+   },
+   {
+    "rodadas": 8,
+    "limite_de_grau": 511,
+    "dimensao_de_cubo_necessaria": 512,
+    "dados": "2^512",
+    "nao_trivial": false
+   },
+   {
+    "rodadas": 9,
+    "limite_de_grau": 511,
+    "dimensao_de_cubo_necessaria": 512,
+    "dados": "2^512",
+    "nao_trivial": false
+   },
+   {
+    "rodadas": 10,
+    "limite_de_grau": 511,
+    "dimensao_de_cubo_necessaria": 512,
+    "dados": "2^512",
+    "nao_trivial": false
+   }
+  ],
+  "maximo_de_rodadas_com_distinguidor_de_chave_secreta": 4,
+  "chave_conhecida_particao_de_soma_zero": {
+   "total": 8,
+   "para_tras": 4,
+   "para_frente": 4,
+   "dimensao": 511,
+   "dados_por_conjunto": "2^511"
+  },
+  "rodadas_da_cifra": 8
+ },
+ "o_que_nao_foi_feito": [
+  "propriedade de divisao por bit com MILP: a tabela de trilhas de divisao de uma S-box de 16 bits tem ate 2^32 entradas, e a camada linear densa de 512x512 daria cerca de 262144 variaveis binarias por rodada",
+  "propriedade de divisao por palavra: a regra de propagacao pela camada MDS, que age sobre o estado inteiro e nao palavra a palavra, nao tem forma fechada que eu pudesse verificar; preferi nao publicar uma regra que nao consigo conferir"
+ ]
+}

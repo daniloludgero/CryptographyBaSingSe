@@ -45,14 +45,14 @@
   <p><a href="{{repo}}/blob/main/docs/evidencia/GARANTIAS_E_LIMITES.md">{{t:gar_link}}</a></p>
 </div></section>
 
-<section id="correcoes" aria-labelledby="h-corr"><div class="conteudo">
-  <h2 id="h-corr">{{t:corr_titulo}}</h2>
-  <p>{{t:corr_intro}}</p>
-  {{@cercos-resumo}}
-  <p>{{t:corr_baixos}}</p>
-  <p>{{t:corr_repro}}</p>
-  <pre class="comando"><code>python3 ferramentas/verificacao_correcoes_v52/reproduzir.py</code></pre>
-  <p><a href="{{repo}}/blob/main/docs/evidencia/CORRECOES_V5_2.md">{{t:corr_link}}</a></p>
+<section id="verificacao" aria-labelledby="h-folha"><div class="conteudo">
+  <h2 id="h-folha">{{t:folha_titulo}}</h2>
+  <p>{{t:folha_intro}}</p>
+  {{@folha}}
+  <p>{{t:folha_repro}}</p>
+  <pre class="comando"><code>sha256sum testes/vetores_v53.json</code></pre>
+  <pre class="comando"><code>python3 ferramentas/rsd_cli.py kat53</code></pre>
+  <p><a href="{{repo}}/blob/main/FOLHA_DE_VERIFICACAO.md">{{t:folha_link}}</a></p>
 </div></section>
 
 <section id="ataques" aria-labelledby="h-atq"><div class="conteudo">

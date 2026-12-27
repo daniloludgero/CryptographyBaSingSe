@@ -20,6 +20,9 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "implementacao"))
 sys.path.insert(0, str(REPO_ROOT / "ferramentas"))
+sys.path.insert(0, str(REPO_ROOT / "testes"))
+
+from registro_de_resultado import gravar_registro  # noqa: E402
 
 from bandlimited_dual_key import (  # noqa: E402
     BandlimitedDualKeyEngine,
@@ -553,9 +556,8 @@ def main() -> None:
     }
 
     out_json = REPO_ROOT / "resultados" / "v5_sandbox" / "lote_a_lattice_report.json"
-    out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(results, indent=2), encoding="utf-8")
-    print(f"\nSaved raw JSON results to: {out_json}")
+    escrito = gravar_registro(out_json, json.dumps(results, indent=2))
+    print(f"\nSaved raw JSON results to: {escrito}")
 
 
 if __name__ == "__main__":

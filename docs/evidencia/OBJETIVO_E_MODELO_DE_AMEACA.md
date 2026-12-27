@@ -33,7 +33,7 @@ Uma **função pseudoaleatória chaveada** (PRF) e, a partir dela, uma ferrament
 | **Quântico com sessão clássica (Q2)** | Pode consultar o oráculo em **superposição** sobre parte da entrada |
 | **Canal lateral** | Mede tempo, cache ou falhas na implementação |
 
-As definições formais estão no [rascunho QROM](../../especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md), que é condicional e pendente de atualização.
+As definições formais estão no [rascunho QROM da v5.3](../../especificacao/REDUCAO_QROM_RASCUNHO_V5_3.md), que é condicional e não passou por revisão externa.
 
 ## Suposições de uso
 

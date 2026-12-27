@@ -27,6 +27,9 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "implementacao"))
+sys.path.insert(0, str(ROOT / "testes"))
+
+from registro_de_resultado import gravar_registro  # noqa: E402
 
 from rsd_s_v5_hardened import diffuse_rsd_s_v5, diffuse_rsd_s_v5_pre_sha  # noqa: E402
 
@@ -192,8 +195,8 @@ def main() -> None:
     all_results["python_benchmarks"] = bench_python_crypto()
 
     json_path = out_dir / "lote_c_sidechannel_bench_results.json"
-    json_path.write_text(json.dumps(all_results, indent=2), encoding="utf-8")
-    print(f"[DONE] Saved JSON to {json_path}")
+    escrito = gravar_registro(json_path, json.dumps(all_results, indent=2))
+    print(f"[DONE] Saved JSON to {escrito}")
 
 
 if __name__ == "__main__":

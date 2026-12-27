@@ -1,8 +1,8 @@
 # Medições da RSD-S v5.3
 
-Este documento registra o que foi **medido na v5.3**, como foi medido, em que máquina, e o que cada número **não** mostra. Todo número do [`README`](../../README.md) sobre a v5.3 aponta para cá. As medições da v5.2 ficam em [`MEDICOES_V5_2.md`](MEDICOES_V5_2.md), como registro.
+Este documento registra o que foi **medido na v5.3**, como foi medido, em que máquina, e o que cada número **não** mostra. Todo número do [`README`](../../README.md) sobre a v5.3 aponta para cá. As medições da v5.2 ficam em [`MEDICOES_V5_2.md`](../arquivo/MEDICOES_V5_2.md), como registro.
 
-Os dados brutos estão em [`resultados/v5_3/`](../../resultados/v5_3/) e o roteiro para reproduzir está em [`ferramentas/medicao_v53/`](../../ferramentas/medicao_v53/). O que mudou da v5.2 para a v5.3, e por quê, está em [`CORRECOES_V5_3.md`](CORRECOES_V5_3.md).
+Os dados brutos estão em [`resultados/v5_3/`](../../resultados/v5_3/) e o roteiro para reproduzir está em [`ferramentas/medicao_v53/`](../../ferramentas/medicao_v53/). O que mudou da v5.2 para a v5.3, e por quê, está em [`CORRECOES_V5_3.md`](../arquivo/CORRECOES_V5_3.md).
 
 ## 1. O que foi medido
 
@@ -10,7 +10,7 @@ Os dados brutos estão em [`resultados/v5_3/`](../../resultados/v5_3/) e o rotei
 |---|---|
 | Código | `implementacao/c_core/rsd_s_v5_ct.c`, `rsd_s_v5_hardened.py`, `bandlimited_dual_key.py` e `site/src/js/engine/rsd.js` (v5.3) |
 | Identificação | SHA-256 de cada arquivo em [`medicoes_v53_20261226.json`](../../resultados/v5_3/medicoes_v53_20261226.json) |
-| Núcleo C | Escala de linhas da MDS (V53-M1). A constante de rodada é a mesma nas 32 palavras, como na v5.2 (a V53-M2 foi avaliada e retirada; ver [`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)). Executa **os dois fluxos A e B em todas as rodadas** (Anti-DFA). O custo de ~2× já está incluído em todos os tempos abaixo |
+| Núcleo C | Escala de linhas da MDS (V53-M1). A constante de rodada é a mesma nas 32 palavras, como na v5.2 (a V53-M2 foi avaliada e retirada; ver [`CORRECOES_V5_3.md`](../arquivo/CORRECOES_V5_3.md)). Executa **os dois fluxos A e B em todas as rodadas** (Anti-DFA). O custo de ~2× já está incluído em todos os tempos abaixo |
 | Vetores | `testes/vetores_v53.json` (6 vetores) |
 
 Todas as medições deste documento foram feitas **depois** de retirada a V53-M2, sobre o código atual: o arquivo de identificação guarda o SHA-256 de cada arquivo medido. As medições anteriores, feitas com as duas correções, foram descartadas e refeitas; só a ablação de custo (seção 3.2) vem delas, e é rotulada como tal.
@@ -84,7 +84,7 @@ As duas versões do núcleo foram compiladas com a mesma linha de comando (`-O3 
 
 O custo é **nulo dentro da variação da medição**: o código da v5.3 difere do da v5.2 só na inicialização da tabela da MDS, e a rodada executa as mesmas operações. Esta comparação foi feita com a implementação **anterior** da S-box nas duas versões, para isolar a V53-M1; a otimização descrita logo abaixo veio depois e se aplica igualmente às duas. Dados: [`custo_v52_vs_v53.txt`](../../resultados/v5_3/custo_v52_vs_v53.txt) e [`custo_v52_vs_v53.jsonl`](../../resultados/v5_3/custo_v52_vs_v53.jsonl).
 
-**Por que a V53-M2 foi retirada.** Uma versão intermediária da v5.3 tinha também a constante por palavra, e custava +1,4 % em 8R e +1,7 % em 4R sobre a v5.2, pela mediana. A ablação, que isola a escala de linhas, deu +0,2 % e +0,3 % ([`custo_ablacao_m1_m2.txt`](../../resultados/v5_3/custo_ablacao_m1_m2.txt)): quase todo o custo vinha das 32 multiplicações em GF(2¹⁶) por rodada da constante. Como a V53-M2 não removia nada que um ataque use (seção 2 de [`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)), foi retirada, e o custo medido acima é o da versão final.
+**Por que a V53-M2 foi retirada.** Uma versão intermediária da v5.3 tinha também a constante por palavra, e custava +1,4 % em 8R e +1,7 % em 4R sobre a v5.2, pela mediana. A ablação, que isola a escala de linhas, deu +0,2 % e +0,3 % ([`custo_ablacao_m1_m2.txt`](../../resultados/v5_3/custo_ablacao_m1_m2.txt)): quase todo o custo vinha das 32 multiplicações em GF(2¹⁶) por rodada da constante. Como a V53-M2 não removia nada que um ataque use (seção 2 de [`CORRECOES_V5_3.md`](../arquivo/CORRECOES_V5_3.md)), foi retirada, e o custo medido acima é o da versão final.
 
 **Uma tentativa anterior foi descartada.** A primeira rodada de uma comparação como esta foi feita com outra medição pesada rodando ao mesmo tempo, e as medianas saíram com +22 % e +15 %, enquanto os mínimos davam +1,6 % e +1,9 %. A diferença entre mediana e mínimo denunciou a interferência; a medição foi refeita com a máquina livre.
 
@@ -128,7 +128,7 @@ Nas 18 execuções o máximo de |t| bruto foi **1,96**, abaixo de 4,5. Com o rec
 
 ### 3.6 Wide-trail
 
-Executado por `implementacao/analise_wide_trail.py`. **Igual à v5.2**, como esperado: a escala de linhas preserva a propriedade MDS e o número de ramificação 33 (prova em [`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)).
+Executado por `implementacao/analise_wide_trail.py`. **Igual à v5.2**, como esperado: a escala de linhas preserva a propriedade MDS e o número de ramificação 33 (prova em [`CORRECOES_V5_3.md`](../arquivo/CORRECOES_V5_3.md)).
 
 | Rodadas | S-boxes ativas (mínimo) | Limite diferencial de característica única | Correlação linear |
 |---:|---:|---:|---:|

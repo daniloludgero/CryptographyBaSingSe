@@ -27,12 +27,14 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "implementacao"))
+sys.path.insert(0, str(ROOT / "testes"))
+from registro_de_resultado import diretorio_de_build, gravar_registro  # noqa: E402
 from rsd_s_v5_hardened import (  # noqa: E402
     W, derive_keys_v5, expand_key_words_v5, fragment_full_v5, round_constant_v5,
     serialize_state_v5, _domain_tag,
 )
 
-BUILD = Path("/tmp/r4_build")
+BUILD = diretorio_de_build("r4_build")
 BUILD.mkdir(exist_ok=True)
 SO = BUILD / "lib_rsd_r4.so"
 RES = ROOT / "resultados" / "v5_sandbox"
@@ -280,9 +282,8 @@ def to_md(r: dict) -> str:
 
 def test_r4_benchmark_qrom_analog():
     r = run()
-    RES.mkdir(parents=True, exist_ok=True)
-    (RES / "r4_benchmark_qrom_20261122.json").write_text(json.dumps(r, indent=1, default=float))
-    (RES / "r4_benchmark_qrom_20261122.md").write_text(to_md(r))
+    gravar_registro(RES / "r4_benchmark_qrom_20261122.json", json.dumps(r, indent=1, default=float))
+    gravar_registro(RES / "r4_benchmark_qrom_20261122.md", to_md(r))
     v = r["verdict"]
     assert not v["RSD-S v5.1 core cru (8R, sem SHA)"]["distinguished_from_RO"]
     assert not v["RSD-S v5.1 (8R + SHA-256)"]["distinguished_from_RO"]

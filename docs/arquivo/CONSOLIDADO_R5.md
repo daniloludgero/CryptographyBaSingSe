@@ -1,6 +1,6 @@
 # Relatório Final Consolidado — Rodada R5 (`RSD-S v5.1` & `Dupla-Chave SIV`)
 
-> **Nota de versão.** Relatório do marco R5, sobre a **v5.1**. Os achados de severidade Alta e Média que ele lista foram corrigidos na v5.2 (ver [`GARANTIAS_E_LIMITES.md`](GARANTIAS_E_LIMITES.md)). Onde o texto diz "aprovado", leia: aprovado nos testes **internos** do projeto. Não houve revisão independente externa. Os números de desempenho e de tempo constante deste relatório são da v5.1; os da v5.2 estão em [`MEDICOES_V5_2.md`](MEDICOES_V5_2.md).
+> **Nota de versão.** Relatório do marco R5, sobre a **v5.1**. Os achados de severidade Alta e Média que ele lista foram corrigidos na v5.2 (ver [`GARANTIAS_E_LIMITES.md`](../evidencia/GARANTIAS_E_LIMITES.md)). Onde o texto diz "aprovado", leia: aprovado nos testes **internos** do projeto. Não houve revisão independente externa. Os números de desempenho e de tempo constante deste relatório são da v5.1; os da v5.2 estão em [`MEDICOES_V5_2.md`](MEDICOES_V5_2.md).
 
 
 > [!CAUTION]
@@ -124,7 +124,7 @@ Um núcleo C99 genuíno conforme NIST FIPS 197 ([`testes/aes_prp_baseline.c`](..
 
 ## 5. Estado do Rascunho Formal QROM (`M_R5_3`)
 
-O documento [`especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md`](../../especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md) (resumido em [`r5_m3_qrom_draft_summary.md`](../../resultados/v5_sandbox/r5_m3_qrom_draft_summary.md)) formaliza uma **redução condicional** com separação explícita de três regimes:
+O documento [`especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md`](REDUCAO_QROM_RASCUNHO_V5_1.md) (resumido em [`r5_m3_qrom_draft_summary.md`](../../resultados/v5_sandbox/r5_m3_qrom_draft_summary.md)) formaliza uma **redução condicional** com separação explícita de três regimes:
 1. **Q1-qPRF:** $q_H$ consultas quânticas ao QRO + $q_C$ clássicas a $F_s$ ($q_S \le q_C$ sessões).
 2. **Q2-Sessão-Clássica (Principal):** $n_{\text{sess}}$ clássico ($q_S$ sessões) e superposição apenas sobre $(x, y) \in \mathcal{D}$.
 3. **Q2-Superposição-Completa:** superposição conjunta sobre $(x, y, n_{\text{sess}})$.

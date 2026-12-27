@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/derivados/cabecalho-readme-noite-640x320.png">
-    <img src="assets/derivados/cabecalho-readme-dia-640x320.png" width="640" height="320" alt="Pixel-art illustration of a stone city wall with a horseshoe-arch gate, towers with blue flags, a building with 32 lit and unlit windows and dunes at sunset. Title: BaSingSe, RSD-S v5.2.">
+    <img src="assets/derivados/cabecalho-readme-dia-640x320.png" width="640" height="320" alt="Pixel-art illustration of a stone city wall with a horseshoe-arch gate, towers with blue flags, a building with 32 lit and unlit windows and dunes at sunset. Title: BaSingSe, RSD-S v5.3.">
   </picture>
 </p>
 
@@ -18,17 +18,40 @@
 
 [Português](README.md)
 
-## Status of guarantees
+## Evaluate in one minute
 
-| Guarantee | Status |
+| | |
 |---|---|
-| Independent audit | **None** |
-| FIPS validation | **No** |
-| Formal security proof | **Conditional draft**, written for v5.1 and not yet updated to v5.3 ([`REDUCAO_QROM_RASCUNHO_V5_1.md`](especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md)). It does not certify post-quantum security |
-| Internal offensive review (red team) | 9 findings. The 2 **High** and 3 **Medium** findings were fixed in v5.2, and the same v5.1 exploit fails against the new code ([proof](docs/evidencia/CORRECOES_V5_2.md), Portuguese). Of the 4 **Low** findings, 1 was fixed in v5.3 (round-constant and MDS symmetry, [proof](docs/evidencia/CORRECOES_V5_3.md), Portuguese); of the other 3, 1 dissipates after round 1, 1 is a documented property of the isolated function and **1 remains open** (L1D cache footprint and partial clearing of AVX2 registers) |
-| Peer review | **Pending** |
+| Construction | Keyed substitution-permutation network, 512-bit state, **8 rounds**, `GF(2^16)` |
+| MDS branch number | **33** — verified by enumeration, not assumed |
+| Active S-boxes | **66** at 4 rounds, **132** at 8 — verified by dynamic programming |
+| Best known attack | equivalent-subkey recovery at **3 of 8** rounds, 512 bits in about 6 s |
+| Degree distinguisher, secret key | **4 of 8** rounds, with `2⁵¹¹` data |
+| Zero-sum partition, known key | **8 of 8** rounds — by that metric, zero margin ([why it is not a break](VERIFICATION_SHEET.md#8-the-margin-stated-without-softening)) |
+| Key recovery at 8 rounds | none found; none looked for by third parties |
+| Central hypothesis | `SPN₈` is a qPRP — **claimed, unproven** |
+| Core performance | **11.4 µs**, about **410** cycles per byte (Xeon 2.30 GHz, VM, gcc 13.3.0, `-O3 -mavx2`) |
+| Frozen vectors | [`testes/vetores_v53.json`](testes/vetores_v53.json), `SHA-256` `c9a34ec9a2557c35…` |
+| Test suite | **199 tests, 203 subtests**, all passing |
+| Independent audit | **none** |
 
-Details, and what each line does **not** guarantee: [`docs/evidencia/GARANTIAS_E_LIMITES.md`](docs/evidencia/GARANTIAS_E_LIMITES.md) (Portuguese).
+**[Full verification sheet →](VERIFICATION_SHEET.md)** — every number above with its provenance, one of three: *verified* by exhaustive enumeration, *measured* under the stated conditions, or *claimed* without proof. Plus the exact commands to redo all of it.
+
+### Check it without reading anything
+
+```bash
+sha256sum testes/vetores_v53.json
+```
+
+```bash
+python3 ferramentas/rsd_cli.py kat53
+```
+
+```bash
+python3 -m pytest testes/ -q
+```
+
+What each guarantee does **not** cover: [`docs/evidencia/GARANTIAS_E_LIMITES.md`](docs/evidencia/GARANTIAS_E_LIMITES.md) (Portuguese).
 
 ## What it is
 
@@ -61,42 +84,13 @@ python3 -m unittest discover -s testes -p "test_*.py"
 
 `testes/test_vetores_v53.py` also compiles the C99 core and checks bit-for-bit parity with Python, so it needs `gcc`.
 
-## What v5.3 fixed
+## Record of earlier versions
 
-v5.3 closes finding `RT-F1-03`, of Low severity, open since v5.1. The finding recorded two symmetries: the round constant was the same in all 32 words, and the 32 rows of the MDS matrix had the same sum. The analysis of the matrix went further than the record: `(1, …, 1)` was an eigenvector, the matrix had a single eigenvalue and `M³² = 0xb54c·I`, and one word permutation (swapping the two halves of the state) commuted with the matrix. Because of that, the constant's contribution was equivalent to adding a **uniform** value to the round key, which did not break the symmetry. The fix is **a single one**: scaling the MDS rows.
+v5.3 is the current version, and the only one this README and the site describe. The versions that came before, the findings they carried and the paired measurements that compared one against the other live in [`docs/arquivo/`](docs/arquivo/), marked as **a record, not current documentation**.
 
-| Property | On v5.2 | On v5.3 |
-|---|---|---|
-| Distinct MDS row sums | 1 of 32 | 32 of 32 |
-| Smallest scalar power `Mᵏ` | `k = 32` | none up to `k = 256` |
-| Constant's contribution equals a uniform round-key offset | 216 of 216 | 0 of 216 |
-| MDS property and branch number 33 | yes | yes |
-| Word permutations that commute with the MDS | 1 (swapping the two halves) | none |
-| Cost, same machine, 8 rounds | 21.77 µs | 21.79 µs (+0.1%) |
+The record is deliberate, not an oversight: part of what v5.3 proves is relative — "no attack family came out worse than in the previous version" is a claim about the previous version, and without it nobody can check it. Reference repositories do the same: ML-KEM keeps its round 1, 2 and 3 specifications; the Rijndael design rationale is published in full.
 
-```bash
-python3 ferramentas/verificacao_correcoes_v53/reproduzir.py
-```
-
-This fix was **not** a response to a break: none of the findings reduced the stated margin, and the weak-key classes it removes have probability 2⁻²⁵⁶ or less with the real key schedule (HMAC). It is **structural hardening**, with no demonstrated security gain. The remediation prescribed in the finding, a per-word constant, was implemented, measured and **withdrawn**: any constant can be absorbed into the round key, so it removes nothing an attack uses, and it cost +1.4% latency. The twelve attack families in the paired table ([`ATAQUES_PAREADOS_V52_V53.md`](docs/evidencia/ATAQUES_PAREADOS_V52_V53.md)) give 5 for v5.3, 7 ties and none for v5.2: v5.3 is never worse, and the strongest attack in the table, which recovers 512 subkey bits at 3 rounds, works the same against both. Differential-linear, integral/Square and avalanche were measured on both versions with the same tool, and the 3-round attack still recovers all 512 bits. **The outputs changed**, so the v5.2 vectors do not reproduce with this code. Details, proof and limits: [`docs/evidencia/CORRECOES_V5_3.md`](docs/evidencia/CORRECOES_V5_3.md) (Portuguese).
-
-## What v5.2 fixed
-
-The v5.1 offensive review found 5 High and Medium severity flaws. All were fixed. The proof below runs **the same exploit** written against v5.1 on both codebases:
-
-| Finding | Severity | On v5.1 | On v5.2 |
-|---|---|---|---|
-| RT-F2-01: fault-injection protection (Anti-DFA) | **High** | A fault in rounds 1 to 7 went undetected | Detected in all 8 rounds, in C99 and Python |
-| RT-F2-02: concurrent MDS table initialization | **High** | Data race with 16 threads (ThreadSanitizer) | No race |
-| RT-F1-01: subkey exposed the round key | Medium | Half of the subkey rebuilt without the master key | Blocked |
-| RT-F2-03: API returned the secret state | Medium | `s_priv_state` in the public return | Only with an explicit debug option |
-| RT-F2-04: timing leak in the *folding* | Medium | Welch t = 13.2 | t = 0.12 |
-
-```bash
-python3 ferramentas/verificacao_correcoes_v52/reproduzir.py
-```
-
-The 4 Low severity findings were **not** fixed in v5.2; 1 of them was fixed in v5.3 (above), and 1 (leftover data in AVX2 registers) remains open. Details, costs and limits: [`docs/evidencia/CORRECOES_V5_2.md`](docs/evidencia/CORRECOES_V5_2.md) (Portuguese).
+The full story, mistakes included, is in [`docs/historia/RELATORIO_FINAL.md`](docs/arquivo/historia/RELATORIO_FINAL.md) (Portuguese).
 
 ## Laboratory in the browser
 
@@ -111,8 +105,8 @@ Flip a bit, fire the mirror beam, inject a fault into the two sentinels and chec
 | **v5.3 vectors**: 6 vectors and 120 random inputs with C99 × Python parity (126 of 126) in three builds, and 24 of 24 injected faults detected ([`testes/vetores_v53.json`](testes/vetores_v53.json)) | That the construction is secure. It shows two implementations agree with each other |
 | **Wide-trail**: at least 66 active S-boxes over 4 rounds and 132 over 8; single-characteristic differential bound 2^-1848 | It does not sum trails and is not a security proof |
 | **Constant time** (v5.3): TVLA with 100,000 samples per group; max \|t\| 1.81 over 18 runs (3.50 with trimming, against 1.89 for the random-vs-random control); threshold 4.5; `-O3 -mavx2` | Absence of leakage on another CPU or compiler. The measurement VM is noisy, which limits sensitivity |
-| **Speed** (v5.3): 11.4 µs per call of the 8-round AVX2 core (≈ 5.35 MiB/s, ≈ 410 cycles per byte); v5.3 costs +0.1% over v5.2 on the same machine, within the variation. The S-box now computes its squarings as F₂-linear nibble-table maps, worth 1.91× **with no change to any output**. On v5.2, Anti-DFA cost 1.95× | Holds for one 2.30 GHz Xeon VM, not the one used for v5.2. It is the SPN core, without HMAC or the final hash. The Python reference takes ≈ 55 ms |
-| **NIST SP 800-22** (run on v5.2; the tested stage did not change in v5.3): 10 of 10 core and 12 of 12 extended tests on 1,024,000 bits of the 64-byte serialization | The data are synthetic uniform vectors passed through the folding function, not the end-to-end engine. Statistical sanity, not security |
+| **Speed**: 11.4 µs per call of the 8-round AVX2 core (≈ 5.35 MiB/s, ≈ 410 cycles per byte). The S-box computes its squarings as F₂-linear nibble-table maps, worth 1.91× **with no change to any output** | Holds for one 2.30 GHz Xeon VM. It is the SPN core, without HMAC or the final hash. The Python reference takes ≈ 55 ms |
+| **NIST SP 800-22**: 10 of 10 core and 12 of 12 extended tests on 1,024,000 bits of the 64-byte serialization. **Run on an earlier version**; the folding function under test has not changed since, but the battery was not re-run | The data are synthetic uniform vectors passed through the folding function, not the end-to-end engine. Statistical sanity, not security |
 
 Method, environment, limits and the reproduction command: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md) (Portuguese). Raw data in [`resultados/v5_3/`](resultados/v5_3/).
 
@@ -130,7 +124,7 @@ A harness of 5 automated attacks ran on AES-128, AES-256 and RSD-S v5.3 with the
 | Differential and truncated | 2R | 2R | 1R |
 | Linear / Walsh (generic masks, same N) | 1R | 1R | 0R |
 
-**Read with care.** This reach measures what the harness detects, not security. AES has over 25 years of public cryptanalysis, known attacks stronger than the harness and hardware acceleration. RSD-S has 8 rounds and no external review. With masks that cancel the MDS, the linear test detects 1R, but that measures a single S-box, holds for any SPN and gives the same z in v5.2 and v5.3. Method and source: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md) (Portuguese).
+**Read with care.** This reach measures what the harness detects, not security. AES has over 25 years of public cryptanalysis, known attacks stronger than the harness and hardware acceleration. RSD-S has 8 rounds and no external review. With masks that cancel the MDS, the linear test detects 1R, but that measures a single S-box and holds for any SPN. Method and source: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md) (Portuguese).
 
 ## Security
 
@@ -147,10 +141,6 @@ The source code uses the [PolyForm Noncommercial 1.0.0](LICENSE) license.
 ## Contributing and citing
 
 Contributions go through a contributor license agreement ([`CLA.md`](CLA.md)); see [`CONTRIBUTING.md`](CONTRIBUTING.md). To cite, use [`CITATION.cff`](CITATION.cff) (GitHub offers a "Cite this repository" button).
-
-## History
-
-The primitive started as a linear transformation (v0) and went through diagnostic versions up to v4. Then came v5.0, v5.1, v5.2 and v5.3, each fixing flaws found by the project's own attacks. The full story, mistakes included, is in [`docs/historia/RELATORIO_FINAL.md`](docs/historia/RELATORIO_FINAL.md) (Portuguese).
 
 ---
 

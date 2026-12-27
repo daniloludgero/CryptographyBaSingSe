@@ -1,0 +1,50 @@
+{
+ "amostras": 20000,
+ "bits_de_subchave": 4608,
+ "subchaves": 9,
+ "bits_por_subchave": 512,
+ "bits_de_semente": 256,
+ "o_que_e_impossivel_por_construcao": {
+  "tuplas_de_subchave_alcancaveis": "2^256",
+  "tuplas_de_subchave_possiveis": "2^4608",
+  "fracao": "2^-4352",
+  "conclusao": "independência informacional está excluída de saída; a suposição do limite de wide-trail só pode ser computacional, e nenhuma amostragem a decide"
+ },
+ "vies_de_bit_isolado": {
+  "maior_desvio_sigma": 3.9598,
+  "no_bit": 913,
+  "na_subchave": 1,
+  "bits_testados": 4608,
+  "p_do_maximo_ao_acaso": 0.2923
+ },
+ "correlacao_entre_pares_de_bits": {
+  "pares_testados": 10614528,
+  "maior_desvio_sigma": 5.4871,
+  "no_par": [
+   1676,
+   2216
+  ],
+  "entre_subchaves": [
+   3,
+   4
+  ],
+  "maior_correlacao_absoluta": 0.0388,
+  "p_do_maximo_ao_acaso": 0.3518,
+  "sigma_esperado_do_maximo": 5.6882
+ },
+ "correlacao_apenas_entre_subchaves_distintas": {
+  "pares_testados": 9437184,
+  "maior_desvio_sigma": 5.4871,
+  "no_par": [
+   1676,
+   2216
+  ],
+  "entre_subchaves": [
+   3,
+   4
+  ],
+  "p_do_maximo_ao_acaso": 0.3199,
+  "nota": "é exatamente o que o modelo de subchaves independentes afirma"
+ },
+ "ressalva": "as correlações entre pares não são independentes entre si, então o p do máximo é aproximação, não valor exato; serve para ordem de grandeza"
+}

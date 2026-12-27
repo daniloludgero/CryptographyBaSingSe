@@ -1,9 +1,14 @@
-# Rascunho Formal de Redução QROM — RSD-S v5.1 e Dupla-Chave SIV (histórico, pendente de atualização para a v5.3)
+# Rascunho Formal de Redução QROM — RSD-S v5.1 e Dupla-Chave SIV (histórico, substituído)
 
+> [!IMPORTANT]
+> **Substituído por [`REDUCAO_QROM_RASCUNHO_V5_3.md`](../../especificacao/REDUCAO_QROM_RASCUNHO_V5_3.md), que é a
+> redução vigente.** Este documento fica como registro da linha v5.1. O texto original foi
+> mantido inteiro, inclusive onde ficou errado para a versão atual.
+>
 > **Rascunho condicional, escrito para a linha v5.1 e não atualizado para a v5.2 nem para a v5.3.**
 > Este documento **não certifica segurança pós-quântica** e não foi revisado por terceiros. Antes de usá-lo como base de qualquer afirmação, observe as divergências conhecidas em relação à versão atual, a v5.3:
 >
-> | Ponto | No rascunho | Na v5.3 (ver [`ESPECIFICACAO_V5_3.md`](ESPECIFICACAO_V5_3.md)) |
+> | Ponto | No rascunho | Na v5.3 (ver [`ESPECIFICACAO_V5_3.md`](../../especificacao/ESPECIFICACAO_V5_3.md)) |
 > | :--- | :--- | :--- |
 > | Expansão de chave | `K_r ‖ HMAC(K_r, "EXP\|" ‖ 1)` (1º bloco = `K_r` literal) | HMAC em **todos** os blocos (`block_idx = 0, 1`) |
 > | Anti-DFA | rodada final duplicada | dois fluxos A/B por `R1..R`, comparados ao final |
@@ -12,7 +17,7 @@
 > | Camada linear | Cauchy com colunas permutadas | Cauchy com colunas permutadas **e linhas escaladas** por `αⁱ` (V53-M1); continua MDS, número de ramificação 33 |
 > | Constante de rodada | a mesma `rc_r` nas 32 palavras | a mesma `rc_r` nas 32 palavras (uma constante por palavra, V53-M2, foi medida e retirada) |
 >
-> As seções 2.2, 2.3 e 5 e os jogos híbridos `G_1`, `G_2` e `H_1`–`H_4` **precisam ser refeitos** para a v5.3 antes de qualquer revisão externa.
+> As seções 2.2, 2.3 e 5 e os jogos híbridos `G_1`, `G_2` e `H_1`–`H_4` **foram refeitos** para a v5.3 no documento que substitui este.
 
 
 > [!CAUTION]
@@ -23,9 +28,9 @@
 
 ## 1. Conformidade com `RESTRICOES_DE_PROJETO.md` e Premissas de Projeto
 
-Em estrita observância às regras estabelecidas em [`RESTRICOES_DE_PROJETO.md`](RESTRICOES_DE_PROJETO.md), registram-se os seguintes pontos fundamentais antes de qualquer análise formal:
+Em estrita observância às regras estabelecidas em [`RESTRICOES_DE_PROJETO.md`](../../especificacao/RESTRICOES_DE_PROJETO.md), registram-se os seguintes pontos fundamentais antes de qualquer análise formal:
 
-1. **Ausência de Base nos Problemas Atacados por Shor:** A família **RSD-S v5.1** ([`rsd_s_v5_hardened.py`](../implementacao/rsd_s_v5_hardened.py)) e o módulo operando final **Dupla-Chave SIV** ([`bandlimited_dual_key.py`](../implementacao/bandlimited_dual_key.py)) constituem primitivas simétricas de difusão/compressão chaveada e projeção modular. Elas **não se baseiam** em fatoração de inteiros, problema do logaritmo discreto (DLP/ECDLP) ou periodicidade geométrica circular. Consequentemente, o algoritmo de Shor não se aplica diretamente como ataque algébrico genérico contra a primitiva isolada. Contudo, conforme alertado em `RESTRICOES_DE_PROJETO.md`, a ausência de representação circular não equivale, por si só, a prova incondicional de ausência de subgrupos ocultos ou periodicidades internas.
+1. **Ausência de Base nos Problemas Atacados por Shor:** A família **RSD-S v5.1** ([`rsd_s_v5_hardened.py`](../../implementacao/rsd_s_v5_hardened.py)) e o módulo operando final **Dupla-Chave SIV** ([`bandlimited_dual_key.py`](../../implementacao/bandlimited_dual_key.py)) constituem primitivas simétricas de difusão/compressão chaveada e projeção modular. Elas **não se baseiam** em fatoração de inteiros, problema do logaritmo discreto (DLP/ECDLP) ou periodicidade geométrica circular. Consequentemente, o algoritmo de Shor não se aplica diretamente como ataque algébrico genérico contra a primitiva isolada. Contudo, conforme alertado em `RESTRICOES_DE_PROJETO.md`, a ausência de representação circular não equivale, por si só, a prova incondicional de ausência de subgrupos ocultos ou periodicidades internas.
 2. **Limite de Entropia de Entrada ($\approx 510$ bits ativos):** As entradas de dados $(x, y)$ pertencem a $\mathbb{F}_p \times \mathbb{F}_p$ com $p = 2^{255} - 19$. Cada coordenada ocupa $255$ bits efetivos (codificada em $16$ palavras de $16$ bits `uint16`, onde o bit mais significativo da palavra mais alta $x_{15}, y_{15}$ assume valor nulo em quase todo o domínio, exceto na pequena faixa de $2^{255}-19$ — na prática $2^{255}-19 < 2^{255}$, logo o bit 15 da palavra 15 é **sempre** $0$). Portanto, o espaço de entrada $\mathcal{D} = \mathbb{F}_p \times \mathbb{F}_p$ possui cardinalidade $|\mathcal{D}| = p^2 \approx 2^{510}$, ligeiramente inferior a $2^{512}$. A permutação interna $\text{SPN}_8$ opera sobre $\{0,1\}^{512}$, de modo que a entropia máxima injetada na entrada é limitada a $\log_2(p^2) \approx 510$ bits (antes do *key-whitening* inicial $rk_0 \in \{0,1\}^{512}$).
 3. **Natureza Determinística da Primitiva:** Tanto `diffuse_rsd_s_v5` quanto `BandlimitedDualKeyEngine.refactor_public_output` são **funções determinísticas** de $(x, y, s, n_{\text{sess}})$. Não há sorteio de vetor de inicialização (IV) aleatório por chamada. Por definição, nenhuma função determinística satisfaz IND-CPA padrão quando usada diretamente para cifrar mensagens repetidas sem *nonce*/IV único. A segurança **IND-CPA / qIND-CPA** só é definida quando a primitiva é empregada como PRF em um modo com *nonce* único (ex.: mascaramento `c = m XOR F_s(nonce)` ou construção AEAD). O mecanismo **SIV (*Synthetic IV*)** da `Dupla-Chave` protege especificamente contra o **vazamento diferencial de $\Delta S_{\text{priv}}$ quando há reuso acidental de $n_{\text{sess}}$** entre entradas distintas $(x,y) \neq (x',y')$, preservando a pseudoaleatoriedade de $Y_{\text{pub}}$, mas mantendo o determinismo para entradas idênticas $(x,y,n_{\text{sess}})$.
 

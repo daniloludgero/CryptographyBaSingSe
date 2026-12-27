@@ -49,6 +49,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "implementacao"))
+sys.path.insert(0, str(ROOT / "testes"))
+from registro_de_resultado import gravar_registro  # noqa: E402
 
 from mds_real import GF16_POLY, build_cauchy_mds, gf_add, gf_inv, gf_mult  # noqa: E402
 from rsd_s_v5_hardened import (  # noqa: E402
@@ -687,7 +689,7 @@ class TestR3Metric3MDSAlgebra(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.results = collect_metric3_audit_results()
         JSON_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        JSON_OUT_PATH.write_text(json.dumps(cls.results, indent=2) + "\n", encoding="utf-8")
+        gravar_registro(JSON_OUT_PATH, json.dumps(cls.results, indent=2) + "\n")
 
     def test_01_matrix_synchronization_and_column_permutation_bijection(self) -> None:
         sync = self.results["matrix_synchronization_and_algebra"]

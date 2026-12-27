@@ -1,6 +1,6 @@
 # Resumo Executivo — Rascunho Formal de Redução QROM (M_R5_3)
 
-**Artefato Principal:** [`REDUCAO_QROM_RASCUNHO_V5_1.md`](../../especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md)  
+**Artefato Principal:** [`REDUCAO_QROM_RASCUNHO_V5_1.md`](../../docs/arquivo/REDUCAO_QROM_RASCUNHO_V5_1.md)  
 **Escopo:** `RSD-S v5.1` ([`rsd_s_v5_hardened.py`](../../implementacao/rsd_s_v5_hardened.py)) e `Dupla-Chave SIV` ([`bandlimited_dual_key.py`](../../implementacao/bandlimited_dual_key.py))
 
 ---

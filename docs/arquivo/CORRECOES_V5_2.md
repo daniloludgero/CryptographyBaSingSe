@@ -73,9 +73,9 @@ O repositório de origem **não traz correção** para os achados Baixos. Execut
 | RT-F1-02 | O bit mais alto das palavras 15 e 31 do estado de entrada é sempre 0 (as entradas são menores que 2^255 − 19) | Igual. O viés some após a 1ª rodada (130 e 135 de 256, perto de 128) |
 | RT-F1-03 | A constante de rodada é a mesma nas 32 palavras e as 32 linhas da MDS têm a mesma soma (`0x1731`) | Igual na v5.2: só a subchave quebra o subespaço simétrico. **Corrigido na v5.3** ([`CORRECOES_V5_3.md`](CORRECOES_V5_3.md)) |
 | RT-F2-05 | A serialização isolada de 64 B não é injetiva: 65536 e outro valor colidem | Igual. No motor completo as entradas diferentes mudam o *folding*; a forma de 96 B distingue. Documentado na especificação, §3.2 |
-| RT-F2-06 | A tabela de 32 KiB ocupa o cache L1D inteiro; o núcleo emite `vzeroupper`, mas não zera `xmm0..15` antes de retornar | **Aberto** |
+| RT-F2-06 | A tabela de 32 KiB ocupa o cache L1D inteiro; o núcleo emite `vzeroupper`, mas não zera `xmm0..15` antes de retornar | **Meio corrigido depois da v5.3** ([medição](../evidencia/RT_F2_06_REGISTRADORES_E_PEGADA.md)) |
 
-O RT-F2-06 é o único que pode afetar uma implementação real: resíduos em registradores podem ser lidos por código que roda depois na mesma *thread*. Corrigi-lo exige zerar os registradores vetoriais na saída do núcleo e medir o custo.
+O RT-F2-06 é o único que pode afetar uma implementação real: resíduos em registradores podem ser lidos por código que roda depois na mesma *thread*. Corrigi-lo exige zerar os registradores vetoriais na saída do núcleo e medir o custo. **Feito depois da v5.3**, com o vazamento medido antes (16 das 32 palavras do estado pré-hash) e depois (zero), a custo dentro do ruído; a metade da pegada de cache foi quantificada e mostrou-se independente do segredo. Continuam abertos os registradores de uso geral do caminho escalar. Ver [`RT_F2_06_REGISTRADORES_E_PEGADA.md`](../evidencia/RT_F2_06_REGISTRADORES_E_PEGADA.md).
 
 ## O que esta página não mostra
 

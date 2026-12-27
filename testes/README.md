@@ -122,7 +122,7 @@ python3 ferramentas/verificacao_correcoes_v53/bateria_qualidade.py --versao v52 
 python3 ferramentas/verificacao_correcoes_v53/bateria_qualidade.py --versao v53 resultados/v5_3/minha_bateria_v53.json
 ```
 
-Explicação: [`docs/evidencia/CORRECOES_V5_3.md`](../docs/evidencia/CORRECOES_V5_3.md).
+Explicação: [`docs/evidencia/CORRECOES_V5_3.md`](../docs/arquivo/CORRECOES_V5_3.md).
 
 ## Prova das correções da v5.2
 
@@ -132,7 +132,7 @@ O mesmo exploit escrito contra a v5.1 roda contra o código v5.1 e contra o v5.2
 python3 ferramentas/verificacao_correcoes_v52/reproduzir.py
 ```
 
-Explicação de cada achado: [`docs/evidencia/CORRECOES_V5_2.md`](../docs/evidencia/CORRECOES_V5_2.md).
+Explicação de cada achado: [`docs/evidencia/CORRECOES_V5_2.md`](../docs/arquivo/CORRECOES_V5_2.md).
 
 ## Fórmulas CNF grandes
 

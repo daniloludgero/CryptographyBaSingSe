@@ -115,6 +115,19 @@ function fragCercos(ctx, resumo = false) {
   }).join('');
   return `<div class="tabela-rolavel"><table><thead><tr><th>${t('corr_col_id')}</th><th>${t('corr_col_sev')}</th><th>${t('corr_col_v51')}</th><th>${t('corr_col_v53')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
+function fragFolha(ctx) {
+  // Folha de verificação: cada linha traz o valor e de onde ele vem. As três
+  // palavras de proveniência são as mesmas de FOLHA_DE_VERIFICACAO.md.
+  const t = ctx.t;
+  const linhas = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
+    const prov = t('folha_p' + i);
+    const classe = { verificado: 'verificado', medido: 'medido', afirmado: 'afirmado' }[t('folha_c' + i)];
+    const etiqueta = classe ? `<span class="tag ${classe}">${prov}</span>` : prov;
+    return `<tr><th scope="row">${t('folha_l' + i)}</th><td>${t('folha_v' + i)}</td><td>${etiqueta}</td></tr>`;
+  }).join('');
+  return `<div class="tabela-rolavel"><table class="folha"><thead><tr><th>${t('folha_col_prop')}</th><th>${t('folha_col_val')}</th><th>${t('folha_col_prov')}</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+}
+
 function fragGarantias(ctx) {
   const t = ctx.t;
   const linhas = [1, 2, 3, 4, 5].map((i) => `<tr><th scope="row">${t('gar_l' + i)}</th><td>${t('gar_e' + i)}</td></tr>`).join('');
@@ -137,7 +150,7 @@ function fragCabecalho(ctx) {
 <nav aria-label="${t('nav_principal')}"><ul class="menu">
 <li><a href="${paginaHref(ctx, 'lab')}"${ctx.pagina === 'lab' ? ' aria-current="page"' : ''}>${t('nav_lab')}</a></li>
 <li><a href="${ancora('#garantias')}">${t('nav_garantias')}</a></li>
-<li><a href="${ancora('#correcoes')}">${t('nav_correcoes')}</a></li>
+<li><a href="${ancora('#verificacao')}">${t('nav_verificacao')}</a></li>
 <li><a href="${ancora('#ataques')}">${t('nav_ataques')}</a></li>
 <li><a href="${ancora('#licenca')}">${t('nav_licenca')}</a></li>
 <li><a href="${URL_REPO}">${t('nav_repo')}</a></li>
@@ -163,6 +176,8 @@ function fragRodape(ctx) {
 <li><a href="${URL_REPO}/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a></li>
 <li><a href="${URL_REPO}/blob/main/COMMERCIAL.md">${t('lic_link')}</a></li>
 <li><a href="${URL_REPO}/blob/main/SECURITY.md">SECURITY.md</a></li>
+<li><a href="${URL_REPO}/blob/main/FOLHA_DE_VERIFICACAO.md">${t('rodape_folha')}</a></li>
+<li><a href="${URL_REPO}/tree/main/docs/arquivo">${t('rodape_arquivo')}</a></li>
 <li><a href="#topo">${t('voltar_topo')}</a></li></ul></div>
 </div></footer>`;
 }
@@ -199,7 +214,7 @@ function render(tpl, ctx) {
     aviso: () => fragAviso(ctx), cabecalho: () => fragCabecalho(ctx), rodape: () => fragRodape(ctx),
     glifos: () => folhaDeGlifos(),
     'caso-dono': () => fragCasoDono(ctx), integral: () => fragIntegral(ctx), alcance: () => fragAlcance(ctx),
-    cercos: () => fragCercos(ctx), 'cercos-resumo': () => fragCercos(ctx, true), garantias: () => fragGarantias(ctx),
+    cercos: () => fragCercos(ctx), 'cercos-resumo': () => fragCercos(ctx, true), garantias: () => fragGarantias(ctx), folha: () => fragFolha(ctx),
     'i18n-json': () => `<script type="application/json" id="i18n">${JSON.stringify(dict[ctx.lang]).replace(/</g, '\\u003c')}</script>`,
     'cercos-json': () => `<script type="application/json" id="dados-cercos">${JSON.stringify(cercos).replace(/</g, '\\u003c')}</script>`,
     'kats-json': () => `<script type="application/json" id="dados-kats">${JSON.stringify(kats.vectors).replace(/</g, '\\u003c')}</script>`,

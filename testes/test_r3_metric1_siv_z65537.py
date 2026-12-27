@@ -54,6 +54,8 @@ from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "implementacao"))
+sys.path.insert(0, str(REPO_ROOT / "testes"))
+from registro_de_resultado import gravar_registro  # noqa: E402
 
 from bandlimited_dual_key import (  # noqa: E402
     DOMAIN_DUALKEY,
@@ -965,8 +967,7 @@ def execute_full_metric1_suite() -> dict[str, Any]:
         "campaign_d_determinism_and_siv_prf_commitment": camp_d,
     }
 
-    OUT_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    gravar_registro(OUT_JSON_PATH, json.dumps(report, indent=2))
     return report
 
 

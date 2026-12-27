@@ -70,6 +70,11 @@ core.*
 # Binários de solvers locais
 ferramentas/_vendor/
 
+# Saída local da suíte: gravar_registro desvia para cá quando um registro datado
+# de resultados/ já existe, para não falsificar o histórico. Ver
+# testes/registro_de_resultado.py.
+resultados/execucoes_locais/
+
 # Ambientes virtuais
 .venv
 env/

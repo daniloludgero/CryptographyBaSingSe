@@ -165,7 +165,7 @@
   "kat_igual": "equal to the vector",
   "kat_diferente": "different",
   "cercos_titulo": "Book of sieges",
-  "cercos_intro": "The 9 findings of the internal offensive review, with their status in each version. The ones with a button can be redone here. The others say clearly that they are not recomputed in the browser.",
+  "cercos_intro": "The 9 findings of the internal offensive review, with their status in each version. The ones with a button can be redone here. The others say clearly that they are not recomputed in the browser. This table is the record of how each finding was found and closed, not the documentation of the current version.",
   "cerco_refazer": "Redo here",
   "cerco_nao_recalculado": "Not recomputed here.",
   "cerco_nao_mostra": "What this does not show",
@@ -178,5 +178,7 @@
   "lab_nao_8": "The beam mission uses reduced instances, not the 8-round API.",
   "lab_pontuacao": "The laboratory has no score that measures security. Only the guess keeps an average error, in this browser.",
   "feixe_distintos": "Distinct values per output word: at least {min} of 65,536; {perm} of the 32 output words are permutations of the beam (65,536 distinct).",
-  "feixe_distintos_nota": "In 1 round, every output word is a permutation of the beam, and the sum is zero by construction. In 2 rounds the output is no longer a permutation, but it is a linear combination of words that still are permutations (the inputs of the last S-box), and the linear layer preserves the zero sum. From 3 rounds on this stops holding and the sum no longer vanishes. The mosaic shows 2 real bits of the output of each of the 65,536 values."
+  "feixe_distintos_nota": "In 1 round, every output word is a permutation of the beam, and the sum is zero by construction. In 2 rounds the output is no longer a permutation, but it is a linear combination of words that still are permutations (the inputs of the last S-box), and the linear layer preserves the zero sum. From 3 rounds on this stops holding and the sum no longer vanishes. The mosaic shows 2 real bits of the output of each of the 65,536 values.",
+  "rodape_folha": "Verification sheet",
+  "rodape_arquivo": "Archive of earlier versions"
 }

@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "testes") not in sys.path:
     sys.path.insert(0, str(ROOT / "testes"))
 
+from registro_de_resultado import diretorio_de_build  # noqa: E402
+
 from r5_metrics_harness import (  # noqa: E402
     RSDKeyedV5,
     attack_algebraic_anf,
@@ -28,7 +30,7 @@ from r5_metrics_harness import (  # noqa: E402
     measure_uniformity,
 )
 
-RESULTS_JSON = Path("/tmp/r5_build/r5_m1_results.json")
+RESULTS_JSON = diretorio_de_build("r5_build") / "r5_m1_results.json"
 
 
 @pytest.fixture(scope="module")

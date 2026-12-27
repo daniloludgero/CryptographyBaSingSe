@@ -53,6 +53,10 @@ import pytest
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "testes") not in sys.path:
+    sys.path.insert(0, str(ROOT / "testes"))
+
+from registro_de_resultado import diretorio_de_build  # noqa: E402
 sys.path.insert(0, str(ROOT / "implementacao"))
 
 from bandlimited_dual_key import (  # noqa: E402
@@ -82,7 +86,7 @@ from rsd_s_v5_hardened import (  # noqa: E402
     sbox_v5_eval,
 )
 
-BUILD_DIR = Path("/tmp/r5_m4_build")
+BUILD_DIR = diretorio_de_build("r5_m4_build")
 C_SRC = ROOT / "implementacao" / "c_core" / "rsd_s_v5_ct.c"
 LIB_PATH = BUILD_DIR / "lib_rsd_v5.so"
 
@@ -835,9 +839,14 @@ int main(void) {
             f"has_vzeroupper_before_ret={has_vzeroupper_before_ret}, "
             f"clears_xmm_before_ret={clears_xmm_before_ret}"
         )
-        assert has_vzeroupper_before_ret, "Compilador emite vzeroupper antes do ret principal (limpa apenas bits 128..255)"
-        assert not clears_xmm_before_ret, (
-            f"Confirmado: {portadora} NÃO emite vzeroall para zerar xmm0..xmm15 (bits 0..127) antes do ret"
+        # Metade do RT-F2-06 corrigida. Antes, este teste confirmava o achado:
+        # o compilador emitia vzeroupper, que zera só os bits 128..255 de ymm, e
+        # xmm0..15 saíam do núcleo com 16 das 32 palavras do estado final pré-hash
+        # (medido: 160 de 256 bytes não nulos). O núcleo passou a emitir vzeroall.
+        # O papel do teste inverte-se: guarda a correção contra regressão.
+        assert clears_xmm_before_ret, (
+            f"{portadora} deve emitir vzeroall antes do ret para zerar xmm0..xmm15 "
+            "(RT-F2-06, metade dos registradores vetoriais)"
         )
 
     def test_07_python_folding_timing_welch_and_2to1_collision(self) -> None:

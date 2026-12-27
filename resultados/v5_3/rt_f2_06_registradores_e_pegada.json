@@ -1,0 +1,80 @@
+{
+ "achado": "RT-F2-06",
+ "enunciado_original": "a tabela de 32 KiB ocupa o cache L1D inteiro; o núcleo emite vzeroupper, mas não zera xmm0..15 antes de retornar",
+ "ferramentas": [
+  "ferramentas/verificacao_correcoes_v53/sonda_registradores.c",
+  "ferramentas/verificacao_correcoes_v53/estudo_pegada_mds.sh",
+  "ferramentas/verificacao_correcoes_v53/variante_mds_2kib.c",
+  "ferramentas/verificacao_correcoes_v53/pegada_de_cache.c",
+  "ferramentas/verificacao_correcoes_v53/paridade_variante_mds.c"
+ ],
+ "metade_1_registradores": {
+  "situacao": "corrigida",
+  "vazamento_medido_antes": {
+   "bytes_nao_nulos_em_xmm0_15": 160,
+   "de": 256,
+   "palavras_do_estado_final_pre_hash": 16,
+   "de_palavras": 32,
+   "palavras_de_estado_intermediario": 0,
+   "palavras_de_subchave": 0
+  },
+  "depois_da_correcao": {
+   "bytes_nao_nulos": 0,
+   "palavras": 0,
+   "saida_inalterada": true
+  },
+  "correcao": "vzeroall antes do retorno, com barreira de memória; o compilador só emitia vzeroupper, que zera os bits 128..255",
+  "custo_medido_pct": -0.14,
+  "espalhamento_da_linha_de_base_pct": 1.9,
+  "limite_declarado": "cobre registradores vetoriais; os de uso geral do caminho escalar não são zerados, e não há maneira portátil de fazê-lo em C"
+ },
+ "metade_2_pegada_de_cache": {
+  "situacao": "quantificada, mitigação medida e não adotada",
+  "natureza": "é interação de desempenho, não vazamento: CAUCHY_BIT_BASIS é indexada só por j, bit e i, que são contadores de laço; o padrão de acesso é idêntico para toda entrada",
+  "l1d_desta_maquina_kib": 48,
+  "nota_sobre_o_enunciado": "o achado dizia 'ocupa o L1D inteiro', o que vale para os 32 KiB clássicos; nesta máquina o L1D tem 48 KiB e a tabela ocupa dois terços",
+  "variante_de_2_kib": {
+   "como": "guarda só as 32 colunas de M (CAUCHY_COL, 2048 B) e deriva as 16 potências por duplicação em GF(2^16) dentro dos registradores",
+   "reducao_de_pegada": "16x",
+   "paridade": "1600/1600 saídas idênticas, 1 a 8 rodadas, 200 casos por rodada",
+   "latencia_32kib_us": 11.3656,
+   "latencia_2kib_us": 17.1232,
+   "custo": "1.507x mais lenta"
+  },
+  "poluicao_do_chamador_ciclos_por_linha": [
+   {
+    "conjunto_kib": 8,
+    "sem_chamada": 3.922,
+    "c_32kib": 4.156,
+    "c_2kib": 3.625,
+    "atraso_32kib_pct": 5.98,
+    "atraso_2kib_pct": -7.57
+   },
+   {
+    "conjunto_kib": 16,
+    "sem_chamada": 2.969,
+    "c_32kib": 3.32,
+    "c_2kib": 3.016,
+    "atraso_32kib_pct": 11.84,
+    "atraso_2kib_pct": 1.58
+   },
+   {
+    "conjunto_kib": 32,
+    "sem_chamada": 2.961,
+    "c_32kib": 3.363,
+    "c_2kib": 3.027,
+    "atraso_32kib_pct": 13.59,
+    "atraso_2kib_pct": 2.24
+   },
+   {
+    "conjunto_kib": 48,
+    "sem_chamada": 3.026,
+    "c_32kib": 3.552,
+    "c_2kib": 2.948,
+    "atraso_32kib_pct": 17.38,
+    "atraso_2kib_pct": -2.58
+   }
+  ],
+  "veredito": "não adotada: o núcleo pagaria 1,51x para poupar de 6 a 17 por cento do conjunto de trabalho de quem chama; fica registrada e reproduzível para quem tiver o compromisso invertido"
+ }
+}

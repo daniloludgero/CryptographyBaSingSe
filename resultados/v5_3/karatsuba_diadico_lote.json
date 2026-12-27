@@ -1,0 +1,37 @@
+{
+ "pergunta": "o Karatsuba diádico em lote vale a mudança de API de 1 para 16 blocos?",
+ "ferramenta": "ferramentas/verificacao_correcoes_v53/estudo_karatsuba.sh",
+ "correcao_do_registro": "o número de 3,68x que circulava vinha de contagem de operações em Python, não de medição em AVX2; esta é a primeira medição real",
+ "estrutura": {
+  "forma_diadica_conferida": "M[i][j] == alpha^i * c[i ^ p(j)] nas 1024 entradas",
+  "multiplicacoes_base_de_bits": 1024,
+  "multiplicacoes_karatsuba": 275,
+  "sendo": "243 folhas (3^5) mais 32 da escala de linhas"
+ },
+ "camada_mds_isolada": {
+  "paridade": "4800/4800",
+  "us_por_bloco_base_de_bits": 0.229098,
+  "us_por_bloco_karatsuba_lote16": 0.078995,
+  "ganho": "2.900x",
+  "tabelas_base_kib": 32.0,
+  "tabelas_karatsuba_kib": 68.8
+ },
+ "peso_da_camada_no_nucleo_por_ablacao": {
+  "nucleo_completo_us": 11.3668,
+  "nucleo_com_mds_substituida_pela_identidade_us": 5.769,
+  "custo_da_mds_us": 5.5978,
+  "fracao_do_nucleo_pct": 49.2
+ },
+ "projecao_para_o_nucleo_inteiro": {
+  "us_projetado": 7.699,
+  "ganho_projetado": "1.48x",
+  "e_projecao_nao_medicao": true,
+  "por_que_e_otimista": "as duas medições são isoladas e com tabela quente; num núcleo em lote as 68,8 KiB de tabela excedem os 48 KiB de L1D desta máquina e competem com a S-box"
+ },
+ "o_que_custaria": [
+  "API de 1 para 16 blocos: muda rsd_s_v5_core_ct, a ligação com o Python, os testes e o banco de medição",
+  "pegada de tabela de 32 para 68,8 KiB, que piora exatamente a poluição de cache medida em RT_F2_06",
+  "só rende para quem tem 16 blocos independentes à mão; hash de uma entrada só não ganha nada"
+ ],
+ "veredito": "o ganho sobrevive e é real na camada (2,90x, paridade 4800/4800), e projeta cerca de 1,48x no núcleo; a decisão não é técnica, é de API, e só compensa para uso em volume"
+}

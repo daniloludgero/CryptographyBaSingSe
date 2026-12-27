@@ -80,6 +80,12 @@ def montar_arvore(destino: Path, versao: str) -> Path:
 
 
 def rodar_exploit(arvore: Path, teste: str) -> bool:
+    # O caminho fixo é deliberado aqui: `historico_v5_1/exploits_v5_1.py` é uma cópia
+    # congelada do exploit da v5.1 e tem `/tmp/r5_m4_build` embutido. Não se mexe num
+    # registro congelado, então esta limpeza precisa continuar casando com ele. Ela é
+    # necessária: sem apagar, a .so compilada da árvore v5.1 seria reusada na v5.2 e o
+    # resultado do exploit seria o da versão errada. Os testes vivos da suíte passaram a
+    # usar `registro_de_resultado.diretorio_de_build`, por usuário, e não este caminho.
     shutil.rmtree("/tmp/r5_m4_build", ignore_errors=True)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     proc = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "-k", teste,

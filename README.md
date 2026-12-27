@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/derivados/cabecalho-readme-noite-640x320.png">
-    <img src="assets/derivados/cabecalho-readme-dia-640x320.png" width="640" height="320" alt="Ilustração em pixel art de uma muralha de pedra com portão em arco de ferradura, torres com bandeiras azuis, um edifício de 32 janelas acesas e apagadas e dunas ao entardecer. Título: BaSingSe, RSD-S v5.2.">
+    <img src="assets/derivados/cabecalho-readme-dia-640x320.png" width="640" height="320" alt="Ilustração em pixel art de uma muralha de pedra com portão em arco de ferradura, torres com bandeiras azuis, um edifício de 32 janelas acesas e apagadas e dunas ao entardecer. Título: BaSingSe, RSD-S v5.3.">
   </picture>
 </p>
 
@@ -18,17 +18,40 @@
 
 [English](README.en.md)
 
-## Estado das garantias
+## Avaliar em um minuto
 
-| Garantia | Estado |
+| | |
 |---|---|
-| Auditoria independente | **Nenhuma** |
-| Validação FIPS | **Não** |
-| Prova formal de segurança | **Rascunho condicional**, escrito para a v5.1 e ainda não atualizado para a v5.3 ([`REDUCAO_QROM_RASCUNHO_V5_1.md`](especificacao/REDUCAO_QROM_RASCUNHO_V5_1.md)). Não certifica segurança pós-quântica |
-| Revisão ofensiva interna (red-team) | 9 achados. Os 2 de severidade **Alta** e os 3 **Médios** foram corrigidos na v5.2, e o mesmo exploit da v5.1 falha contra o código novo ([prova](docs/evidencia/CORRECOES_V5_2.md)). Dos 4 **Baixos**, 1 foi corrigido na v5.3 (simetria da constante de rodada e da MDS, [prova](docs/evidencia/CORRECOES_V5_3.md)); dos outros 3, 1 se dissipa na 1ª rodada, 1 é uma propriedade documentada da função isolada e **1 segue aberto** (pegada de cache L1D e limpeza parcial de registradores AVX2) |
-| Revisão por pares | **Pendente** |
+| Construção | Rede de substituição e permutação chaveada, estado de 512 bits, **8 rodadas**, `GF(2^16)` |
+| Número de ramificação da MDS | **33** — verificado por enumeração, não suposto |
+| S-boxes ativas | **66** em 4 rodadas, **132** em 8 — verificado por programação dinâmica |
+| Melhor ataque conhecido | recuperação da subchave equivalente em **3 de 8** rodadas, 512 bits em ≈ 6 s |
+| Distinguidor por grau, chave secreta | **4 de 8** rodadas, com `2⁵¹¹` dados |
+| Partição de soma zero, chave conhecida | **8 de 8** rodadas — por esta métrica, margem zero ([por que não é quebra](FOLHA_DE_VERIFICACAO.md#8-a-margem-dita-sem-suavizar)) |
+| Recuperação de chave em 8 rodadas | nenhuma encontrada; nenhuma procurada por terceiros |
+| Hipótese central | `SPN₈` é uma qPRP — **afirmada, sem prova** |
+| Desempenho do núcleo | **11,4 µs**, ≈ **410** ciclos por byte (Xeon 2,30 GHz, VM, gcc 13.3.0, `-O3 -mavx2`) |
+| Vetores congelados | [`testes/vetores_v53.json`](testes/vetores_v53.json), `SHA-256` `c9a34ec9a2557c35…` |
+| Suíte de testes | **199 testes, 203 subtestes**, todos passando |
+| Auditoria independente | **nenhuma** |
 
-Detalhes e o que cada linha **não** garante: [`docs/evidencia/GARANTIAS_E_LIMITES.md`](docs/evidencia/GARANTIAS_E_LIMITES.md).
+**[Folha de verificação completa →](FOLHA_DE_VERIFICACAO.md)** — cada número acima com a sua proveniência, uma de três: *verificado* por enumeração exaustiva, *medido* nas condições nomeadas, ou *afirmado* sem prova. Mais os comandos exatos para refazer tudo.
+
+### Conferir sem ler nada
+
+```bash
+sha256sum testes/vetores_v53.json
+```
+
+```bash
+python3 ferramentas/rsd_cli.py kat53
+```
+
+```bash
+python3 -m pytest testes/ -q
+```
+
+O que cada garantia **não** cobre: [`docs/evidencia/GARANTIAS_E_LIMITES.md`](docs/evidencia/GARANTIAS_E_LIMITES.md).
 
 ## O que é
 
@@ -61,42 +84,13 @@ python3 -m unittest discover -s testes -p "test_*.py"
 
 `testes/test_vetores_v53.py` também compila o núcleo C99 e confere a paridade bit a bit com o Python, então exige `gcc`.
 
-## O que a v5.3 corrigiu
+## Registro das versões anteriores
 
-A v5.3 fecha o achado `RT-F1-03`, de severidade Baixa, aberto desde a v5.1. O achado registrava duas simetrias: a constante de rodada era a mesma nas 32 palavras, e as 32 linhas da matriz MDS tinham a mesma soma. A análise da matriz foi além do registro: `(1, …, 1)` era autovetor, a matriz tinha um único autovalor e `M³² = 0xb54c·I`, e havia uma permutação de palavras (a troca das duas metades do estado) que comutava com a matriz. Por causa disso, a contribuição da constante equivalia a somar à subchave um valor **uniforme**, que não quebrava a simetria. A correção é **uma só**: escalar as linhas da MDS.
+A v5.3 é a versão vigente, e é a única que este README e o site descrevem. As versões que vieram antes, os achados que elas tinham e as medições pareadas que compararam uma com a outra ficam em [`docs/arquivo/`](docs/arquivo/), com aviso de que são **registro, não documentação vigente**.
 
-| Propriedade | Na v5.2 | Na v5.3 |
-|---|---|---|
-| Somas de linha distintas na MDS | 1 de 32 | 32 de 32 |
-| Menor potência escalar `Mᵏ` | `k = 32` | nenhuma até `k = 256` |
-| Contribuição da constante equivale a deslocamento uniforme da subchave | 216 de 216 | 0 de 216 |
-| Propriedade MDS e número de ramificação 33 | sim | sim |
-| Permutações de palavras que comutam com a MDS | 1 (a troca das duas metades) | nenhuma |
-| Custo, mesma máquina, 8 rodadas | 21,77 µs | 21,79 µs (+0,1 %) |
+O registro existe de propósito, e não por descuido: parte do que a v5.3 prova é relativa — "nenhuma família de ataque ficou pior que na versão anterior" é uma afirmação sobre a versão anterior, e sem ela ninguém a pode conferir. Repositórios de referência fazem o mesmo: o ML-KEM mantém as especificações das rondas 1, 2 e 3; o racional de projeto do Rijndael está publicado inteiro.
 
-```bash
-python3 ferramentas/verificacao_correcoes_v53/reproduzir.py
-```
-
-A correção **não** foi resposta a uma quebra: nenhum dos achados reduzia a margem declarada, e as classes de chaves fracas que ela elimina têm probabilidade 2⁻²⁵⁶ ou menor com a agenda real de chaves (HMAC). É **endurecimento estrutural**, sem ganho de segurança demonstrado. A remediação prescrita no achado, uma constante por palavra, foi implementada, medida e **retirada**: toda constante pode ser absorvida pela subchave, então ela não remove nada que um ataque use, e custava +1,4 % de latência. As doze famílias de ataque da tabela pareada ([`ATAQUES_PAREADOS_V52_V53.md`](docs/evidencia/ATAQUES_PAREADOS_V52_V53.md)) dão 5 a favor da v5.3, 7 empates e nenhuma a favor da v5.2: a v5.3 nunca sai pior, e o ataque mais forte da tabela, que recupera 512 bits de subchave em 3 rodadas, funciona igual nas duas. Diferencial-linear, integral/Square e avalanche foram medidos nas duas versões pela mesma ferramenta, e o ataque de 3 rodadas segue recuperando os 512 bits. **As saídas mudaram**, então os vetores da v5.2 não reproduzem com este código. Detalhes, prova e limites: [`docs/evidencia/CORRECOES_V5_3.md`](docs/evidencia/CORRECOES_V5_3.md).
-
-## O que a v5.2 corrigiu
-
-A revisão ofensiva da v5.1 achou 5 falhas de severidade Alta e Média. Todas foram corrigidas. A prova abaixo executa **o mesmo exploit** escrito contra a v5.1 sobre os dois códigos:
-
-| Achado | Severidade | Na v5.1 | Na v5.2 |
-|---|---|---|---|
-| RT-F2-01: proteção contra injeção de falhas (Anti-DFA) | **Alta** | Falha nas rodadas 1 a 7 passava sem detecção | Detectada nas 8 rodadas, em C99 e Python |
-| RT-F2-02: inicialização concorrente da tabela MDS | **Alta** | Corrida de dados com 16 *threads* (ThreadSanitizer) | Nenhuma corrida |
-| RT-F1-01: subchave expunha a chave de rodada | Média | Metade da subchave reconstruída sem a chave mestra | Bloqueado |
-| RT-F2-03: API devolvia o estado secreto | Média | `s_priv_state` no retorno público | Só com opção explícita de depuração |
-| RT-F2-04: vazamento de tempo no *folding* | Média | Welch t = 13,2 | t = 0,12 |
-
-```bash
-python3 ferramentas/verificacao_correcoes_v52/reproduzir.py
-```
-
-Os 4 achados de severidade Baixa **não** foram corrigidos na v5.2; 1 deles foi corrigido na v5.3 (acima), e 1 (resíduos em registradores AVX2) segue aberto. Detalhes, custos e limites: [`docs/evidencia/CORRECOES_V5_2.md`](docs/evidencia/CORRECOES_V5_2.md).
+A narrativa completa, com os erros incluídos, está em [`docs/historia/RELATORIO_FINAL.md`](docs/arquivo/historia/RELATORIO_FINAL.md).
 
 ## Laboratório no navegador
 
@@ -111,8 +105,8 @@ Inverta um bit, dispare o feixe de espelhos, injete uma falha nas duas sentinela
 | **Vetores v5.3**: 6 vetores e 120 entradas aleatórias com paridade C99 × Python (126 de 126) em três compilações, e 24 de 24 falhas injetadas detectadas ([`testes/vetores_v53.json`](testes/vetores_v53.json)) | Que a construção é segura. Mostra que duas implementações concordam entre si |
 | **Wide-trail**: no mínimo 66 S-boxes ativas em 4 rodadas e 132 em 8; limite diferencial de característica única 2^-1848 | Não soma trilhas e não é prova de segurança |
 | **Tempo constante** (v5.3): TVLA com 100 000 amostras por grupo; \|t\| máximo 1,81 em 18 execuções (3,50 com recorte, contra 1,89 do controle aleatório×aleatório); limiar 4,5; `-O3 -mavx2` | Ausência de vazamento em outra CPU ou compilador. A VM de medição é ruidosa e limita a sensibilidade |
-| **Desempenho** (v5.3): 11,4 µs por chamada do núcleo AVX2 de 8 rodadas (≈ 5,35 MiB/s, ≈ 410 ciclos por byte); a v5.3 custa +0,1 % sobre a v5.2 na mesma máquina, dentro da variação. A S-box passou a calcular as elevações ao quadrado como mapas F₂-lineares em tabela de nibble, o que vale 1,91× **sem mudar nenhuma saída**. Na v5.2, o Anti-DFA custava 1,95× | Vale para uma VM Xeon de 2,30 GHz, diferente da usada na v5.2. É o núcleo do SPN, sem HMAC nem hash final. A referência em Python leva ≈ 55 ms |
-| **NIST SP 800-22** (executado na v5.2; a etapa testada não mudou na v5.3): 10 de 10 testes principais e 12 de 12 estendidos em 1 024 000 bits da serialização de 64 B | Os dados são vetores uniformes sintéticos passados pela função de *folding*, não o motor de ponta a ponta. É sanidade estatística, não segurança |
+| **Desempenho**: 11,4 µs por chamada do núcleo AVX2 de 8 rodadas (≈ 5,35 MiB/s, ≈ 410 ciclos por byte). A S-box calcula as elevações ao quadrado como mapas F₂-lineares em tabela de nibble, o que vale 1,91× **sem mudar nenhuma saída** | Vale para uma VM Xeon de 2,30 GHz. É o núcleo do SPN, sem HMAC nem hash final. A referência em Python leva ≈ 55 ms |
+| **NIST SP 800-22**: 10 de 10 testes principais e 12 de 12 estendidos em 1 024 000 bits da serialização de 64 B. **Executado numa versão anterior**; a função de *folding* testada não mudou desde então, mas a bateria não foi refeita | Os dados são vetores uniformes sintéticos passados pela função de *folding*, não o motor de ponta a ponta. É sanidade estatística, não segurança |
 
 Método, ambiente, limites e comando para reproduzir: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md). Dados brutos em [`resultados/v5_3/`](resultados/v5_3/).
 
@@ -130,7 +124,7 @@ Um harness de 5 ataques automatizados rodou sobre AES-128, AES-256 e a RSD-S v5.
 | Diferencial e truncado | 2R | 2R | 1R |
 | Linear / Walsh (máscaras genéricas, mesmo N) | 1R | 1R | 0R |
 
-**Leia com cuidado.** Esse alcance mede o que o harness detecta, não segurança. O AES tem mais de 25 anos de criptoanálise pública, ataques conhecidos mais fortes que o harness e aceleração por hardware. A RSD-S tem 8 rodadas e nenhuma revisão externa. Com máscaras que cancelam a MDS, o teste linear detecta 1R, mas isso mede uma única S-box, vale para qualquer SPN e dá o mesmo z na v5.2 e na v5.3. Método e fonte: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md).
+**Leia com cuidado.** Esse alcance mede o que o harness detecta, não segurança. O AES tem mais de 25 anos de criptoanálise pública, ataques conhecidos mais fortes que o harness e aceleração por hardware. A RSD-S tem 8 rodadas e nenhuma revisão externa. Com máscaras que cancelam a MDS, o teste linear detecta 1R, mas isso mede uma única S-box e vale para qualquer SPN. Método e fonte: [`docs/evidencia/MEDICOES_V5_3.md`](docs/evidencia/MEDICOES_V5_3.md).
 
 ## Segurança
 
@@ -147,10 +141,6 @@ O código-fonte usa a licença [PolyForm Noncommercial 1.0.0](LICENSE).
 ## Como contribuir e como citar
 
 Contribuições passam por um acordo de licença do contribuinte ([`CLA.md`](CLA.md)); veja [`CONTRIBUTING.md`](CONTRIBUTING.md). Para citar, use [`CITATION.cff`](CITATION.cff) (o GitHub oferece o botão "Cite this repository").
-
-## Histórico
-
-A primitiva nasceu como uma transformação linear (v0) e passou por versões de diagnóstico até a v4. Depois vieram a v5.0, a v5.1, a v5.2 e a v5.3, cada uma corrigindo falhas encontradas por ataques do próprio projeto. A narrativa completa, com os erros incluídos, está em [`docs/historia/RELATORIO_FINAL.md`](docs/historia/RELATORIO_FINAL.md).
 
 ---
 

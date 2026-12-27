@@ -20,6 +20,10 @@ import numpy as np
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "testes") not in sys.path:
+    sys.path.insert(0, str(ROOT / "testes"))
+
+from registro_de_resultado import diretorio_de_build  # noqa: E402
 if str(ROOT / "implementacao") not in sys.path:
     sys.path.insert(0, str(ROOT / "implementacao"))
 
@@ -45,9 +49,14 @@ class PRPPrimitive(Protocol):
     def eval_block(self, pt: bytes) -> bytes: ...
 
 
-def load_rsd_c_core(build_dir: Path = Path("/tmp/r5_build")) -> ctypes.CDLL:
-    """Compila `implementacao/c_core/rsd_s_v5_ct.c` com flags estritas e carrega a .so."""
-    build_dir = Path(build_dir)
+def load_rsd_c_core(build_dir: Path | None = None) -> ctypes.CDLL:
+    """Compila `implementacao/c_core/rsd_s_v5_ct.c` com flags estritas e carrega a .so.
+
+    `build_dir=None` usa um diretório por usuário sob TMPDIR. O caminho fixo
+    `/tmp/r5_build` que ficava aqui é gravável por qualquer usuário da máquina,
+    e esta função carrega o que encontrar nele com `ctypes.CDLL`.
+    """
+    build_dir = Path(build_dir) if build_dir is not None else diretorio_de_build("r5_build")
     build_dir.mkdir(parents=True, exist_ok=True)
     src = ROOT / "implementacao" / "c_core" / "rsd_s_v5_ct.c"
     so_path = build_dir / "lib_rsd_s_v5_r5.so"

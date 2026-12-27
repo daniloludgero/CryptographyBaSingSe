@@ -29,6 +29,9 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "implementacao"))
 sys.path.insert(0, str(REPO_ROOT / "ferramentas"))
+sys.path.insert(0, str(REPO_ROOT / "testes"))
+
+from registro_de_resultado import gravar_registro  # noqa: E402
 
 from audit_nist_dieharder import (  # noqa: E402
     NistTestResult,
@@ -739,7 +742,7 @@ def generate_full_metric2_report() -> dict[str, Any]:
     }
 
     OUT_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    gravar_registro(OUT_JSON_PATH, json.dumps(report, indent=2))
     print(f"[Metric 2] Saved JSON artifact to: {OUT_JSON_PATH}")
     return report
 

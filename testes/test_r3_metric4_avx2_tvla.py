@@ -60,6 +60,8 @@ JSON_OUT_PATH = REPO_ROOT / "resultados" / "v5_sandbox" / "r3_metric4_avx2_tvla_
 
 if str(IMPL_DIR) not in sys.path:
     sys.path.insert(0, str(IMPL_DIR))
+sys.path.insert(0, str(REPO_ROOT / "testes"))
+from registro_de_resultado import diretorio_de_build, gravar_registro  # noqa: E402
 
 from rsd_s_v5_hardened import (  # noqa: E402
     MASK16,
@@ -76,7 +78,7 @@ from rsd_s_v5_hardened import (  # noqa: E402
     run_c_core_pre_sha,
 )
 
-TMP_BUILD_DIR = Path("/tmp/r3_metric4_avx2_tvla_build")
+TMP_BUILD_DIR = diretorio_de_build("r3_metric4_avx2_tvla_build")
 TMP_BUILD_DIR.mkdir(parents=True, exist_ok=True)
 
 COMPILER_PROFILES: dict[str, dict[str, Any]] = {
@@ -1206,7 +1208,7 @@ def generate_and_save_full_metric4_report(n_pairs: int = 100000, reuse_cached_tv
     }
 
     JSON_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    JSON_OUT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    gravar_registro(JSON_OUT_PATH, json.dumps(report, indent=2))
     return report
 
 
